@@ -88,3 +88,25 @@ test('guest mode needs no network, no Supabase client and no account',async t=>{
   else assert.ok(['guest','error'].includes(sync.status), sync.status)
   assert(!sync.user)
 })
+
+test('flashcard ratings show distinct intervals: again 10 minutes, hard 12 hours, good a day, easy 4 days',()=>{
+  const now = 1000000
+  const fresh = [0,1,2,3].map(r=>schedule(undefined,r,now))
+  assert.equal(fresh[0].due-now,600000)
+  assert.equal(fresh[1].due-now,12*3600000)
+  assert.equal(fresh[1].days,0)
+  assert.equal(fresh[2].days,1)
+  assert.equal(fresh[3].days,4)
+  const later = schedule(undefined,2,now)
+  assert(schedule(later,1,now).days < schedule(later,2,now).days)
+})
+
+test('a finished unit drill keeps its latest score locally without changing the cloud rows',()=>{
+  const s = loadState()
+  recordQuiz(s,80,a)
+  recordQuiz(s,40,a)
+  assert.equal(s.unitProgress[a.id].quizLastScore,40)
+  assert.equal(s.unitProgress[a.id].quizBestScore,80)
+  assert.equal(loadState(JSON.parse(JSON.stringify(s))).unitProgress[a.id].quizLastScore,40)
+  assert(!('quiz_last_score' in cloudRows(s,'u').unit_progress[0]))
+})

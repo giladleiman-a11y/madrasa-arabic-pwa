@@ -27,12 +27,17 @@ export function checkAnswer(item, text) {
 export function schedule(previous, rating, now = Date.now()) {
   const { ease = 2.5, days = 0, streak = 0, attempts = 0 } = previous || {}
   const nextEase = Math.min(3, Math.max(1.3, ease + [-0.2, -0.15, 0, 0.15][rating]))
-  let interval = 0
-  if (rating === 1) interval = streak ? Math.max(days + 1, Math.round(days * 1.2)) : 1
+  let interval = 0, hours = 0
+  // "Hard" on a card that is not yet established comes back in 12 hours, so it differs from "Good" (a day).
+  if (rating === 1) {
+    if (!streak || days < 1) hours = 12
+    else interval = Math.max(1, Math.round(days * 1.2))
+  }
   if (rating === 2) interval = !streak ? 1 : streak === 1 ? 6 : Math.round(days * ease)
   if (rating === 3) interval = !streak ? 4 : Math.max(8, Math.round(days * ease * 1.3))
   const due = new Date(now)
   if (interval) due.setDate(due.getDate() + interval)
+  else if (hours) due.setTime(now + hours * 3600000)
   else due.setTime(now + 600000)
   return { ease: nextEase, days: interval, streak: rating ? streak + 1 : 0,
     attempts: attempts + 1, due: due.getTime(), rating, updatedAt: now,

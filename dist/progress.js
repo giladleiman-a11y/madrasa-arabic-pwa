@@ -78,6 +78,7 @@ export function recordQuiz(s, score, video) {
   if (!video) return
   const u = s.unitProgress[video.id] ??= { ...blankUnit }
   u.quizAttempts++
+  u.quizLastScore = score
   u.quizBestScore = Math.max(u.quizBestScore, score)
   u.completed = u.watched
 }
