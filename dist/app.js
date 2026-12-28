@@ -101,14 +101,18 @@ function alerts() {
   })
 }
 
+let clip
 function stopSpeaking() {
   activeSpeech = null
   synth?.cancel()
+  if (clip) {
+    clip.onended = clip.onerror = null
+    clip.pause()
+  }
   document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'))
 }
 
-function speak(id, button) {
-  stopSpeaking()
+function speakSynth(item, button) {
   const selected = voice()
   function failed() {
     voiceError = true
@@ -116,7 +120,6 @@ function speak(id, button) {
     toast('ההשמעה נכשלה. נסו לבחור קול אחר או להתקין קול בערבית.')
   }
   if (!selected || !window.SpeechSynthesisUtterance) return failed()
-  const item = byId[id]
   const speech = new SpeechSynthesisUtterance(item.ttsArabic || item.arabic)
   speech.voice = selected
   speech.lang = selected.lang
@@ -131,6 +134,35 @@ function speak(id, button) {
   }
   speech.onstart = () => { voiceError = false; alerts() }
   try { synth.speak(speech) } catch { stopSpeaking(); failed() }
+}
+
+function speak(id, button) {
+  stopSpeaking()
+  const item = byId[id]
+  if (!item) return
+  // Pre-generated Levantine (Syrian) recordings play first; the device voice is only a fallback.
+  if (!clip) clip = new Audio()
+  const token = {}
+  activeSpeech = token
+  button.classList.add('speaking')
+  const finish = () => {
+    if (activeSpeech !== token) return
+    button.classList.remove('speaking')
+    activeSpeech = null
+  }
+  const fallback = () => {
+    if (activeSpeech !== token) return
+    clip.onended = clip.onerror = null
+    speakSynth(item, button)
+  }
+  clip.onended = finish
+  clip.onerror = fallback
+  clip.src = './audio/' + encodeURIComponent(item.id) + '.mp3'
+  clip.playbackRate = Number(state.speed) || 1
+  try {
+    const started = clip.play()
+    if (started?.catch) started.catch(fallback)
+  } catch { fallback() }
 }
 
 function speed() {
