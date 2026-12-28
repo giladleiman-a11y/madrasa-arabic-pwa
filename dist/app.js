@@ -1,22 +1,20 @@
 import course from './data/curriculum.js'
 import { icon, illustration } from './art.js'
-import { normalize, checkAnswer, schedule, unitNumber, material, shuffle, drill } from './study.js'
+import { normalize, checkAnswer, schedule, unitNumber, material, shuffle, drill, weakItems } from './study.js'
 
-const { lessons, studentName } = course
+import { createSync, authMessage } from './supabase-sync.js'
+import { isSupabaseConfigured } from './supabase-config.js'
+import { loadState, markUnit, recordQuiz, dateKey, streaks, today } from './progress.js'
+
+const { lessons } = course
 const videos = lessons.flatMap(l => l.videos)
 const items = lessons.flatMap(l => l.items)
 const byId = Object.fromEntries(items.map(i => [i.id, i]))
-const initial = lessons[1].videos.find(v => unitNumber(v) === 6)
+const initial = videos[0]
 const key = 'madrasa_pwa_state_v1'
-const state = {
-  watched: videos.slice(0, initial.num - 1).map(v => v.id), last: initial.id,
-  reviews: {}, speed: 1, script: true, list: false, metric: 'watch'
-}
-let storageError = false
-try {
-  const saved = JSON.parse(localStorage.getItem(key))
-  if (saved && Array.isArray(saved.watched) && saved.reviews) Object.assign(state, saved)
-} catch { storageError = true }
+let storageError = false, state
+try { state = loadState(JSON.parse(localStorage.getItem(key))) }
+catch { storageError = true; state = loadState() }
 
 const $ = selector => document.querySelector(selector)
 const main = $('#main')
@@ -30,7 +28,10 @@ const countDone = l => l.videos.filter(watched).length
 const mastery = l => percent(l.items.filter(i => state.reviews[i.id]?.rating >= 2).length, l.items.length)
 const due = () => items.filter(i => state.reviews[i.id]?.due <= Date.now())
   .sort((a, b) => state.reviews[a.id].due - state.reviews[b.id].due)
-const dueLabel = () => due().length === 1 ? 'כרטיסייה אחת' : due().length+' כרטיסיות'
+function dueLabel() {
+  const n = due().length
+  return !n ? 'אין חזרות כרגע' : n === 1 ? 'כרטיסייה אחת' : n+' כרטיסיות'
+}
 const name = l => l.title.split(' — ')[0]
 const subject = l => l.title.split(' — ')[1] || 'היכרות עם השפה הערבית'
 const meter = p => `<div class="meter"><div style="width:${p}%"></div></div>`
@@ -43,7 +44,13 @@ const unitUrl = v => 'unit/' + v.num
 let session, route, toastTimer, voiceError = false, activeSpeech
 const synth = window.speechSynthesis
 
-function save() {
+const sync = createSync(state,persist,updateStatus,accountRefresh)
+function save(progress = false) {
+  persist()
+  if (progress) sync.queue()
+}
+
+function persist() {
   try { localStorage.setItem(key, JSON.stringify(state)) }
   catch { storageError = true; alerts() }
 }
@@ -54,26 +61,43 @@ function toast(message) {
   toastTimer = setTimeout(() => $('#toast').textContent = '', 3300)
 }
 
-function voice() {
-  const voices = synth?.getVoices().filter(v => /^ar([-_]|$)/i.test(v.lang)) || []
-  const locale = v => v.lang.replace('_','-').toLowerCase()
-  const available = navigator.onLine ? voices : voices.filter(v => v.localService)
-  for (const lang of ['ar-jo','ar-lb','ar-eg','ar-sa']) {
-    const best = available.find(v => locale(v) === lang)
-    if (best) return best
+function arabicVoices() {
+  const order = ['ar-lb','ar-jo','ar-ps','ar-eg','ar-sa','ar-001']
+  const rank = v => {
+    const n = order.indexOf(v.lang.replace('_','-').toLowerCase())
+    return n >= 0 ? n : /majed/i.test(v.name) ? 5 : 6
   }
-  return available[0]
+  return (synth?.getVoices() || []).filter(v=>/^ar([-_]|$)/i.test(v.lang))
+    .sort((a,b)=>rank(a)-rank(b))
+}
+const voiceId = v => v.voiceURI || v.name+'-'+v.lang
+function voice() {
+  const voices = arabicVoices().filter(v=>navigator.onLine || v.localService)
+  return voices.find(v=>voiceId(v)===state.voice) || voices[0]
+}
+function voiceMenus() {
+  const voices = arabicVoices()
+  for (const menu of document.querySelectorAll('.voices')) {
+    menu.innerHTML = voices.length > 1 ? `<label>קול בערבית<select>
+      <option value="">בחירה אוטומטית</option>
+      ${voices.map(v=>`<option value="${escape(voiceId(v))}" ${state.voice===voiceId(v)?'selected':''}>${escape(v.name)} (${escape(v.lang)})</option>`).join('')}
+      </select></label>` : ''
+  }
+}
+function speechSettings() {
+  return `<h3>מהירות ההשמעה</h3>${speed()}<div class="voices"></div>${warning}
+    <p>רוב קולות המערכת מבוססים על ערבית ספרותית. הוספנו ניקוד מלא והפסקות כדי לקרב את ההגייה לערבית מדוברת. ההגייה משתנה מקול לקול.</p>`
 }
 
 function alerts() {
   const messages = []
-  if (!navigator.onLine) messages.push('אין חיבור לאינטרנט. אפשר להמשיך לתרגל, והסרטונים יחזרו עם החיבור.')
+  if (!navigator.onLine) messages.push('אין חיבור לאינטרנט. אפשר להמשיך לתרגל. הסרטונים זמינים רק בחיבור לרשת.')
   if (storageError) messages.push('השמירה בדפדפן חסומה. ההתקדמות עלולה להימחק בסגירה.')
   $('#alerts').innerHTML = messages.map(m => `<div class="notice">${m}</div>`).join('')
   const warning = voiceError || !voice() || !window.SpeechSynthesisUtterance
   document.querySelectorAll('.voice-alert').forEach(el => {
     el.hidden = !warning
-    el.textContent = warning ? 'ב־iPhone או ב־Mac הורד קול ערבי בהגדרות › נגישות › קריאה ודיבור › קולות.' : ''
+    el.textContent = warning ? 'לא מצאנו קול זמין בערבית. ב־iPhone וב־Mac אפשר להוריד קול בערבית בהגדרות הנגישות.' : ''
   })
 }
 
@@ -89,10 +113,11 @@ function speak(id, button) {
   function failed() {
     voiceError = true
     alerts()
-    toast('להשמעה, יש להפעיל קול בערבית בהגדרות הנגישות › קריאה ודיבור › קולות')
+    toast('ההשמעה נכשלה. נסו לבחור קול אחר או להתקין קול בערבית.')
   }
   if (!selected || !window.SpeechSynthesisUtterance) return failed()
-  const speech = new SpeechSynthesisUtterance(byId[id].arabic)
+  const item = byId[id]
+  const speech = new SpeechSynthesisUtterance(item.ttsArabic || item.arabic)
   speech.voice = selected
   speech.lang = selected.lang
   speech.rate = state.speed
@@ -105,7 +130,7 @@ function speak(id, button) {
     if (event.error) failed()
   }
   speech.onstart = () => { voiceError = false; alerts() }
-  synth.speak(speech)
+  try { synth.speak(speech) } catch { stopSpeaking(); failed() }
 }
 
 function speed() {
@@ -116,26 +141,176 @@ function speed() {
 const warning = '<div class="notice voice-alert" hidden></div>'
 function settings() {
   dialog.innerHTML = `<div class="row"><h2 id="settings-title">הגדרות למידה</h2>${btn('close', icon('close'), 'round', 'סגירה')}</div>
-    <p>הלמידה של ${studentName} • מדרסה 2.0</p>
-    <h3>מהירות הגייה</h3>${speed()}${warning}
+    ${speechSettings()}
     <label class="check"><input type="checkbox" id="script" ${state.script?'checked':''}> הצגת כתב ערבי לצד התעתיק העברי</label>
     <h3>איך נמדדת השליטה בחומר?</h3>
-    <p>אחוז המילים והביטויים שענית עליהם נכון או דירגת כטוב או קל בתרגול האחרון שלהם. פריט ששכחת יחזור לתרגול אחרי עשר דקות.</p>
-    <p>ההתקדמות נשמרת בדפדפן הזה במכשיר הזה.</p>
+    <p>מילה או ביטוי נחשבים מוכרים אם בפעם האחרונה עניתם נכון או דירגתם את הכרטיסייה כ״טוב״ או ״קל״. אחרי טעות נציע חזרה כעבור עשר דקות.</p>
+    <p>את היעד היומי ואת פרטי החשבון אפשר לעדכן בפרופיל.</p>
     ${btn('close','סיום','primary wide')}`
+  voiceMenus()
   alerts()
   dialog.showModal()
 }
 
 function header(active) {
-  const tabs = [['home','home','בית'],['lessons','lessons','שיעורים'],['quiz','pen','מבחן כתיבה'],['cards','cards','כרטיסיות'],['audio','audio','הגייה']]
+  const tabs = [['home','home','בית'],['lessons','lessons','שיעורים'],['quiz','pen','כתיבה'],['cards','cards','כרטיסיות'],['audio','audio','הגייה'],['profile','profile','פרופיל']]
   $('#header').innerHTML = `<div class="shell top">
     <a class="brand" href="#home"><img src="./icons/mark.svg" alt="" width="42" height="42">מדרסה</a>
     <nav aria-label="ניווט ראשי">${tabs.map(([url, glyph, title]) =>
       `<a href="#${url}" ${url===active?'aria-current="page"':''}>${icon(glyph)}${title}</a>`).join('')}</nav>
-    <div class="tools">${btn('settings',icon('settings'),'round','הגדרות למידה')}
-    <span class="avatar" aria-label="${studentName}">${studentName[0]}</span></div></div>`
+    <div class="tools"><a href="#profile" aria-label="פרופיל ומצב הסנכרון">${pill()}</a>
+    ${btn('settings',icon('settings'),'round','הגדרות למידה')}</div></div>`
 }
+
+const statuses = { guest:'אורח', unconfigured:'אורח', syncing:'מסנכרן…', synced:'מסונכרן', offline:'אופליין', error:'שגיאת סנכרון' }
+const pill = () => `<span class="sync" role="status" data-status="${sync.status}">${statuses[sync.status]}</span>`
+function updateStatus(status) {
+  document.querySelectorAll('.sync').forEach(el=>{
+    el.dataset.status = status
+    el.textContent = statuses[status]
+  })
+  if ($('#retry')) $('#retry').hidden = status!=='error'
+}
+
+function accountRefresh(changed) {
+  if (changed) {
+    if (session && !sync.user) location.hash='home'
+    return render()
+  }
+  if (route==='unit') {
+    const v = videos[Number(location.hash.split('/')[1])-1]
+    if (v && $('.watch')) $('.watch').outerHTML=watchButton(v,true)
+  } else if (route==='profile') {
+    $('#summary').innerHTML = summary()
+    const form = $('#preferences')
+    if (!form.dataset.edited) {
+      form.displayName.value = state.displayName
+      form.goal.value = state.dailyGoalMinutes
+    }
+  } else if (['home','lessons','lesson'].includes(route)) {
+    const y = window.scrollY
+    render()
+    window.scrollTo(0,y)
+  }
+}
+
+function profile() {
+  const logged = !!state.owner
+  return `<div class="row profile-title"><h1>הפרופיל שלי</h1>${pill()}</div>
+    <div class="profile-layout"><aside>
+      <section class="panel account">
+        <div class="row"><h2>החשבון שלי</h2><small class="here">${logged?'מחובר':'אורח'}</small></div>
+        <div id="retry" ${sync.status==='error'?'':'hidden'}><p>כרגע אין גישה לענן. אפשר להמשיך ללמוד במכשיר הזה.</p>${btn('retry','ניסיון נוסף','text-link')}</div>
+        ${logged ? `<p dir="auto">${escape(sync.user?.email || 'ההתקדמות זמינה במכשיר הזה.')}</p>${btn('logout','התנתקות','text-link')}` :
+        isSupabaseConfigured() ? `<p>אחרי הכניסה נצרף לחשבון את ההתקדמות ששמורה במכשיר הזה.</p>
+          <form id="auth" novalidate>
+            <label>דוא״ל<input dir="ltr" name="email" type="email" autocomplete="email" required></label>
+            <label>סיסמה<input dir="ltr" name="password" type="password" autocomplete="current-password" required></label>
+            <div class="row"><button value="login" class="primary">כניסה</button><button value="signup" class="secondary">הרשמה</button></div>
+          </form>${btn('google','המשך עם Google','secondary wide')}` :
+        '<p>מצב אורח פעיל. ההתקדמות נשמרת בדפדפן הזה. כשהשירות יחובר לענן, הסנכרון יתחיל אוטומטית אחרי הכניסה לחשבון.</p>'}
+        <p role="status" id="auth-message"></p>
+        ${logged?'':btn('guest','המשך כאורח','text-link')}
+        <form id="preferences" novalidate>
+          <label>שם לתצוגה<input name="displayName" autocomplete="nickname" maxlength="60" placeholder="איך לקרוא לך?" value="${escape(state.displayName)}"></label>
+          <label>יעד יומי בדקות<input name="goal" type="number" inputmode="numeric" min="5" max="180" required value="${state.dailyGoalMinutes}"></label>
+          <button class="primary wide">שמירת השינויים</button>
+        </form>
+      </section>
+      <section class="panel"><h2>הגייה</h2>${speechSettings()}</section>
+    </aside><div id="summary" data-date="${dateKey()}">${summary()}</div></div>`
+}
+
+function summary() {
+  const days = Object.values(state.dailyActivity)
+  const { current, longest } = streaks(state.dailyActivity)
+  const minutes = state.dailyActivity[dateKey()]?.minutesSpent || 0
+  const goal = state.dailyGoalMinutes
+  const p = Math.min(100,percent(minutes,goal))
+  const mastered = items.filter(i=>state.reviews[i.id]?.rating>=2).length
+  const quizzes = days.reduce((n,d)=>n+d.quizzesCompleted,0)
+  const average = quizzes ? Math.round(days.reduce((n,d)=>n+d.quizPoints,0)/quizzes) : '—'
+  const best = quizzes ? Math.max(...days.map(d=>d.quizBest)) : '—'
+  const week = Array.from({length:7},(_,i)=>{
+    const key = dateKey(i-6)
+    const d = state.dailyActivity[key]
+    const minutes = d?.minutesSpent || 0
+    const active = minutes || d?.itemsPracticed || d?.unitsWatched
+    const label = new Intl.DateTimeFormat('he',{weekday:'short'}).format(new Date(key+'T12:00:00'))
+    const detail = label+' · '+minutes+' דקות · '+(d?.itemsPracticed||0)+' תרגולים'
+    return `<div title="${detail}" aria-label="${detail}"><b>${minutes}</b><div class="track"><div style="height:${active?Math.max(6,Math.min(100,percent(minutes,goal))):0}%"></div></div>${i===6?'היום':label}</div>`
+  }).join('')
+  const stats = [['מילים וביטויים מוכרים',mastered],['פריטים שתורגלו',Object.keys(state.reviews).length],['סרטונים שנצפו',state.watched.length],
+    ['מבחנים ותרגולי יחידה',quizzes],['ציון ממוצע',average],['ציון שיא',best]]
+  return `<div class="highlights">
+    <section class="panel"><h3>${icon('flame')} רצף הלמידה</h3><strong>${current===1?'יום אחד':current+' ימים'}</strong><p>הרצף הארוך ביותר · ${longest===1?'יום אחד':longest+' ימים'}</p></section>
+    <section class="panel"><h3>${icon('target')} היעד היומי</h3><strong>${minutes} מתוך ${goal}</strong><p>דקות למידה היום</p>${meter(p)}</section></div>
+    <section class="panel"><h2>שבוע הלמידה שלי</h2><p>דקות לימוד בשבעת הימים האחרונים</p><div class="week">${week}</div></section>
+    <section class="panel"><h2>הלמידה שלי במספרים</h2>
+      <dl>${stats.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
+      ${link('cards/weak',icon('review')+'חזרה על נקודות חלשות','primary wide')}
+      <p>נתרגל עד עשר כרטיסיות שהיו קשות לך. אם אין כאלה, נתחיל בכרטיסיות חדשות.</p></section>
+    <section class="panel"><h2>התקדמות לפי שיעור</h2><p>כדי להשלים יחידה יש לסמן שצפיתם בסרטון ולסיים את התרגול שלה.</p>
+      ${lessons.map(l=>{
+        const done = percent(l.videos.filter(v=>state.unitProgress[v.id]?.completed).length,l.videos.length)
+        return `<a class="breakdown" href="#lesson/${l.lessonNum}"><b>${name(l)}</b>
+          <div>השלמה ${done}%${meter(done)}</div><div>שליטה ${mastery(l)}%${meter(mastery(l))}</div></a>`
+      }).join('')}</section>`
+}
+
+function preferences(form) {
+  if (!form.goal.checkValidity()) return toast('בחרו יעד של 5 עד 180 דקות ביום, בדקות שלמות.')
+  state.displayName = form.displayName.value.trim()
+  state.dailyGoalMinutes = Number(form.goal.value)
+  state.preferencesAt = Date.now()
+  delete form.dataset.edited
+  save(true)
+  accountRefresh(false)
+  toast('השינויים נשמרו')
+}
+
+async function accountAction(action) {
+  const message = $('#auth-message')
+  const form = $('#auth')
+  const email = form?.email.value.trim(), password = form?.password.value
+  if (action==='login' || action==='signup') {
+    if (!form.email.validity.valid || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return message.textContent='הקלידו כתובת דוא״ל תקינה.'
+    if (!password) return message.textContent='הקלידו סיסמה.'
+    if (action==='signup' && password.length<8) return message.textContent='להרשמה נדרשת סיסמה של שמונה תווים לפחות.'
+  }
+  const buttons = document.querySelectorAll('#auth button,.account [data-action]')
+  buttons.forEach(b=>b.disabled=true)
+  message.textContent='רק רגע…'
+  try { message.textContent = await sync.auth(action,email,password) || '' }
+  catch (error) { message.textContent=authMessage(error) }
+  finally { buttons.forEach(b=>b.disabled=false) }
+}
+
+// Count foreground time only on learning screens. Cap idle time outside the video player.
+let tick = Date.now(), interaction = tick
+for (const event of ['pointerdown','keydown','scroll']) {
+  window.addEventListener(event,()=>{ interaction=Date.now() },{passive:true})
+}
+function activityTick() {
+  const now = Date.now(), elapsed = now-tick
+  tick = now
+  if (document.hidden || dialog.open || elapsed>15000 || elapsed<=0) return
+  if (!['cards','quiz','drill','unit','audio'].includes(route)) return
+  if (session && session.pos>=session.queue.length) return
+  if (now-interaction > 90000 && document.activeElement?.tagName!=='IFRAME') return
+  const day = today(state)
+  day.extraMs = (day.extraMs || 0)+elapsed
+  if (day.extraMs >= 60000) {
+    day.extraMs -= 60000
+    day.minutesSpent++
+    save(true)
+  }
+}
+setInterval(activityTick,5000)
+document.addEventListener('visibilitychange',()=>{ tick=Date.now(); if(document.hidden) persist() })
+document.addEventListener('input',event=>{
+  if (event.target.form?.id==='preferences') event.target.form.dataset.edited='true'
+})
 
 function map() {
   const skill = state.metric === 'skill'
@@ -151,7 +326,7 @@ function map() {
       const complete = done === total, here = current().lessonNum === n && !complete
       const p = skill ? mastery(l) : percent(done,total)
       const badge = complete ? `<small class="done">${icon('check',14)}הושלם</small>` :
-        here ? '<small class="here">בלמידה</small>' : ''
+        here ? '<small class="here">'+(state.watched.length||state.last!==initial.id?'בתהליך':'מתחילים כאן')+'</small>' : ''
       return `<a class="panel lesson ${here?'current':''}" href="#lesson/${n}">
         <div class="lesson-top"><div><div class="title"><h3>${name(l)}</h3>${badge}</div>
         <p>${escape(subject(l))}</p></div>${illustration(n)}</div>
@@ -163,10 +338,12 @@ function map() {
 
 function dashboard() {
   const v = current(), done = videos.filter(watched).length, p = percent(done,videos.length)
+  const fresh = !done && v===initial && !Object.keys(state.reviews).length
+  const minutes = state.dailyActivity[dateKey()]?.minutesSpent || 0
   return `<section class="hero">
-    <div class="welcome"><h1>אהלן, ${studentName}!<svg width="32" height="33" viewBox="0 0 32 33" aria-hidden="true"><path stroke="#eba43e" stroke-width="4.5" stroke-linecap="round" d="M24 12 21 3M15 19 4 11M13 28 4 29"/></svg></h1>
-    <p>${name(lessons[v.lessonNum])} <i></i> יחידה ${unitNumber(v)} <span></span> ${escape(subject(lessons[v.lessonNum]))}</p>
-    ${link(unitUrl(v),icon('play',18)+'המשך מאיפה שעצרת')}</div>
+    <div class="welcome"><div class="eyebrow">מדרסה 2.0 · ערבית מדוברת למתחילים</div><h1>${state.displayName ? `אהלן, <bdi>${escape(state.displayName)}</bdi>!` : fresh ? "אהלן וסהלן!" : "טוב שחזרתם!"}<svg width="32" height="33" viewBox="0 0 32 33" aria-hidden="true"><path stroke="#eba43e" stroke-width="4.5" stroke-linecap="round" d="M24 12 21 3M15 19 4 11M13 28 4 29"/></svg></h1>
+    <p>${name(lessons[v.lessonNum])} <i></i> יחידה ${unitNumber(v)} <span></span> ${escape(v.unitLabel.split(' - ').at(-1))}</p>
+    ${link(unitUrl(v),icon('play',18)+(fresh?'מתחילים ללמוד':'להמשך הלמידה'))} <a class="goal-link" href="#profile">${icon('target',18)} ${minutes} מתוך ${state.dailyGoalMinutes} דקות היום</a></div>
     </section>
     <div class="stats">
       <a href="#lessons" class="panel stat"><div class="ring" style="--p:${p}%"><b>${p}%</b></div>
@@ -178,9 +355,9 @@ function dashboard() {
     </div><section id="map">${map()}</section>`
 }
 
-function watchButton(v) {
+function watchButton(v, full = false) {
   const done = watched(v)
-  return `<button type="button" aria-pressed="${done}" aria-label="סימון ${v.unitLabel} כנצפתה" data-action="watch/${v.num}" class="watch">${icon('check',19)}</button>`
+  return `<button type="button" aria-pressed="${done}" aria-label="${done?'ביטול סימון הצפייה':'סמן כנצפה'} · ${escape(v.unitLabel)}" data-action="watch/${v.num}" class="watch${full?' full':''}"><span>${icon('check',19)}</span>${full ? (done?'נצפה':'סמן כנצפה') : ''}</button>`
 }
 
 function lesson(l) {
@@ -190,16 +367,16 @@ function lesson(l) {
       <div class="actions">${link('quiz/'+l.lessonNum,icon('pen')+'מבחן כתיבה')}${link('cards/'+l.lessonNum,icon('cards')+'כרטיסיות','secondary')}${link('audio/'+l.lessonNum,icon('audio')+'הגייה','secondary')}</div>
     </section>
     <div class="row section-title"><h2>יחידות השיעור</h2><span>${countDone(l)} מתוך ${l.videos.length} נצפו • ${mastery(l)}% שליטה</span></div>
-    <p class="hint">לחיצה על העיגול מסמנת יחידה כנצפתה או מבטלת את הסימון.</p>
+    <p class="hint">לחצו על העיגול כדי לסמן שצפיתם בסרטון או לבטל את הסימון.</p>
     <div class="panel units">${l.videos.map(v => `<div class="unit-row ${v === current()?'active':''}">
-      ${watchButton(v)}<a href="#${unitUrl(v)}">${v.unitLabel.split(' - ').slice(1).join(' — ')}${v===current()?'<small class="here">כאן עצרת</small>':''}${icon('play',17)}</a>
+      ${watchButton(v)}<a href="#${unitUrl(v)}">${v.unitLabel.split(' - ').slice(1).join(' — ')}${v===current()?'<small class="here">היחידה הנוכחית</small>':''}${icon('play',17)}</a>
     </div>`).join('')}</div>`
 }
 
 function player(v) {
   return navigator.onLine ?
     `<iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${v.title}" src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0"></iframe>` :
-    '<p>יש להתחבר לאינטרנט לצפייה בסרטון</p>'
+    '<p>כדי לצפות בסרטון צריך חיבור לאינטרנט.</p>'
 }
 
 function answer(i) {
@@ -215,31 +392,32 @@ function words(pool) {
 function unit(v) {
   const l = lessons[v.lessonNum], pool = material(l,v)
   const next = videos[v.num], prev = videos[v.num - 2]
-  return `${back('lesson/'+l.lessonNum, 'כל היחידות של '+name(l))}
+  return `${back('lesson/'+l.lessonNum, 'חזרה ל'+name(l))}
     <div class="row video-title"><h1>${v.unitLabel.replaceAll(' - ',' · ')}</h1>
-    <a class="text-link" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">פתח ביוטיוב ${icon('external',17)}</a></div>
+    <a class="text-link" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">צפייה ב־YouTube ${icon('external',17)}</a></div>
     <div id="player">${player(v)}</div>
-    <div class="row video-actions"><div>${watchButton(v)}${watched(v)?'נצפתה':'סמן כנצפתה'}</div>
+    <div class="row video-actions"><div>${watchButton(v,true)}</div>
       <div>${prev?link(unitUrl(prev),'הקודמת','text-link'):''}${next?link(unitUrl(next),'ליחידה הבאה '+icon('arrow',17),'text-link'):link('home','לבית','text-link')}</div></div>
-    ${link('drill/'+v.num,icon('pen')+'תרגל עכשיו את היחידה','primary wide')}
-    <div class="row section-title"><h2>${pool===l.items?'אוצר מילים מהשיעור':'מילים וביטויים ביחידה'}</h2>${speed()}</div>
+    ${link('drill/'+v.num,icon('pen')+'לתרגול היחידה','primary wide')}
+    <div class="row section-title"><h2>מילים וביטויים ביחידה</h2>${speed()}</div>
     ${warning}<div class="panel">${words(pool)}</div>`
 }
 
 function filter(mode, selected) {
   const options = [['all','כל השיעורים'], ...lessons.map(l => [String(l.lessonNum), name(l)])]
+  if (selected==='weak') options.unshift(['weak','נקודות חלשות'])
   if (selected==='due') options.unshift(['due','חזרות להיום'])
   return `<label class="filter"><select id="deck" aria-label="בחירת שיעור" data-mode="${mode}">
   ${options.map(([id,label]) => `<option value="${id}" ${selected===id?'selected':''}>${label}</option>`).join('')}</select>${icon('down',17)}</label>`
 }
 
 function poolFor(id) {
-  return id==='due' ? due() : lessons[id]?.items || items
+  return id==='weak' ? weakItems(items,state.reviews) : id==='due' ? due() : lessons[id]?.items || items
 }
 
 function audioPage(deck) {
-  return `<h1>השמעת הגייה</h1>
-    <p>בחר מילה או ביטוי ולחץ על הרמקול כדי לשמוע את ההגייה בערבית.</p>
+  return `<h1>אוצר מילים והגייה</h1>
+    <p>לחצו על הרמקול לצד מילה או ביטוי כדי לשמוע איך אומרים אותם בערבית.</p>
     <div class="row filters">${filter('audio',deck)}${speed()}</div>
     <label class="search">${icon('search')}<input type="search" id="search" autocomplete="off" placeholder="חיפוש בעברית, בתעתיק או בערבית" aria-label="חיפוש באוצר המילים"></label>
     ${warning}<div class="panel" id="words">${words(poolFor(deck))}</div>`
@@ -257,18 +435,19 @@ function start(mode, deck) {
 function practice() {
   const { mode, deck, video, queue, pos, hits } = session
   const cards = mode === 'cards'
-  const title = video ? 'תרגול מיידי' : cards ? 'כרטיסיות וחזרות' : 'מבחן כתיבה באותיות עבריות'
+  const title = deck==='weak' ? 'חזרה על נקודות חלשות' : video ? 'תרגול היחידה' : cards ? 'כרטיסיות וחזרות' : 'מבחן כתיבה באותיות עבריות'
   const top = video ? back(unitUrl(video),video.unitLabel) :
     `<div class="row filters">${filter(mode,deck)}
       ${cards ? link(deck==='due'?'cards':'cards/due',icon('review',19)+(deck==='due'?'לכל הכרטיסיות':`חזרות להיום (${due().length})`),'secondary') : ''}</div>`
   let body
   if (!queue.length) {
-    body = `<section class="panel empty">${illustration(1)}<h2>אין חזרות להיום</h2><p>אחרי תרגול בכתיבה או בכרטיסיות, המילים יופיעו כאן במועד החזרה שלהן.</p>${link('cards','תרגול כרטיסיות')}</section>`
+    body = deck==='weak' ? `<section class="panel empty"><h2>כל הכרטיסיות מוכרות לך!</h2>${link('cards','לכל הכרטיסיות')}</section>` :
+      `<section class="panel empty">${illustration(1)}<h2>אין חזרות להיום</h2><p>אחרי תרגול בכתיבה או בכרטיסיות, המילים יופיעו כאן במועד החזרה שלהן.</p>${link('cards','תרגול כרטיסיות')}</section>`
   } else if (pos === queue.length) {
-    body = `<section class="panel empty">${illustration(8)}<h2>כל הכבוד, ${studentName}!</h2>
-      <p>${cards ? `דירגת ${pos} כרטיסיות. מועדי החזרות עודכנו.` : `ענית נכון על ${hits} מתוך ${pos} שאלות.`}</p>
+    body = `<section class="panel empty">${illustration(8)}<h2>כל הכבוד!</h2>
+      <p>${cards ? `מספר הכרטיסיות בסבב · ${pos}. מועדי החזרה עודכנו.` : `תשובות נכונות · ${hits} מתוך ${pos} · ציון ${percent(hits,pos)}`}</p>
       <div class="actions">${btn('restart',deck==='due'?'בדיקת חזרות נוספות':'תרגול נוסף')}
-      ${video ? link(unitUrl(video),'חזרה ליחידה','secondary') : link('home','חזרה לבית','secondary')}</div></section>`
+      ${video ? link(unitUrl(video),'חזרה ליחידה','secondary') : link('home','לעמוד הבית','secondary')}</div></section>`
   } else {
     body = `<div class="row counter"><b>${deck==='due'?'חזרות להיום':cards?'כרטיסייה':'שאלה'} ${pos+1} מתוך ${queue.length}</b>
       ${speed()}</div>${meter(percent(pos,queue.length))}
@@ -279,11 +458,11 @@ function practice() {
 
 function question(i) {
   const { result, typed, pos, queue, video } = session
-  const message = { right:'נכון מאוד!', near:'כמעט! שים לב לכתיב המדויק', wrong:'התשובה הנכונה' }
+  const message = { right:'נכון מאוד!', near:'כמעט! כך כותבים את התשובה', wrong:'התשובה הנכונה' }
   let prompt = i.hebrew, instruction = 'איך אומרים בערבית מדוברת?'
-  let controls = `<form id="quiz"><input id="typed" type="text" lang="he" dir="rtl" placeholder="כתוב באותיות עבריות" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" required maxlength="150" aria-label="תשובה באותיות עבריות" ${result?'readonly':''} value="${escape(typed)}">
-    ${!result ? '<button class="primary wide">בדיקת תשובה</button>'+btn('skip','לא יודע','text-link') : ''}</form>`
-  if (video && queue.indexOf(i) < pos && !(pos===3 && queue.every(item => item===i))) {
+  let controls = `<form id="quiz"><input id="typed" type="text" lang="he" dir="rtl" placeholder="תשובה באותיות עבריות" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" required maxlength="150" aria-label="תשובה באותיות עבריות" ${result?'readonly':''} value="${escape(typed)}">
+    ${!result ? '<button class="primary wide">בדיקת תשובה</button>'+btn('skip','הצגת התשובה','text-link') : ''}</form>`
+  if (video && (pos===1 || pos===4)) {
     const reverse = pos % 2 === 1
     const field = reverse ? 'hebrew' : 'translit'
     if (reverse) {
@@ -291,7 +470,7 @@ function question(i) {
       instruction = 'מה המשמעות בעברית?'
     }
     if (!session.choices) {
-      const others = shuffle(lessons[video.lessonNum].items.filter(item =>
+      const others = shuffle(material(lessons[video.lessonNum],video).filter(item =>
         item.hebrew !== i.hebrew && item.translit !== i.translit))
       session.choices = shuffle([i,...others.slice(0,3)])
     }
@@ -316,17 +495,21 @@ function flashcard(i) {
   return session.flipped ?
     `<div class="panel flash flipped">${btn('flip',escape(i.hebrew)+icon('flip',18),'text-link')}
       ${answer(i)}${audio(i)}</div>${warning}
-    <h3 class="rating-title">איך היה להיזכר?</h3><div class="ratings">
+    <h3 class="rating-title">כמה קל היה להיזכר בתשובה?</h3><div class="ratings">
       ${labels.map((label,r) => btn('rate/'+r,`${label}<span>${interval(r)}</span>`,'secondary')).join('')}</div>` :
     btn('flip',`<span>איך אומרים בערבית?</span><strong>${escape(i.hebrew)}</strong>
-      <span class="text-link">${icon('flip')}הפוך כרטיסייה</span>`,'panel flash')
+      <span class="text-link">${icon('flip')}להצגת התשובה</span>`,'panel flash')
 }
 
 function record(rating) {
   const { queue,pos } = session
   const id = queue[pos].id
   state.reviews[id] = schedule(state.reviews[id], rating)
-  save()
+  today(state).itemsPracticed++
+  if (session.mode!=='cards' && pos+1===queue.length) {
+    recordQuiz(state,percent(session.hits,queue.length),session.video)
+  }
+  save(true)
 }
 
 function advance() {
@@ -357,18 +540,17 @@ function submit(text, selected) {
 }
 
 function toggleWatched(v, el) {
-  if (watched(v)) state.watched = state.watched.filter(id => id !== v.id)
-  else {
-    state.watched.push(v.id)
+  markUnit(state,v.id,!watched(v))
+  if (watched(v)) {
     if (v===current()) {
       const next = videos.slice(v.num).find(video => !watched(video)) || videos.find(video => !watched(video))
       if (next) state.last = next.id
     }
   }
-  save()
+  save(true)
   if (route==='unit') {
-    el.setAttribute('aria-pressed',watched(v))
-    el.nextSibling.textContent = watched(v)?'נצפתה':'סמן כנצפתה'
+    el.outerHTML = watchButton(v,true)
+    $('.watch').focus({preventScroll:true})
   } else {
     main.innerHTML = lesson(lessons[v.lessonNum])
     $(`[data-action="watch/${v.num}"]`).focus({preventScroll:true})
@@ -377,7 +559,7 @@ function toggleWatched(v, el) {
 
 function render() {
   const [page,id] = location.hash.slice(1).split('/')
-  const deck = /^[0-8]$/.test(id) || (page==='cards' && id==='due') ? id : 'all'
+  const deck = /^[0-8]$/.test(id) || (page==='cards' && ['due','weak'].includes(id)) ? id : 'all'
   const video = videos[Number(id)-1]
   route = page || 'home'
   stopSpeaking()
@@ -398,12 +580,15 @@ function render() {
   } else if (route==='audio') {
     main.classList.add('narrow')
     main.innerHTML = audioPage(deck)
+  } else if (route==='profile') {
+    main.innerHTML = profile()
   } else if (route==='lessons') {
     main.innerHTML = `<h1>ערבית מדוברת למתחילים</h1><section id="map">${map()}</section>`
   } else {
     route = 'home'
     main.innerHTML = dashboard()
   }
+  voiceMenus()
   header(['unit','lesson','drill'].includes(route)?'lessons':route)
   alerts()
   document.title = (main.querySelector('h1')?.textContent || 'ערבית מדוברת')+' | מדרסה'
@@ -416,6 +601,9 @@ document.addEventListener('click', event => {
   if (!el) return
   const [action,id] = el.dataset.action.split('/')
   switch (action) {
+    case 'retry': sync.start(); break
+    case 'google': case 'logout': accountAction(action); break
+    case 'guest': location.hash='home'; break
     case 'settings': settings(); break
     case 'close': dialog.close(); break
     case 'watch': toggleWatched(videos[Number(id)-1],el); break
@@ -426,6 +614,7 @@ document.addEventListener('click', event => {
       $('#map').innerHTML = map()
       break
     case 'speed':
+      stopSpeaking()
       state.speed = Number(id)
       save()
       document.querySelectorAll('.speed button').forEach(b => b.setAttribute('aria-pressed',b.dataset.action===el.dataset.action))
@@ -444,6 +633,14 @@ document.addEventListener('click', event => {
 
 document.addEventListener('change', event => {
   const { id, value, checked, dataset } = event.target
+  if (event.target.matches('.voices select')) {
+    stopSpeaking()
+    state.voice=value
+    voiceError=false
+    save()
+    voiceMenus()
+    alerts()
+  }
   if (id==='deck') location.hash = dataset.mode + '/' + value
   if (id==='metric') { state.metric = value; save(); $('#map').innerHTML = map() }
   if (id==='script') {
@@ -470,6 +667,9 @@ document.addEventListener('input', event => {
 
 document.addEventListener('submit', event => {
   event.preventDefault()
+  if (event.target.id==='preferences') return preferences(event.target)
+  if (event.target.id==='auth') return accountAction(event.submitter?.value || 'login')
+  if (event.target.id!=='quiz') return
   if (session.result) return advance()
   const field = $('#typed')
   if (!/[א-ת]/.test(field.value) || /[^א-ת\p{M}\p{P}\s]/u.test(field.value)) {
@@ -478,8 +678,9 @@ document.addEventListener('submit', event => {
   } else submit(field.value)
 })
 
-synth?.addEventListener('voiceschanged', () => { voiceError = false; alerts() })
+synth?.addEventListener('voiceschanged', () => { voiceError = false; voiceMenus(); alerts() })
 function network() {
+  voiceMenus()
   alerts()
   if ($('#player')) $('#player').innerHTML = player(videos[Number(location.hash.split('/')[1])-1])
 }
@@ -488,11 +689,16 @@ window.addEventListener('offline',network)
 window.addEventListener('hashchange',render)
 function refreshDue() {
   if ($('#due')) $('#due').textContent = dueLabel()
+  if (route==='profile' && $('#summary').dataset.date!==dateKey()) {
+    $('#summary').innerHTML = summary()
+    $('#summary').dataset.date=dateKey()
+  }
   if (session?.deck==='due' && !session.queue.length && due().length) render()
 }
 window.addEventListener('focus',refreshDue)
 setInterval(refreshDue,30000)
 render()
-if ('serviceWorker' in navigator) {
+sync.start()
+if (window.isSecureContext && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => toast('לא ניתן להפעיל כרגע את המצב הלא מקוון'))
 }

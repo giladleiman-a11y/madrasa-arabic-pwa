@@ -12,9 +12,7 @@ if [[ -z "$nodebin" ]]; then
   echo "נדרשת התקנה של Node.js 24"
   exit 1
 fi
-if [[ ! -f public/data/curriculum.js || curriculum-spec.json -nt public/data/curriculum.js ]]; then
-  "$nodebin" build.mjs
-fi
+"$nodebin" build.mjs
 url="http://localhost:4173"
 if curl -fsS "$url/manifest.json" 2>/dev/null | grep -q 'מדרסה'; then
   open "$url"

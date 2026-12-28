@@ -1,13 +1,15 @@
 {
   "name": "מדרסה — ערבית מדוברת",
   "short_name": "מדרסה",
+  "id": "./",
+  "description": "קורס ערבית מדוברת למתחילים עם סרטונים, כרטיסיות ותרגול אישי.",
   "lang": "he",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fcfaf5",
-  "theme_color": "#fcfaf5",
+  "background_color": "#faf7ef",
+  "theme_color": "#faf7ef",
   "icons": [
     {
       "src": "./icons/icon-192.png",

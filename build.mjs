@@ -14,13 +14,27 @@ const videos = c.lessons.flatMap(l => l.videos)
 const items = c.lessons.flatMap(l => l.items)
 assert.equal(c.lessons.length,9)
 assert.equal(c.totalVideos,70)
-assert.equal(c.totalItems,118)
-for (const [all,total] of [[videos,70],[items,118]]) {
+assert.equal(c.totalItems,items.length)
+assert(items.length >= 350)
+const videoMetadata = videos.map(({num,lessonNum,id,title})=>[num,lessonNum,id,title])
+assert.equal(createHash('sha256').update(JSON.stringify(videoMetadata)).digest('hex'),
+  '98807659c340cbf326223926185cae6a9249beb1a9de5a8525f47294fc41d711','Original video metadata changed')
+for (const [n,count] of [7,26,17,13,12,11,13,12,7].entries()) {
+  for (let i=1;i<=count;i++) assert(c.lessons[n].items.some(item=>item.id==='l'+n+'_i'+i))
+}
+const schema = read('supabase/schema.sql').toLowerCase().replace(/\s+/g,' ')
+for (const table of ['profiles','unit_progress','flashcard_progress','daily_activity']) {
+  assert(schema.includes('alter table public.'+table+' enable row level security;'), table)
+  for (const action of ['select','insert','update','delete']) {
+    assert(schema.includes('on public.'+table+' for '+action+' to authenticated'),table+' '+action)
+  }
+}
+for (const [all,total] of [[videos,70],[items,c.totalItems]]) {
   assert.equal(all.length,total)
   assert.equal(new Set(all.map(i => i.id)).size,total)
 }
 const nonempty = value => typeof value === 'string' && !!value.trim()
-assert(nonempty(c.studentName) && nonempty(c.courseTitle))
+assert(nonempty(c.courseTitle))
 videos.forEach((v,n) => assert.equal(v.num,n+1))
 for (const [n,l] of c.lessons.entries()) {
   assert.equal(l.lessonNum,n)
@@ -31,7 +45,11 @@ for (const [n,l] of c.lessons.entries()) {
   for (const i of l.items) {
     assert(units.includes(i.unit),i.id)
     assert([i.id,i.hebrew,i.arabic,i.translit,i.plain,i.kind].every(nonempty),i.id)
-    assert(Array.isArray(i.accepted) && i.accepted.every(nonempty))
+    assert(['word','phrase','sentence','grammar'].includes(i.kind))
+    assert(nonempty(i.ttsArabic) && i.ttsArabic.split(/\s+/).every(w=>/[ء-ي][\u064B-\u0652]/u.test(w)),i.id)
+    assert.equal(normalize(i.translit), normalize(i.plain),i.id)
+    assert(/[\u05B0-\u05C7]/u.test(i.translit) && /^[א-ת׳' ]+$/u.test(i.plain),i.id)
+    assert(Array.isArray(i.accepted) && new Set(i.accepted).size >= 2 && i.accepted.every(nonempty))
     for (const text of [i.plain, i.translit, ...i.accepted]) {
       assert(normalize(text).length)
       assert.equal(checkAnswer(i,text),'right')
@@ -40,7 +58,11 @@ for (const [n,l] of c.lessons.entries()) {
   for (const v of l.videos) {
     assert.equal(v.lessonNum,n)
     assert(nonempty(v.title) && /^[\w-]{11}$/.test(v.id),v.id)
+    assert.equal(unitNumber(v),Number(v.title.match(/יחידה (\d+)/)[1]))
+    assert(v.unitLabel.endsWith(l.topics[l.videos.indexOf(v)]))
     const q = drill(l,v)
+    assert.equal(new Set(q).size,q.length)
+    assert(q.every(i=>i.unit===unitNumber(v)))
     assert(q.length >= 4 && q.length <= 6 && q.every(i => l.items.includes(i)))
   }
 }
@@ -113,6 +135,11 @@ for (const size of [180,192,512]) {
   writeFileSync('public/icons/'+(size===180?'apple-touch-icon':'icon-'+size)+'.png',png(size))
 }
 
+const personal = /\u05d2\u05dc\u05e2\u05d3|g\x69lad|\u062c\u0644\u0639\u0627\u062f/i
+for (const file of ['curriculum-spec.json','README.md',...files('public').map(f=>'public/'+f)]) {
+  assert(!personal.test(read(file).normalize('NFD').replace(/\p{M}/gu,'')),file)
+}
+
 const assets = files('public').filter(f => f!=='sw.js').map(f => './'+f)
 const hash = createHash('sha256')
 for (const f of assets) hash.update(f).update(readFileSync('public/'+f.slice(2)))
@@ -123,18 +150,30 @@ rmSync('dist',{recursive:true,force:true})
 cpSync('public','dist',{recursive:true})
 assert.deepEqual(files('dist'), files('public'))
 for (const file of files('dist')) assert.deepEqual(readFileSync('dist/'+file),readFileSync('public/'+file))
-const required = ['index.html','app.css','app.js','study.js','art.js','city.svg','data/curriculum.js','manifest.json',
+const required = ['index.html','app.css','app.js','supabase-config.js','supabase-sync.js','progress.js','study.js','art.js','city.svg','pattern.svg','data/curriculum.js','manifest.json',
   'icons/mark.svg','icons/icon.svg','icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png']
 for (const f of required) assert(assets.includes('./'+f) && statSync('dist/'+f).size>0, f)
 const manifest = JSON.parse(read('dist/manifest.json'))
 assert.equal(manifest.display,'standalone')
 for (const icon of manifest.icons) assert(assets.includes(icon.src))
-for (const [,url] of read('dist/index.html').matchAll(/(?:src|href)="(\.\/[^"]+)"/g)) assert(assets.includes(url))
+for (const [,url] of read('dist/index.html').matchAll(/(?:src|href)="([^"]+)"/g)) assert(assets.includes(url))
+for (const [,url] of read('dist/app.css').matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) assert(assets.includes(url))
+assert.equal(manifest.start_url,'./')
+assert.equal(manifest.scope,'./')
+mkdirSync('docs',{recursive:true})
+const output = files('dist')
+for (const file of files('docs')) {
+  if (file!=='.nojekyll' && !output.includes(file)) rmSync('docs/'+file)
+}
+cpSync('dist','docs',{recursive:true})
+writeFileSync('docs/.nojekyll','',{flag:'a'})
+for (const file of output) assert.deepEqual(readFileSync('dist/'+file),readFileSync('docs/'+file))
 const scripts = files('.').filter(f => !f.startsWith('.git/') && /\.m?js$/.test(f))
 for (const file of scripts) execFileSync(process.execPath,['--check',file],{stdio:'inherit'})
+execFileSync(process.execPath,['--test','test.mjs'],{stdio:'inherit'})
 const generated = (await import('./dist/data/curriculum.js')).default
 assert.deepEqual(generated,c)
 for (const video of videos) assert(read('dist/data/curriculum.js').includes(JSON.stringify(video.id)))
 console.log(`✓ ${scripts.length} scripts passed node --check. Matching, SRS and 70 drills passed.
-✓ Exact curriculum match: 9 sections, 70 unique video IDs in order, 118 items.
-✓ dist/ verified: ${files('dist').length} files, ${assets.length} offline assets.\n${files('dist').join('  ')}`)
+✓ Exact curriculum match: 9 sections, 70 unique video IDs in order, ${items.length} items.
+✓ dist/ and docs/ verified: ${files('dist').length} files, ${assets.length} offline assets.\n${files('dist').join('  ')}`)

@@ -35,7 +35,8 @@ export function schedule(previous, rating, now = Date.now()) {
   if (interval) due.setDate(due.getDate() + interval)
   else due.setTime(now + 600000)
   return { ease: nextEase, days: interval, streak: rating ? streak + 1 : 0,
-    attempts: attempts + 1, due: due.getTime(), rating }
+    attempts: attempts + 1, due: due.getTime(), rating, updatedAt: now,
+    lapses: (previous?.lapses || 0) + Number(rating === 0) }
 }
 
 export function unitNumber(video) {
@@ -44,7 +45,6 @@ export function unitNumber(video) {
 
 export function material(lesson, video) {
   const items = lesson.items.filter(item => item.unit === unitNumber(video))
-  if (!items.length || / - (מבוא|סיכום)/.test(video.unitLabel)) return lesson.items
   return items
 }
 
@@ -59,8 +59,13 @@ export function shuffle(items) {
 
 export function drill(lesson, video) {
   const pool = material(lesson, video)
-  const chosen = shuffle(pool).slice(0, 6)
-  // Small units get extra retrieval practice on the same material.
-  while (chosen.length < 4) chosen.push(...shuffle(pool).slice(0, 4 - chosen.length))
-  return chosen
+  return shuffle(pool).slice(0, 6)
+}
+
+export function weakItems(items, reviews) {
+  const weak = items.filter(({id}) => {
+    const r = reviews[id]
+    return r && (r.lapses > 0 || r.ease < 2.3 || r.rating <= 1)
+  })
+  return (weak.length ? shuffle(weak) : items.filter(i => !reviews[i.id])).slice(0, 10)
 }

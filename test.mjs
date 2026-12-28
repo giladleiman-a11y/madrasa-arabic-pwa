@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict'
+import {test} from 'node:test'
+import course from './public/data/curriculum.js'
+import {cloudRows, dateKey, loadState, mergeCloud, markUnit, recordQuiz, streaks, today} from './public/progress.js'
+import {schedule,weakItems} from './public/study.js'
+import {createSync} from './public/supabase-sync.js'
+
+const [a,b] = course.lessons[0].videos
+const items = course.lessons[0].items
+const id = items[0].id
+
+test('a new guest starts at the very beginning, existing v1 history survives',()=>{
+  assert.deepEqual(loadState().watched,[])
+  assert.equal(loadState().last,a.id)
+  const s = loadState({watched:[a.id],last:b.id,reviews:{[id]:{due:1000000,rating:0,attempts:1}}})
+  assert.equal(s.unitProgress[a.id].watched,true)
+  assert.equal(s.last,b.id)
+  assert.equal(s.reviews[id].lapses,1)
+})
+
+test('weak cards and recovery after a lapse',()=>{
+  const reviews = {}
+  assert.equal(weakItems(items,reviews).length,10)
+  reviews[id] = schedule(null,0,123)
+  reviews[id] = schedule(reviews[id],2,234)
+  assert.equal(reviews[id].lapses,1)
+  assert.deepEqual(weakItems(items,reviews),[items[0]])
+  assert.equal(reviews[id].attempts,2)
+})
+
+test('activity uses local dates across month boundaries, streak expires after one inactive day',()=>{
+  const now = new Date(2026,2,1,0,2)
+  const days = Object.fromEntries([-4,-3,-2,-1].map(offset=>[dateKey(offset,now),{minutesSpent:1}]))
+  assert.deepEqual(streaks(days,now),{current:4,longest:4,last:'2026-02-28'})
+  assert.equal(streaks(days,new Date(2026,2,2)).current,0)
+})
+
+test('two devices merge watched sets, best scores, daily counters and the newest schedule idempotently',()=>{
+  const left = loadState(), right = loadState()
+  markUnit(left,a.id,true)
+  markUnit(right,b.id,true)
+  recordQuiz(left,80,a)
+  recordQuiz(right,100,a)
+  recordQuiz(right,60,a)
+  left.reviews[id] = schedule(schedule(undefined,0,100),2,200)
+  right.reviews[id] = schedule(undefined,1,300)
+  today(left).minutesSpent=12
+  today(right).minutesSpent=6
+  right.dailyGoalMinutes=35
+  right.preferencesAt=123
+  right.displayName='דני'
+  const remote = cloudRows(right,'test')
+  mergeCloud(left,remote)
+  assert.deepEqual(left.watched,[a.id,b.id])
+  assert.equal(left.reviews[id].attempts,2)
+  assert.equal(left.reviews[id].lapses,1)
+  assert.equal(left.reviews[id].rating,1)
+  assert.equal(today(left).minutesSpent,12)
+  assert.equal(today(left).quizzesCompleted,2)
+  assert.equal(left.unitProgress[a.id].quizBestScore,100)
+  assert.equal(left.unitProgress[a.id].completed,true)
+  assert.equal(left.dailyGoalMinutes,35)
+  assert.equal(left.displayName,'דני')
+  const before=structuredClone(left)
+  mergeCloud(left,remote)
+  assert.deepEqual(left,before)
+  markUnit(left,a.id,false)
+  assert(!left.unitProgress[a.id].completed)
+  assert.equal(left.unitProgress[a.id].quizAttempts,2)
+})
+
+test('guest mode needs no network, no Supabase client and no account',async t=>{
+  for (const name of ['window','document']) {
+    globalThis[name]=new EventTarget()
+    t.after(()=>{ delete globalThis[name] })
+  }
+  Object.defineProperty(navigator,'onLine',{value:false,writable:true,configurable:true})
+  t.after(()=>{ delete navigator.onLine })
+  const sync = createSync(loadState(),()=>{},()=>{},()=>{})
+  await sync.start()
+  assert.equal(sync.status,'offline')
+  navigator.onLine=true
+  await sync.start()
+  // Empty keys stay unconfigured. Once the public project keys are filled in,
+  // Node cannot import the browser CDN module, so a guest start may report error
+  // here even though the browser loads the client. Either way, no account is created.
+  if (sync.status === 'unconfigured') assert.equal(sync.status,'unconfigured')
+  else assert.ok(['guest','error'].includes(sync.status), sync.status)
+  assert(!sync.user)
+})

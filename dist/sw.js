@@ -1,13 +1,15 @@
 // build.mjs updates the cache key and file list after generating local assets.
-const cacheName = 'madrasa-shell-d171fb085521a28c'
-const assets = ["./app.css","./app.js","./art.js","./city.svg","./data/curriculum.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon.svg","./icons/mark.svg","./index.html","./manifest.json","./study.js"]
+const cacheName = 'madrasa-shell-be5e0166b5b0998f'
+const assets = ["./app.css","./app.js","./art.js","./city.svg","./data/curriculum.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon.svg","./icons/mark.svg","./index.html","./manifest.json","./pattern.svg","./progress.js","./study.js","./supabase-config.js","./supabase-sync.js"]
+const prefix = 'madrasa:' + self.registration.scope + ':'
+const current = prefix + cacheName
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)).then(() => self.skipWaiting()))
+  event.waitUntil(caches.open(current).then(cache => cache.addAll(assets)).then(() => self.skipWaiting()))
 })
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     for (const name of await caches.keys()) {
-      if (name.startsWith('madrasa-shell-') && name !== cacheName) await caches.delete(name)
+      if (name.startsWith(prefix) && name !== current) await caches.delete(name)
     }
     await self.clients.claim()
   })())
@@ -22,11 +24,8 @@ self.addEventListener('fetch', event => {
   if (!assets.includes(rel)) return
   const cacheKey = new URL(rel, self.location.href).href
   event.respondWith((async () => {
-    try {
-      const response = await fetch(request)
-      if (response.ok) return response
-    } catch { /* Offline or server unreachable */ }
-    const cache = await caches.open(cacheName)
-    return await cache.match(cacheKey) || Response.error()
+    // Serve one complete, versioned shell while the next version installs.
+    const cache = await caches.open(current)
+    return await cache.match(cacheKey) || fetch(request)
   })())
 })
