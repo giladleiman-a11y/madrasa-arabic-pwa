@@ -1,0 +1,66 @@
+const finals = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' }
+
+export function normalize(text) {
+  return text.normalize('NFKD')
+    .replace(/[\u0591-\u05C7\p{M}\p{P}\p{S}\p{Cf}]/gu, '')
+    .replace(/[ךםןףץ]/g, ch => finals[ch])
+    .trim().replace(/\s+/g, ' ')
+}
+
+// Only distance one matters, so a single pass suffices for insert/delete/substitute.
+function oneEdit(a, b) {
+  if (a.length > b.length) return oneEdit(b, a)
+  if (b.length - a.length > 1) return false
+  let i = 0
+  while (i < a.length && a[i] === b[i]) i++
+  return a.slice(i + Number(a.length === b.length)) === b.slice(i + 1)
+}
+
+export function checkAnswer(item, text) {
+  const given = normalize(text)
+  const answers = [item.plain, ...item.accepted, item.translit].map(normalize)
+  if (answers.includes(given)) return 'right'
+  return given && answers.some(answer => oneEdit(given, answer)) ? 'near' : 'wrong'
+}
+
+// SM-2 style ease and consecutive successes. A lapse returns after ten minutes.
+export function schedule(previous, rating, now = Date.now()) {
+  const { ease = 2.5, days = 0, streak = 0, attempts = 0 } = previous || {}
+  const nextEase = Math.min(3, Math.max(1.3, ease + [-0.2, -0.15, 0, 0.15][rating]))
+  let interval = 0
+  if (rating === 1) interval = streak ? Math.max(days + 1, Math.round(days * 1.2)) : 1
+  if (rating === 2) interval = !streak ? 1 : streak === 1 ? 6 : Math.round(days * ease)
+  if (rating === 3) interval = !streak ? 4 : Math.max(8, Math.round(days * ease * 1.3))
+  const due = new Date(now)
+  if (interval) due.setDate(due.getDate() + interval)
+  else due.setTime(now + 600000)
+  return { ease: nextEase, days: interval, streak: rating ? streak + 1 : 0,
+    attempts: attempts + 1, due: due.getTime(), rating }
+}
+
+export function unitNumber(video) {
+  return Number(video.unitLabel.match(/יחידה (\d+)/)[1])
+}
+
+export function material(lesson, video) {
+  const items = lesson.items.filter(item => item.unit === unitNumber(video))
+  if (!items.length || / - (מבוא|סיכום)/.test(video.unitLabel)) return lesson.items
+  return items
+}
+
+export function shuffle(items) {
+  const copy = items.slice()
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+  }
+  return copy
+}
+
+export function drill(lesson, video) {
+  const pool = material(lesson, video)
+  const chosen = shuffle(pool).slice(0, 6)
+  // Small units get extra retrieval practice on the same material.
+  while (chosen.length < 4) chosen.push(...shuffle(pool).slice(0, 4 - chosen.length))
+  return chosen
+}

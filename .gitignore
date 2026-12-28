@@ -1,0 +1,8 @@
+.DS_Store
+codex-last-message.txt
+CODEX_PROMPT.md
+fix-paths.cjs
+.env
+.env.*
+*.log
+node_modules/
