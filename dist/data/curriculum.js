@@ -115,7 +115,7 @@ export default {
             "כילמה"
           ],
           "arabic": "كلمة",
-          "ttsArabic": "كِلْمِة",
+          "ttsArabic": "كِلْمَة",
           "kind": "word",
           "note": "הסיומת הכתובה ة נשמעת כאן כמו תנועת אֶה."
         },
@@ -131,7 +131,7 @@ export default {
             "ג'ומלה"
           ],
           "arabic": "جملة",
-          "ttsArabic": "جُمْلِة",
+          "ttsArabic": "جُمْلَة",
           "kind": "word"
         },
         {
@@ -176,7 +176,7 @@ export default {
             "עאמייה"
           ],
           "arabic": "عامية",
-          "ttsArabic": "عَامِّيِّة",
+          "ttsArabic": "عَامِّيَّة",
           "kind": "word"
         },
         {
@@ -222,7 +222,7 @@ export default {
             "להג'ה קודסיה"
           ],
           "arabic": "لهجة قدسية",
-          "ttsArabic": "لَهْجِة قُدْسِيِّة",
+          "ttsArabic": "لَهْجَة قُدْسِيَّة",
           "kind": "phrase",
           "note": "בירושלים מקובל להגות את האות קַאף כמו אל״ף."
         },
@@ -237,7 +237,7 @@ export default {
             "להגה פלסטיניה"
           ],
           "arabic": "لهجة فلسطينية",
-          "ttsArabic": "لَهْجِة فَلَسْطِينِيِّة",
+          "ttsArabic": "لَهْجَة فَلَسْطِينِيَّة",
           "kind": "phrase"
         },
         {
@@ -252,7 +252,7 @@ export default {
             "להג'ה לובנאניה"
           ],
           "arabic": "لهجة لبنانية",
-          "ttsArabic": "لَهْجِة لُبْنَانِيِّة",
+          "ttsArabic": "لَهْجَة لُبْنَانِيَّة",
           "kind": "phrase"
         },
         {
@@ -267,7 +267,7 @@ export default {
             "להגה מצריה"
           ],
           "arabic": "لهجة مصرية",
-          "ttsArabic": "لَهْجِة مَصْرِيِّة",
+          "ttsArabic": "لَهْجَة مَصْرِيَّة",
           "kind": "phrase"
         },
         {
@@ -1109,7 +1109,7 @@ export default {
             "ווין סאכנה"
           ],
           "arabic": "وين ساكنة؟",
-          "ttsArabic": "وِينْ سَاكْنِة؟",
+          "ttsArabic": "وِينْ سَاكْنَة؟",
           "kind": "sentence"
         },
         {
@@ -1123,7 +1123,7 @@ export default {
             "פאהמה"
           ],
           "arabic": "أنا فاهمة",
-          "ttsArabic": "أَنَا فَاهْمِة",
+          "ttsArabic": "أَنَا فَاهْمَة",
           "kind": "sentence"
         },
         {
@@ -1282,7 +1282,7 @@ export default {
             "לע׳ה צעבה"
           ],
           "arabic": "لغة صعبة",
-          "ttsArabic": "لُغَة صَعْبِة",
+          "ttsArabic": "لُغَة صَعْبَة",
           "kind": "phrase"
         },
         {
@@ -1325,7 +1325,7 @@ export default {
             "סייארה ג'דידה"
           ],
           "arabic": "سيارة جديدة",
-          "ttsArabic": "سَيَّارَة جْدِيدِة",
+          "ttsArabic": "سَيَّارَة جْدِيدَة",
           "kind": "phrase"
         },
         {
@@ -1340,7 +1340,7 @@ export default {
             "בנת זע׳ירה"
           ],
           "arabic": "بنت زغيرة",
-          "ttsArabic": "بِنْتْ زْغِيرِة",
+          "ttsArabic": "بِنْتْ زْغِيرَة",
           "kind": "phrase"
         },
         {
@@ -1626,7 +1626,7 @@ export default {
             "טאוולה"
           ],
           "arabic": "طاولة",
-          "ttsArabic": "طَاوْلِة",
+          "ttsArabic": "طَاوْلَة",
           "kind": "word"
         },
         {
@@ -1668,7 +1668,7 @@ export default {
             "אהוה"
           ],
           "arabic": "قهوة",
-          "ttsArabic": "قَهْوِة",
+          "ttsArabic": "قَهْوَة",
           "kind": "word"
         },
         {
@@ -1932,7 +1932,7 @@ export default {
             "מא בדי אהוה"
           ],
           "arabic": "ما بدي قهوة",
-          "ttsArabic": "مَا بِدِّي قَهْوِة",
+          "ttsArabic": "مَا بِدِّي قَهْوَة",
           "kind": "sentence"
         },
         {
@@ -2111,7 +2111,7 @@ export default {
             "האי סביה"
           ],
           "arabic": "هاي صبية",
-          "ttsArabic": "هَايْ صَبِيِّة",
+          "ttsArabic": "هَايْ صَبِيَّة",
           "kind": "phrase"
         },
         {
@@ -2264,7 +2264,7 @@ export default {
             "אנא מיש שאיפה"
           ],
           "arabic": "أنا مش شايفة",
-          "ttsArabic": "أَنَا مِشْ شَايْفِة",
+          "ttsArabic": "أَنَا مِشْ شَايْفَة",
           "kind": "sentence"
         },
         {
@@ -2278,7 +2278,7 @@ export default {
             "מדראסה"
           ],
           "arabic": "مدرسة",
-          "ttsArabic": "مَدْرَسِة",
+          "ttsArabic": "مَدْرَسَة",
           "kind": "word"
         },
         {
@@ -2678,7 +2678,7 @@ export default {
             "ואחד, תנין, תלאתה"
           ],
           "arabic": "واحد، تنين، تلاتة",
-          "ttsArabic": "وَاحَدْ، تْنَيْنْ، تَلَاتِة",
+          "ttsArabic": "وَاحَدْ، تْنَيْنْ، تَلَاتَة",
           "kind": "phrase"
         },
         {
@@ -2694,7 +2694,7 @@ export default {
             "עשרה עשרין מייה"
           ],
           "arabic": "عشرة، عشرين، مية",
-          "ttsArabic": "عَشَرَة، عِشْرِينْ، مِيِّة",
+          "ttsArabic": "عَشَرَة، عِشْرِينْ، مِيَّة",
           "kind": "phrase"
         },
         {
@@ -2709,7 +2709,7 @@ export default {
             "ארבעה ח'מסה סיתה"
           ],
           "arabic": "أربعة، خمسة، ستة",
-          "ttsArabic": "أَرْبَعَة، خَمْسِة، سِتِّة",
+          "ttsArabic": "أَرْبَعَة، خَمْسَة، سِتَّة",
           "kind": "phrase"
         },
         {
@@ -2723,7 +2723,7 @@ export default {
             "סבעה תמאניה תיסעה"
           ],
           "arabic": "سبعة، تمانية، تسعة",
-          "ttsArabic": "سَبْعَة، تَمَانْيِة، تِسْعَة",
+          "ttsArabic": "سَبْعَة، تَمَانْيَة، تِسْعَة",
           "kind": "phrase"
         },
         {
@@ -3157,7 +3157,7 @@ export default {
             "שו מענא הלכילמה"
           ],
           "arabic": "شو معنى هالكلمة؟",
-          "ttsArabic": "شُو مَعْنَى هَالْكِلْمِة؟",
+          "ttsArabic": "شُو مَعْنَى هَالْكِلْمَة؟",
           "kind": "sentence"
         },
         {
@@ -3219,7 +3219,7 @@ export default {
             "בדי תזכרה וואחדה"
           ],
           "arabic": "بدي تذكرة واحدة",
-          "ttsArabic": "بِدِّي تَزْكَرَة وَاحْدِة",
+          "ttsArabic": "بِدِّي تَزْكَرَة وَاحْدَة",
           "kind": "sentence"
         },
         {
@@ -3250,7 +3250,7 @@ export default {
             "אילמחטה קריבה"
           ],
           "arabic": "المحطة قريبة",
-          "ttsArabic": "اِلْمَحَطَّة قَرِيبِة",
+          "ttsArabic": "اِلْمَحَطَّة قَرِيبَة",
           "kind": "phrase"
         }
       ]
@@ -3593,7 +3593,7 @@ export default {
             "הומ ביג'ייבו קהוה"
           ],
           "arabic": "هم بيجيبوا قهوة",
-          "ttsArabic": "هُمَّ بِيْجِيبُوا قَهْوِة",
+          "ttsArabic": "هُمَّ بِيْجِيبُوا قَهْوَة",
           "kind": "sentence"
         },
         {
@@ -4019,7 +4019,7 @@ export default {
             "בג'יב אלקהוה הלא"
           ],
           "arabic": "بجيب القهوة هلق",
-          "ttsArabic": "بَجِيبْ الْقَهْوِة هَلَّقْ",
+          "ttsArabic": "بَجِيبْ الْقَهْوَة هَلَّقْ",
           "kind": "sentence"
         }
       ]
@@ -4386,7 +4386,7 @@ export default {
             "סייאראת חלוה"
           ],
           "arabic": "سيارات حلوة",
-          "ttsArabic": "سَيَّارَاتْ حِلْوِة",
+          "ttsArabic": "سَيَّارَاتْ حِلْوَة",
           "kind": "phrase",
           "note": "כששם עצם ברבים אינו מציין בני אדם, התואר שמתאר אותו בא לרוב בנקבה יחידה."
         },
@@ -4415,7 +4415,7 @@ export default {
             "ביות קבירה"
           ],
           "arabic": "بيوت كبيرة",
-          "ttsArabic": "بْيُوتْ كْبِيرِة",
+          "ttsArabic": "بْيُوتْ كْبِيرَة",
           "kind": "phrase"
         },
         {
@@ -4431,7 +4431,7 @@ export default {
             "כותוב ג'דידה"
           ],
           "arabic": "كتب جديدة",
-          "ttsArabic": "كُتُبْ جْدِيدِة",
+          "ttsArabic": "كُتُبْ جْدِيدَة",
           "kind": "phrase"
         },
         {
@@ -4445,7 +4445,7 @@ export default {
             "אפלאם חילוה"
           ],
           "arabic": "أفلام حلوة",
-          "ttsArabic": "أَفْلَامْ حِلْوِة",
+          "ttsArabic": "أَفْلَامْ حِلْوَة",
           "kind": "phrase"
         },
         {
@@ -4569,7 +4569,7 @@ export default {
             "איסאעה ח'מסה ונוץ"
           ],
           "arabic": "الساعة خمسة ونص",
-          "ttsArabic": "اَلسَّاعَة خَمْسِة وَنُصّ",
+          "ttsArabic": "اَلسَّاعَة خَمْسَة وَنُصّ",
           "kind": "sentence"
         },
         {
@@ -4620,7 +4620,7 @@ export default {
             "אלסאעה ואחדה"
           ],
           "arabic": "الساعة واحدة",
-          "ttsArabic": "اَلسَّاعَة وَاحْدِة",
+          "ttsArabic": "اَلسَّاعَة وَاحْدَة",
           "kind": "phrase"
         },
         {
@@ -4650,7 +4650,7 @@ export default {
             "אלסאעה תלאתה ורבע"
           ],
           "arabic": "الساعة تلاتة وربع",
-          "ttsArabic": "اَلسَّاعَة تَلَاتِة وَرُبْعْ",
+          "ttsArabic": "اَلسَّاعَة تَلَاتَة وَرُبْعْ",
           "kind": "sentence"
         },
         {
@@ -4666,7 +4666,7 @@ export default {
             "אלסאעה סתה אלא רבע"
           ],
           "arabic": "الساعة ستة إلا ربع",
-          "ttsArabic": "اَلسَّاعَة سِتِّة إِلَّا رُبْعْ",
+          "ttsArabic": "اَلسَّاعَة سِتَّة إِلَّا رُبْعْ",
           "kind": "sentence",
           "note": "מילולית, שש פחות רבע. אִלַּא מציינת כאן חיסור."
         },
@@ -5137,7 +5137,7 @@ export default {
             "בטלוב קהוה"
           ],
           "arabic": "بطلب قهوة",
-          "ttsArabic": "بَطْلُبْ قَهْوِة",
+          "ttsArabic": "بَطْلُبْ قَهْوَة",
           "kind": "sentence"
         },
         {
@@ -5233,7 +5233,7 @@ export default {
             "איסם אלמדרסה"
           ],
           "arabic": "اسم المدرسة",
-          "ttsArabic": "اِسْمْ الْمَدْرَسِة",
+          "ttsArabic": "اِسْمْ الْمَدْرَسَة",
           "kind": "sentence"
         },
         {
@@ -5792,7 +5792,7 @@ export default {
             "אספה"
           ],
           "arabic": "آسفة",
-          "ttsArabic": "آسْفِة",
+          "ttsArabic": "آسْفَة",
           "kind": "sentence"
         },
         {
@@ -6118,7 +6118,7 @@ export default {
             "בלוזה ו בנטלון"
           ],
           "arabic": "بلوزة وبنطلون",
-          "ttsArabic": "بْلُوزِة وَبَنْطَلُونْ",
+          "ttsArabic": "بْلُوزَة وَبَنْطَلُونْ",
           "kind": "phrase"
         },
         {
@@ -6132,7 +6132,7 @@ export default {
             "טאאיה"
           ],
           "arabic": "طاقية",
-          "ttsArabic": "طَاقِيِّة",
+          "ttsArabic": "طَاقِيَّة",
           "kind": "word"
         },
         {
@@ -6608,7 +6608,7 @@ export default {
             "אילכיתאב עלא איטאולה"
           ],
           "arabic": "الكتاب على الطاولة",
-          "ttsArabic": "اِلْكِتَابْ عَلَى الطَّاوْلِة",
+          "ttsArabic": "اِلْكِتَابْ عَلَى الطَّاوْلَة",
           "kind": "sentence"
         },
         {
@@ -6624,7 +6624,7 @@ export default {
             "אלמדרסה ג'נב אל בית"
           ],
           "arabic": "المدرسة جنب البيت",
-          "ttsArabic": "اِلْمَدْرَسِة جَنْبْ الْبَيْتْ",
+          "ttsArabic": "اِلْمَدْرَسَة جَنْبْ الْبَيْتْ",
           "kind": "sentence"
         },
         {
@@ -6735,7 +6735,7 @@ export default {
             "ייעטיכ אילעאפיה"
           ],
           "arabic": "يعطيك العافية!",
-          "ttsArabic": "يِعْطِيكْ الْعَافْيِة!",
+          "ttsArabic": "يِعْطِيكْ الْعَافْيَة!",
           "kind": "sentence"
         },
         {
@@ -6844,7 +6844,7 @@ export default {
             "כל יאום כלמה ג'דידה"
           ],
           "arabic": "كل يوم كلمة جديدة",
-          "ttsArabic": "كُلّ يَوْمْ كِلْمِة جْدِيدِة",
+          "ttsArabic": "كُلّ يَوْمْ كِلْمَة جْدِيدَة",
           "kind": "sentence"
         },
         {
@@ -6875,7 +6875,7 @@ export default {
             "מע איסלאמה"
           ],
           "arabic": "مع السلامة",
-          "ttsArabic": "مَعْ السَّلَامِة",
+          "ttsArabic": "مَعْ السَّلَامَة",
           "kind": "phrase"
         },
         {

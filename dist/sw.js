@@ -1,6 +1,6 @@
 // build.mjs updates the cache key and file list after generating local assets.
-const cacheName = 'madrasa-shell-be5e0166b5b0998f'
-const assets = ["./app.css","./app.js","./art.js","./city.svg","./data/curriculum.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon.svg","./icons/mark.svg","./index.html","./manifest.json","./pattern.svg","./progress.js","./study.js","./supabase-config.js","./supabase-sync.js"]
+const cacheName = 'madrasa-shell-f2da620d65e3a749'
+const assets = ["./app.css","./app.js","./art.js","./city.svg","./data/curriculum.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon.svg","./icons/mark.svg","./index.html","./manifest.json","./pattern.svg","./privacy.html","./progress.js","./study.js","./supabase-config.js","./supabase-sync.js","./terms.html"]
 const prefix = 'madrasa:' + self.registration.scope + ':'
 const current = prefix + cacheName
 self.addEventListener('install', event => {

@@ -151,7 +151,7 @@ cpSync('public','dist',{recursive:true})
 assert.deepEqual(files('dist'), files('public'))
 for (const file of files('dist')) assert.deepEqual(readFileSync('dist/'+file),readFileSync('public/'+file))
 const required = ['index.html','app.css','app.js','supabase-config.js','supabase-sync.js','progress.js','study.js','art.js','city.svg','pattern.svg','data/curriculum.js','manifest.json',
-  'icons/mark.svg','icons/icon.svg','icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png']
+  'icons/mark.svg','icons/icon.svg','icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png','privacy.html','terms.html']
 for (const f of required) assert(assets.includes('./'+f) && statSync('dist/'+f).size>0, f)
 const manifest = JSON.parse(read('dist/manifest.json'))
 assert.equal(manifest.display,'standalone')
