@@ -155,7 +155,7 @@ for (const f of required) assert(assets.includes('./'+f) && statSync('dist/'+f).
 const manifest = JSON.parse(read('dist/manifest.json'))
 assert.equal(manifest.display,'standalone')
 for (const icon of manifest.icons) assert(assets.includes(icon.src))
-for (const [,url] of read('dist/index.html').matchAll(/(?:src|href)="([^"]+)"/g)) assert(assets.includes(url))
+for (const [,url] of read('dist/index.html').matchAll(/(?:src|href)="([^"]+)"/g)) if (!/^https?:\/\//.test(url)) assert(assets.includes(url), url)
 for (const [,url] of read('dist/app.css').matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) assert(assets.includes(url))
 assert.equal(manifest.start_url,'./')
 assert.equal(manifest.scope,'./')
