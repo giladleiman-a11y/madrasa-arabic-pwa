@@ -1,6 +1,6 @@
 import course from './data/curriculum.js'
 import { icon, illustration } from './art.js'
-import { normalize, checkAnswer, schedule, unitNumber, material, shuffle, drill, weakItems } from './study.js'
+import { memoryLevel, normalize, checkAnswer, schedule, unitNumber, material, shuffle, drill, weakItems } from './study.js'
 
 import { createSync, authMessage } from './supabase-sync.js'
 import { isSupabaseConfigured } from './supabase-config.js'
@@ -33,7 +33,7 @@ const percent = (n, total) => total ? Math.round(n / total * 100) : 0
 const watched = v => state.watched.includes(v.id)
 const current = () => videos.find(v => v.id === state.last) || initial
 const countDone = l => l.videos.filter(watched).length
-const mastery = l => percent(l.items.filter(i => state.reviews[i.id]?.rating >= 2).length, l.items.length)
+const mastery = l => percent(l.items.filter(i => memoryLevel(state.reviews[i.id]) >= 3).length, l.items.length)
 const due = () => items.filter(i => state.reviews[i.id]?.due <= Date.now())
   .sort((a, b) => state.reviews[a.id].due - state.reviews[b.id].due)
 function dueLabel() {
@@ -206,7 +206,7 @@ function settings() {
     ${speechSettings()}
     <label class="check"><input type="checkbox" id="script" ${state.script?'checked':''}> הצגת כתב ערבי לצד התעתיק העברי</label>
     <h3>איך נמדדת השליטה בחומר?</h3>
-    <p>מילה או ביטוי נחשבים מוכרים אם בפעם האחרונה עניתם נכון או דירגתם את הכרטיסייה כ״טוב״ או ״קל״. אחרי טעות נציע חזרה כעבור עשר דקות.</p>
+    <p>שליטה מצריכה שלוש הצלחות במועדי חזרה נפרדים. אחרי טעות נציע חזרה כעבור עשר דקות.</p>
     <p>את היעד היומי ואת פרטי החשבון אפשר לעדכן בפרופיל.</p>
     <p>${btn('ob-replay','איך זה עובד?','text-link')}</p>
     ${btn('close','סיום','primary wide')}`
@@ -302,7 +302,7 @@ function summary() {
   const minutes = state.dailyActivity[dateKey()]?.minutesSpent || 0
   const goal = state.dailyGoalMinutes
   const p = Math.min(100,percent(minutes,goal))
-  const mastered = items.filter(i=>state.reviews[i.id]?.rating>=2).length
+  const mastered = items.filter(i=>memoryLevel(state.reviews[i.id]) >= 3).length
   const quizzes = days.reduce((n,d)=>n+d.quizzesCompleted,0)
   const average = quizzes ? Math.round(days.reduce((n,d)=>n+d.quizPoints,0)/quizzes) : '—'
   const best = quizzes ? Math.max(...days.map(d=>d.quizBest)) : '—'
@@ -462,6 +462,7 @@ function dashboard() {
       <a id="resume" href="#${unitUrl(v)}" class="${count?'secondary':'primary'}">${icon('play',18)}${fresh?'מתחילים ללמוד':'להמשך הלמידה'}</a>
     </div><a class="goal-link" href="#profile">${icon('target',18)} ${minutes} מתוך ${state.dailyGoalMinutes} דקות היום</a></div>
     </section>
+    ${fresh ? btn('place-home','כבר למדתי במדרסה · בחירת שיעור','text-link') : ''}
     <div class="stats">
       <a href="#lessons" class="panel stat"><div class="ring" style="--p:${p}%"><b>${p}%</b></div>
       <div><h3>התקדמות בקורס</h3><p>${done} מתוך ${videos.length} יחידות</p></div>${icon('left',18)}</a>
@@ -532,35 +533,84 @@ function poolFor(id) {
   return id==='weak' ? weakItems(items,state.reviews) : id==='due' ? due() : lessons[id]?.items || items
 }
 
+const stages = ['חדש','בהיכרות','בלמידה','בשליטה','נטמע']
+const examples = {
+  'מניח':['אנא מניח','אני בסדר'],
+  'תמאם':['כל שי תמאם','הכול בסדר'],
+  'שכרן':['שכרן כתיר','תודה רבה'],
+  'כתיר':['שכרן כתיר','תודה רבה'],
+  'סלאמאת':['סלאמאת יא אחמד','תהיה בריא, אחמד']
+}
+
+function bankRows(pool) {
+  return pool.map(i => {
+    const r = state.reviews[i.id], level = memoryLevel(r)
+    const lesson = lessons.find(l=>l.items.includes(i))
+    const video = lesson.videos.find(v=>unitNumber(v)===i.unit)
+    const sentence = lesson.items.find(j=>j!==i && j.kind==='sentence' &&
+      (' '+normalize(j.plain)+' ').includes(' '+normalize(i.plain)+' '))
+    const example = examples[i.plain] || (sentence && [sentence.translit,sentence.hebrew])
+    const when = !r ? 'טרם תורגל' : r.due<=Date.now() ? 'זמן לחזרה' :
+      'חזרה ב־'+new Date(r.due).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})
+    return `<div class="word"><div><b>${escape(i.hebrew)}</b><br>
+      <small style="color:${level>=3?'#08665a':'#755022'}">${stages[level]}</small></div>
+      <div>${answer(i)}</div>${audio(i)}
+      <details style="grid-column:1/-1"><summary style="cursor:pointer;padding:8px 0">${when} · פרטים</summary>
+      ${example?`<p>לדוגמה · ${escape(example[0])} — ${escape(example[1])}</p>`:''}
+      ${video?link(unitUrl(video),escape(video.unitLabel),'text-link'):''}</details></div>`
+  }).join('') || '<p class="empty">אין מילים מתאימות. אפשר לשנות את החיפוש או לבחור בכל המילים.</p>'
+}
+
+function bankPool(deck, mine) {
+  const learned = new Set(learnedItems(state).map(i=>i.id))
+  return poolFor(deck).filter(i=>!mine || learned.has(i.id))
+}
+
 function audioPage(deck) {
+  const count = bankPool(deck,true).length
   return `<h1>אוצר מילים והגייה</h1>
-    <p>לחצו על הרמקול לצד מילה או ביטוי כדי לשמוע איך אומרים אותם בערבית.</p>
+    <div class="card-scope" role="group" aria-label="בחירת מילים">
+    <button data-action="scope/mine" aria-pressed="${!!count}">המילים שלי (${count})</button>
+    <button data-action="scope/all" aria-pressed="${!count}">כל המילים</button></div>
     <div class="row filters">${filter('audio',deck)}${speed()}</div>
     <label class="search">${icon('search')}<input type="search" id="search" autocomplete="off" placeholder="חיפוש בעברית, בתעתיק או בערבית" aria-label="חיפוש באוצר המילים"></label>
-    ${warning}<div class="panel" id="words">${words(poolFor(deck))}</div>`
+    <details style="margin:12px 0"><summary style="cursor:pointer">איך מתקדמים בשלבי הזיכרון?</summary>
+    <p>חדש ← בהיכרות ← בלמידה ← בשליטה ← נטמע</p>
+    <p>שלוש הצלחות במועדי החזרה מזכות בשליטה. אחרי חמש הצלחות לפחות ומרווח חזרה של 30 יום ומעלה, המילה נטמעת. תשובה עם רמז, בחירה מרשימה או תרגול לפני הזמן לא מקדמים שליטה.</p></details>
+    ${warning}<div class="panel" id="words">${bankRows(bankPool(deck,!!count))}</div>`
+}
+
+function placementQueue(n) {
+  const groups = lessons.slice(1,n).map(l=>shuffle(l.items))
+  const queue = []
+  for (let pass=0; pass<8 && queue.length<8; pass++) {
+    for (const group of groups) if (group.length && queue.length<8) queue.push(group.pop())
+  }
+  return queue
 }
 
 function start(mode, deck) {
   const short = mode === 'drill', cards = mode === 'cards'
   const video = short && videos[Number(deck)-1]
   const filtered = cards && learnedOnly
-  const pool = deck === 'daily' ? dailyQueue(state) : short ? drill(lessons[video.lessonNum],video) :
+  const pool = deck.startsWith('place') ? placementQueue(Number(deck.slice(5))) : deck === 'daily' ? dailyQueue(state) : short ? drill(lessons[video.lessonNum],video) :
     deck === 'due' ? (filtered ? learnedCardItems(state,deck) : due()) :
     shuffle(filtered ? learnedCardItems(state,deck) : poolFor(deck))
   session = { mode, deck, video, queue: cards || short ? pool : pool.slice(0,10),
-    pos: 0, hits: 0, result: '', typed: '', flipped: false, choices: null }
+    pos: 0, hits: 0, missed: [], result: '', typed: '', flipped: false, choices: null }
 }
 
 function practice() {
   const { mode, deck, video, queue, pos, hits } = session
   const cards = mode === 'cards'
-  const title = deck==='daily' ? 'התרגול היומי שלי' : deck==='weak' ? 'חזרה על נקודות חלשות' : video ? 'תרגול היחידה' : cards ? 'כרטיסיות וחזרות' : 'מבחן כתיבה באותיות עבריות'
+  const placing = deck.startsWith('place')
+  const title = placing ? 'בדיקת ידע קצרה' : deck==='daily' ? 'התרגול היומי שלי' : deck==='weak' ? 'חזרה על נקודות חלשות' : video ? 'תרגול היחידה' : cards ? 'כרטיסיות וחזרות' : 'מבחן כתיבה באותיות עבריות'
   const learnedCount = cards ? learnedItems(state).length : 0
   const cardScope = cards ? `<div class="card-scope" role="group" aria-label="אילו מילים לתרגל">
       <button type="button" data-action="card-filter/learned" aria-pressed="${learnedOnly}"><span aria-hidden="true">🌱</span> רק מה שכבר למדתי (${learnedCount})</button>
       <button type="button" data-action="card-filter/all" aria-pressed="${!learnedOnly}">כל המילים (${items.length})</button>
     </div>` : ''
-  const top = deck==='daily' ? back('home','לעמוד הבית') : video ? back(unitUrl(video),video.unitLabel) :
+  const top = placing || deck==='daily' ? back('home','לעמוד הבית') : video ? back(unitUrl(video),video.unitLabel) :
     `${cardScope}<div class="row filters${cards?' card-deck-filters':''}">${filter(mode,deck)}
       ${cards ? `<a class="card-chip" href="#cards/weak" ${deck==='weak'?'aria-current="true"':''}>מילים לחיזוק</a>` : ''}
       ${cards ? `<a class="card-chip" href="#${deck==='due'?'cards':'cards/due'}" ${deck==='due'?'aria-current="true"':''}>${icon('review',18)}${deck==='due'?'חזרה לכרטיסיות':`חזרות להיום (${due().length})`}</a>` : ''}</div>`
@@ -582,6 +632,12 @@ function practice() {
   } else if (!queue.length) {
     body = deck==='weak' ? `<section class="panel empty"><h2>כל הכרטיסיות מוכרות לך!</h2>${link('cards','לכל הכרטיסיות')}</section>` :
       `<section class="panel empty">${illustration(1)}<h2>אין חזרות להיום</h2><p>אחרי תרגול בכתיבה או בכרטיסיות, המילים יופיעו כאן במועד החזרה שלהן.</p>${link('cards','תרגול כרטיסיות')}</section>`
+  } else if (placing && pos===queue.length) {
+    const target = lessons[Number(deck.slice(5))].videos[0]
+    body = `<section class="panel empty result"><h2>סיימתם את בדיקת הידע!</h2><p>תשובות נכונות · ${hits} מתוך ${pos}</p>
+      <p>${hits===pos?'כל התשובות נכונות. קבענו חזרות להמשך.':'מילים שפספסתם יחזרו לתרגול כעבור עשר דקות.'}</p>
+      ${session.missed.length ? `<details style="margin:16px 0;text-align:start"><summary style="cursor:pointer">מה כדאי לחזק? (${session.missed.length})</summary>${words(session.missed)}</details>` : ''}
+      ${link(unitUrl(target),'המשך לשיעור '+target.lessonNum)} ${link('home','לעמוד הבית','secondary')}</section>`
   } else if (pos === queue.length) {
     const score = percent(hits,pos)
     const tier = deck==='daily' ? {
@@ -604,7 +660,7 @@ function practice() {
 }
 
 function scoreFeedback(score) {
-  if (score >= 90) return { title:'כל הכבוד! 🎉', note:'שליטה מצוינת. ככה ממשיכים!', cheer:true }
+  if (score >= 90) return { title:'כל הכבוד! 🎉', note:'יופי של תרגול. ככה ממשיכים!', cheer:true }
   if (score >= 70) return { title:'יופי של עבודה!', note:'עוד קצת חזרה ואתה שם.', cheer:false }
   if (score >= 40) return { title:'התחלה טובה', note:'שווה לחזור על המילים שפספסת.', cheer:false }
   return { title:'לא נורא, ככה לומדים', note:'בוא נעבור שוב על המילים האלה.', cheer:false }
@@ -677,6 +733,7 @@ function flashcard(i) {
   const interval = r => {
     const next = schedule(state.reviews[i.id],r)
     const { days } = next
+    if (next.due===state.reviews[i.id]?.due) return 'ללא שינוי'
     if (!days) return next.due - (next.updatedAt || Date.now()) > 3600000 ? '12 שעות' : '10 דקות'
     return days===1?'יום':days===2?'יומיים':days+' ימים'
   }
@@ -694,7 +751,7 @@ function record(rating) {
   const id = queue[pos].id
   state.reviews[id] = schedule(state.reviews[id], rating)
   today(state).itemsPracticed++
-  if (session.mode!=='cards' && pos+1===queue.length) {
+  if (session.mode!=='cards' && !session.deck.startsWith('place') && pos+1===queue.length) {
     recordQuiz(state,percent(session.hits,queue.length),session.video)
   }
   save(true)
@@ -723,7 +780,8 @@ function submit(text, selected) {
   session.typed = text
   session.result = selected ? (selected===item.id ? 'right' : 'wrong') : checkAnswer(item,text)
   if (session.result==='right') session.hits++
-  record(session.result==='right'?2:0)
+  else session.missed.push(item)
+  record(session.result==='right' ? (session.hint || selected ? 1 : 2) : 0)
   drawPractice()
   $('[data-action="next"]').focus()
 }
@@ -748,7 +806,7 @@ function toggleWatched(v, el) {
 
 function render() {
   const [page,id] = location.hash.slice(1).split('/')
-  const deck = page==='quiz' && id==='daily' ? 'daily' : /^[0-8]$/.test(id) || (page==='cards' && ['due','weak'].includes(id)) ? id : 'all'
+  const deck = page==='quiz' && /^place[2-8]$/.test(id) ? id : page==='quiz' && id==='daily' ? 'daily' : /^[0-8]$/.test(id) || (page==='cards' && ['due','weak'].includes(id)) ? id : 'all'
   const video = videos[Number(id)-1]
   route = page || 'home'
   stopSpeaking()
@@ -790,6 +848,27 @@ document.addEventListener('click', event => {
   if (!el) return
   const [action,id] = el.dataset.action.split('/')
   switch (action) {
+    case 'scope':
+      document.querySelectorAll('[data-action^="scope/"]').forEach(button=>button.setAttribute('aria-pressed',String(button===el)))
+      $('#search').dispatchEvent(new Event('input',{bubbles:true}))
+      break
+    case 'ob-first': onboardingStep=0; drawOnboarding(); break
+    case 'place-home': case 'place': onboardingStep=3; drawOnboarding(); if (!onboarding.open) onboarding.showModal(); break
+    case 'place-start': {
+      const n = Number($('#place-lesson').value)
+      const target = lessons[n].videos[0]
+      const imported = videos.filter(v=>v.lessonNum<n && !watched(v))
+      const before = today(state).unitsWatched
+      for (const v of imported) markUnit(state,v.id,true)
+      today(state).unitsWatched = before
+      state.last = target.id
+      save(true)
+      finishOnboarding()
+      const hash = id==='test' ? 'quiz/place'+n : unitUrl(target)
+      if (location.hash === '#'+hash) render()
+      else location.hash=hash
+      break
+    }
     case 'retry': sync.start(); break
     case 'google': case 'logout': accountAction(action); break
     case 'guest': location.hash='home'; break
@@ -864,7 +943,7 @@ document.addEventListener('change', event => {
     state.script = checked
     save()
     if (session && (session.flipped || session.result)) drawPractice()
-    if (route==='unit') {
+    if (route==='unit' && $('.word')) {
       const v = videos[Number(location.hash.split('/')[1])-1]
       $('.word').parentElement.innerHTML = words(material(lessons[v.lessonNum],v))
     }
@@ -877,8 +956,8 @@ document.addEventListener('input', event => {
   if (field.id==='typed') field.setCustomValidity('')
   if (field.id!=='search') return
   const term = normalize(field.value)
-  const pool = poolFor($('#deck').value)
-  $('#words').innerHTML = words(pool.filter(i =>
+  const pool = bankPool($('#deck').value, $('[data-action="scope/mine"]').getAttribute('aria-pressed')==='true')
+  $('#words').innerHTML = bankRows(pool.filter(i =>
     [i.hebrew, i.translit, i.arabic, i.plain, ...i.accepted].some(t => normalize(t).includes(term))))
 })
 
@@ -942,6 +1021,14 @@ function onboardingDots() {
 }
 function onboardingScreen() {
   const skip = '<button type="button" class="ob-skip" data-action="ob-skip">דילוג</button>'
+  if (onboardingStep === 3) return skip + `
+    <h2 id="onboarding-title">איפה ממשיכים?</h2>
+    <label for="place-lesson">השיעור הבא שלי</label>
+    <select class="secondary wide" id="place-lesson">${lessons.slice(2).map(l=>`<option value="${l.lessonNum}">${escape(l.title)}</option>`).join('')}</select>
+    <p class="ob-lead">בשתי האפשרויות נסמן את כל השיעורים הקודמים כנצפים ונוסיף את המילים שלהם לתרגול. ההתקדמות הקיימת תישמר.</p>
+    <button class="primary wide" data-action="place-start/test">בדיקת ידע · 8 שאלות</button>
+    <button class="secondary wide" data-action="place-start/skip">ישר לשיעור</button>
+    <button class="text-link" data-action="ob-first">חזרה</button>`
   if (onboardingStep === 0) return skip +
     '<div class="ob-art" aria-hidden="true">🌿</div>' +
     '<h2 id="onboarding-title">ברוכים הבאים לערבית מדוברת 🌿</h2>' +
@@ -952,11 +1039,11 @@ function onboardingScreen() {
       '<li><span aria-hidden="true">🎧</span><div><b>מתרגלים מיד עם הגייה לבנטינית</b><small>שומעים, כותבים וזוכרים</small></div></li>' +
     '</ol>' +
     onboardingDots() +
-    '<button type="button" class="primary wide" data-action="ob-next">המשך</button>'
+    '<button type="button" class="primary wide" data-action="ob-next">מתחילים מההתחלה</button><button class="secondary wide" data-action="place">כבר למדתי במדרסה</button>'
   if (onboardingStep === 1) return skip +
     '<div class="ob-art" aria-hidden="true">🗓️</div>' +
     '<h2 id="onboarding-title">סרטון אחד ביום · 5–10 דקות</h2>' +
-    '<p class="ob-lead">תוך כ-3 חודשים כבר תבינו ותדברו ערבית מדוברת בלהג הירושלמי בביטחון!</p>' +
+    '<p class="ob-lead">גם כמה דקות של תרגול ביום עוזרות לזכור את מה שלמדתם.</p>' +
     '<p class="ob-question">איזה קצב מתאים לך?</p>' +
     '<div class="ob-paces" role="group" aria-label="בחירת קצב יומי">' +
       paceOptions.map(([id, emoji, name, detail]) => '<button type="button" class="ob-pace" data-action="ob-pace/' + id + '" aria-pressed="' + (onboardingPace===id) + '"><span aria-hidden="true">' + emoji + '</span><b>' + name + '</b><small>' + detail + '</small></button>').join('') +
