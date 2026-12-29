@@ -6,7 +6,8 @@ import {schedule,weakItems,material} from './public/study.js'
 import {createSync} from './public/supabase-sync.js'
 
 const [a,b] = course.lessons[0].videos
-const items = course.lessons[0].items
+// Lesson 0 is orientation only and has no vocabulary, so item-based tests use Lesson 1.
+const items = course.lessons[1].items
 const id = items[0].id
 
 test('a new guest starts at the very beginning, existing v1 history survives',()=>{
@@ -120,7 +121,7 @@ test('learned-only flashcards include watched and drilled units within their les
   assert.deepEqual(learnedItems(s),[])
 
   const lesson1 = course.lessons[1], lesson2 = course.lessons[2]
-  const watchedUnit = lesson1.videos[0], drilledUnit = lesson2.videos[1]
+  const watchedUnit = lesson1.videos[0], drilledUnit = lesson2.videos[2]
   markUnit(s,watchedUnit.id,true)
   recordQuiz(s,0,drilledUnit)
   const expected = [...material(lesson1,watchedUnit),...material(lesson2,drilledUnit)]
@@ -145,4 +146,23 @@ test('learned-only flashcards include watched and drilled units within their les
   assert.deepEqual(ids(learnedItems(loadState({watched:[a.id]}))),ids(material(course.lessons[0],a)))
   for (const lesson of course.lessons) for (const video of lesson.videos) markUnit(s,video.id,true)
   assert.equal(learnedItems(s).length,course.totalItems)
+})
+
+test('curriculum is aligned to videos: valid structure, dynamic totals and full audio coverage', async () => {
+  const { readdirSync, existsSync } = await import('node:fs')
+  const all = course.lessons.flatMap(l => l.items)
+  assert.equal(course.totalItems, all.length)
+  assert.equal(new Set(all.map(i => i.id)).size, all.length)
+  assert.equal(course.lessons[0].items.length, 0, 'the intro lesson teaches no vocabulary')
+  const files = readdirSync(new URL('./public/audio/', import.meta.url)).filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4))
+  assert.deepEqual(files.sort(), all.map(i => i.id).sort())
+  for (const i of all) assert(existsSync(new URL('./public/audio/' + i.id + '.mp3', import.meta.url)), i.id)
+  // Gilad watched Lesson 0 + Lesson 1 units 1-5: the learned-only deck must be exactly those units' words.
+  const s = loadState()
+  const lesson1 = course.lessons[1]
+  for (const v of course.lessons[0].videos) markUnit(s, v.id, true)
+  for (const v of lesson1.videos.slice(0, 5)) markUnit(s, v.id, true)
+  const expected = lesson1.items.filter(i => i.unit <= 5)
+  assert.deepEqual(learnedItems(s).map(i => i.id).sort(), expected.map(i => i.id).sort())
+  assert(expected.length > 0 && expected.length < 64)
 })

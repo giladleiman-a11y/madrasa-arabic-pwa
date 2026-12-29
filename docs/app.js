@@ -29,7 +29,7 @@ const main = $('#main')
 const dialog = $('#settings')
 const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;')
-const percent = (n, total) => Math.round(n / total * 100)
+const percent = (n, total) => total ? Math.round(n / total * 100) : 0
 const watched = v => state.watched.includes(v.id)
 const current = () => videos.find(v => v.id === state.last) || initial
 const countDone = l => l.videos.filter(watched).length
@@ -55,7 +55,9 @@ const drillScore = v => {
   return Number.isFinite(u.quizLastScore) ? u.quizLastScore : (u.quizBestScore || 0)
 }
 const drillBadge = v => drillDone(v) ? `<small class="done drill-done">${icon('check',14)}הושלם · ציון ${drillScore(v)}</small>` : ''
+const unitHasWords = v => material(lessons[v.lessonNum], v).length > 0
 function drillLink(v) {
+  if (!unitHasWords(v)) return ''
   if (!drillDone(v)) return link('drill/'+v.num,icon('pen')+'לתרגול היחידה','primary wide')
   return `<div class="drill-status">${drillBadge(v)}<span>הציון הטוב ביותר: ${state.unitProgress[v.id].quizBestScore || 0}</span></div>
     ${link('drill/'+v.num,icon('pen')+`לתרגל שוב (${drillScore(v)})`,'secondary wide')}`
@@ -206,6 +208,7 @@ function settings() {
     <h3>איך נמדדת השליטה בחומר?</h3>
     <p>מילה או ביטוי נחשבים מוכרים אם בפעם האחרונה עניתם נכון או דירגתם את הכרטיסייה כ״טוב״ או ״קל״. אחרי טעות נציע חזרה כעבור עשר דקות.</p>
     <p>את היעד היומי ואת פרטי החשבון אפשר לעדכן בפרופיל.</p>
+    <p>${btn('ob-replay','איך זה עובד?','text-link')}</p>
     ${btn('close','סיום','primary wide')}`
   voiceMenus()
   alerts()
@@ -492,8 +495,8 @@ function unit(v) {
     <div class="row video-actions"><div>${watchButton(v,true)}</div>
       <div>${prev?link(unitUrl(prev),'הקודמת','text-link'):''}${next?link(unitUrl(next),'ליחידה הבאה '+icon('arrow',17),'text-link'):link('home','לבית','text-link')}</div></div>
     ${drillLink(v)}
-    <div class="row section-title"><h2>מילים וביטויים ביחידה</h2>${speed()}</div>
-    ${warning}<div class="panel">${words(pool)}</div>`
+    ${pool.length ? `<div class="row section-title"><h2>מילים וביטויים ביחידה</h2>${speed()}</div>
+    ${warning}<div class="panel">${words(pool)}</div>` : `<p class="hint unit-no-words">${icon('check',16)} ביחידה הזאת אין מילים חדשות לתרגול. צופים, מסמנים ״סיימתי לצפות״ וממשיכים ליחידה הבאה.</p>`}`
 }
 
 function filter(mode, selected) {
@@ -549,6 +552,10 @@ function practice() {
       `<section class="panel empty">${illustration(1)}<h2>בשיעור הזה עוד לא למדת מילים</h2>
         <p>אחרי שתצפה ביחידה מהשיעור הזה או תתרגל אותה, המילים שלה יופיעו כאן. אפשר גם לחזור על המילים שכבר למדת בשיעורים אחרים.</p>
         <div class="actions">${link('lesson/'+deck,'ליחידות השיעור')}${link('cards','לכל המילים שלמדתי','secondary')}${btn('card-show-all','הצג את כל המילים','secondary')}</div></section>`
+  } else if (!queue.length && !cards) {
+    body = `<section class="panel empty"><h2>אין כאן מילים לתרגול</h2>
+      <p>${video ? 'ביחידה הזאת אין מילים חדשות. צופים בסרטון וממשיכים ליחידה הבאה.' : 'בשיעור הזה אין מילים לתרגול. זה שיעור היכרות, והמילים מתחילות בשיעורים הבאים.'}</p>
+      <div class="actions">${video ? link(unitUrl(video),'חזרה ליחידה') : link('lessons','לשיעורים')}</div></section>`
   } else if (!queue.length) {
     body = deck==='weak' ? `<section class="panel empty"><h2>כל הכרטיסיות מוכרות לך!</h2>${link('cards','לכל הכרטיסיות')}</section>` :
       `<section class="panel empty">${illustration(1)}<h2>אין חזרות להיום</h2><p>אחרי תרגול בכתיבה או בכרטיסיות, המילים יופיעו כאן במועד החזרה שלהן.</p>${link('cards','תרגול כרטיסיות')}</section>`
@@ -760,6 +767,13 @@ document.addEventListener('click', event => {
     case 'google': case 'logout': accountAction(action); break
     case 'guest': location.hash='home'; break
     case 'settings': settings(); break
+    case 'ob-next': onboardingStep = Math.min(2, onboardingStep + 1); drawOnboarding(); break
+    case 'ob-back': onboardingStep = Math.max(0, onboardingStep - 1); drawOnboarding(); break
+    case 'ob-pace': choosePace(id); break
+    case 'ob-skip': finishOnboarding(); break
+    case 'ob-start': finishOnboarding(); location.hash = unitUrl(videos[0]); break
+    case 'ob-google': finishOnboarding(); accountAction('google'); break
+    case 'ob-replay': dialog.close(); showOnboarding(); break
     case 'close': dialog.close(); break
     case 'watch': toggleWatched(videos[Number(id)-1],el); break
     case 'list':
@@ -873,7 +887,88 @@ function refreshDue() {
 }
 window.addEventListener('focus',refreshDue)
 setInterval(refreshDue,30000)
+// First-visit onboarding: shown once, skippable, replayable from Settings.
+const onboardingKey = 'madrasa_onboarding_v1'
+const paceKey = 'madrasa_pace_v1'
+const onboarding = document.createElement('dialog')
+onboarding.id = 'onboarding'
+onboarding.className = 'onboarding'
+onboarding.setAttribute('aria-labelledby', 'onboarding-title')
+document.body.appendChild(onboarding)
+let onboardingStep = 0
+let onboardingPace = ''
+try { onboardingPace = localStorage.getItem(paceKey) || '' } catch { /* optional */ }
+const paceOptions = [
+  ['calm', '🌱', 'רגוע', 'יחידה ביום · כ-3 חודשים'],
+  ['fast', '🚀', 'מהיר', '2 יחידות ביום · כחודש וחצי'],
+  ['own', '🧭', 'בקצב שלי', 'בלי לחץ, מתי שנוח לי']
+]
+function onboardingDots() {
+  return '<div class="ob-dots" aria-hidden="true">' + [0,1,2].map(n => '<i class="' + (n===onboardingStep?'on':'') + '"></i>').join('') + '</div>'
+}
+function onboardingScreen() {
+  const skip = '<button type="button" class="ob-skip" data-action="ob-skip">דילוג</button>'
+  if (onboardingStep === 0) return skip +
+    '<div class="ob-art" aria-hidden="true">🌿</div>' +
+    '<h2 id="onboarding-title">ברוכים הבאים לערבית מדוברת 🌿</h2>' +
+    '<p class="ob-lead">לומדים צעד קטן בכל פעם, וכל צעד מרגיש כמו הצלחה.</p>' +
+    '<ol class="ob-loop">' +
+      '<li><span aria-hidden="true">▶️</span><div><b>צופים בסרטון קצר של מדרסה</b><small>כמה דקות, יחידה אחת בכל פעם</small></div></li>' +
+      '<li><span aria-hidden="true">💬</span><div><b>מבינים בדיוק את המילים מהסרטון</b><small>רק מה שבאמת נלמד בו, בלי הפתעות</small></div></li>' +
+      '<li><span aria-hidden="true">🎧</span><div><b>מתרגלים מיד עם הגייה לבנטינית</b><small>שומעים, כותבים וזוכרים</small></div></li>' +
+    '</ol>' +
+    onboardingDots() +
+    '<button type="button" class="primary wide" data-action="ob-next">המשך</button>'
+  if (onboardingStep === 1) return skip +
+    '<div class="ob-art" aria-hidden="true">🗓️</div>' +
+    '<h2 id="onboarding-title">סרטון אחד ביום · 5–10 דקות</h2>' +
+    '<p class="ob-lead">תוך כ-3 חודשים כבר תבינו ותדברו ערבית מדוברת בלהג הירושלמי בביטחון!</p>' +
+    '<p class="ob-question">איזה קצב מתאים לך?</p>' +
+    '<div class="ob-paces" role="group" aria-label="בחירת קצב יומי">' +
+      paceOptions.map(([id, emoji, name, detail]) => '<button type="button" class="ob-pace" data-action="ob-pace/' + id + '" aria-pressed="' + (onboardingPace===id) + '"><span aria-hidden="true">' + emoji + '</span><b>' + name + '</b><small>' + detail + '</small></button>').join('') +
+    '</div>' +
+    onboardingDots() +
+    '<button type="button" class="primary wide" data-action="ob-next">המשך</button>' +
+    '<button type="button" class="text-link ob-back" data-action="ob-back">חזרה</button>'
+  return skip +
+    '<div class="ob-art" aria-hidden="true">🎉</div>' +
+    '<h2 id="onboarding-title">יאללה, מתחילים!</h2>' +
+    '<p class="ob-lead">הסרטון הראשון מחכה לך. צעד אחד קטן, ואתה כבר בדרך.</p>' +
+    onboardingDots() +
+    '<button type="button" class="primary wide" data-action="ob-start">לסרטון הראשון 🌿</button>' +
+    '<button type="button" class="ob-google" data-action="ob-google">שמירת ההתקדמות עם Google (לא חובה)</button>' +
+    '<button type="button" class="text-link ob-back" data-action="ob-back">חזרה</button>'
+}
+function drawOnboarding() {
+  onboarding.innerHTML = '<div class="ob-card">' + onboardingScreen() + '</div>'
+  onboarding.querySelector('.primary')?.focus({ preventScroll: true })
+}
+function finishOnboarding() {
+  try { localStorage.setItem(onboardingKey, 'done') } catch { /* still close */ }
+  if (onboarding.open) onboarding.close()
+}
+function showOnboarding() {
+  onboardingStep = 0
+  drawOnboarding()
+  if (!onboarding.open) onboarding.showModal()
+}
+function maybeShowOnboarding() {
+  let seen = false
+  try { seen = localStorage.getItem(onboardingKey) === 'done' } catch { seen = true }
+  if (seen) return
+  const returning = (state.watched || []).length > 0 || Object.keys(state.reviews || {}).length > 0
+  if (returning) { try { localStorage.setItem(onboardingKey, 'done') } catch {} ; return }
+  showOnboarding()
+}
+function choosePace(id) {
+  onboardingPace = id
+  try { localStorage.setItem(paceKey, id) } catch { /* optional */ }
+  drawOnboarding()
+}
+onboarding.addEventListener('cancel', () => { try { localStorage.setItem(onboardingKey, 'done') } catch {} })
+
 render()
+maybeShowOnboarding()
 sync.start()
 if (window.isSecureContext && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => toast('לא ניתן להפעיל כרגע את המצב הלא מקוון'))

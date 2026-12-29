@@ -477,3 +477,26 @@ dt,.breakdown div { font-size:.86rem; color:var(--muted) }
   .card-deck-filters .filter { flex-basis:100% }
   .card-deck-filters .card-chip { flex:1 1 auto }
 }
+
+.unit-no-words { display:flex; align-items:center; gap:6px; margin-top:18px }
+dialog.onboarding { width:min(460px,94%); max-height:92dvh; padding:0; border:0; border-radius:24px; background:#fffdf6; overflow:auto }
+.ob-card { position:relative; padding:30px 22px 22px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:12px }
+.ob-skip { position:absolute; top:10px; left:12px; background:none; border:0; color:var(--muted); font-size:.9rem; min-height:40px; padding:4px 8px; cursor:pointer }
+.ob-art { width:74px; height:74px; border-radius:50%; display:grid; place-items:center; font-size:2.2rem; background:linear-gradient(145deg,#e2f3ee,#fff3d2); margin-top:6px }
+.onboarding h2 { font-size:1.45rem; line-height:1.3; color:var(--deep) }
+.ob-lead { color:var(--ink); font-size:1.02rem }
+.ob-loop { list-style:none; padding:0; margin:4px 0 0; width:100%; display:grid; gap:8px; text-align:right }
+.ob-loop li { display:flex; gap:10px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:16px; padding:10px 12px }
+.ob-loop li span { font-size:1.35rem }
+.ob-loop small,.ob-pace small { display:block; color:var(--muted); font-size:.84rem }
+.ob-question { font-weight:700; margin-top:4px }
+.ob-paces { display:grid; gap:8px; width:100% }
+.ob-pace { display:grid; grid-template-columns:auto 1fr; column-gap:10px; text-align:right; align-items:center; padding:10px 14px; border-radius:16px; border:2px solid var(--line); background:#fff; cursor:pointer; min-height:56px }
+.ob-pace span { grid-row:span 2; font-size:1.4rem }
+.ob-pace[aria-pressed=true] { border-color:var(--teal); background:var(--mint) }
+.ob-dots { display:flex; gap:6px; margin-top:4px }
+.ob-dots i { width:8px; height:8px; border-radius:50%; background:#d8d5c8 }
+.ob-dots i.on { background:var(--teal); width:22px; border-radius:6px }
+.ob-google { background:none; border:0; color:var(--muted); text-decoration:underline; font-size:.9rem; min-height:40px; cursor:pointer }
+.ob-back { min-height:36px }
+@media (max-width:410px) { .ob-card { padding:28px 14px 18px } .onboarding h2 { font-size:1.28rem } }
