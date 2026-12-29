@@ -432,14 +432,29 @@ function map() {
     }).join('')}</div>`
 }
 
+function dailyQueue(progress, now = Date.now()) {
+  const due = [], fresh = []
+  for (const item of learnedItems(progress)) {
+    const review = progress.reviews[item.id]
+    if (!review) fresh.push(item)
+    else if (review.due <= now) due.push(item)
+  }
+  const review = item => progress.reviews[item.id]
+  due.sort((a,b) => Number(review(b).rating <= 1) - Number(review(a).rating <= 1)
+    || review(a).due - review(b).due)
+  return due.concat(fresh).slice(0,10)
+}
+
 function dashboard() {
+  const count = dailyQueue(state).length
   const v = current(), done = videos.filter(watched).length, p = percent(done,videos.length)
   const fresh = !done && v===initial && !Object.keys(state.reviews).length
   const minutes = state.dailyActivity[dateKey()]?.minutesSpent || 0
   return `<section class="hero">
     <div class="welcome"><div class="eyebrow">מדרסה 2.0 · ערבית מדוברת למתחילים</div><h1>${state.displayName ? `אהלן, <bdi>${escape(state.displayName)}</bdi>!` : fresh ? "אהלן וסהלן!" : "טוב שחזרתם!"}<svg width="32" height="33" viewBox="0 0 32 33" aria-hidden="true"><path stroke="#eba43e" stroke-width="4.5" stroke-linecap="round" d="M24 12 21 3M15 19 4 11M13 28 4 29"/></svg></h1>
     <p>${name(lessons[v.lessonNum])} <i></i> יחידה ${unitNumber(v)} <span></span> ${escape(v.unitLabel.split(' - ').at(-1))}</p>
-    ${link(unitUrl(v),icon('play',18)+(fresh?'מתחילים ללמוד':'להמשך הלמידה'))} <a class="goal-link" href="#profile">${icon('target',18)} ${minutes} מתוך ${state.dailyGoalMinutes} דקות היום</a></div>
+    ${count ? link('quiz/daily', 'התרגול היומי שלי · ' + (count === 1 ? 'שאלה אחת' : count + ' שאלות')) : ''}
+    ${link(unitUrl(v),icon('play',18)+(fresh?'מתחילים ללמוד':'להמשך הלמידה'), count ? 'secondary' : 'primary')} <a class="goal-link" href="#profile">${icon('target',18)} ${minutes} מתוך ${state.dailyGoalMinutes} דקות היום</a></div>
     </section>
     <div class="stats">
       <a href="#lessons" class="panel stat"><div class="ring" style="--p:${p}%"><b>${p}%</b></div>
@@ -523,7 +538,7 @@ function start(mode, deck) {
   const short = mode === 'drill', cards = mode === 'cards'
   const video = short && videos[Number(deck)-1]
   const filtered = cards && learnedOnly
-  const pool = short ? drill(lessons[video.lessonNum],video) :
+  const pool = deck === 'daily' ? dailyQueue(state) : short ? drill(lessons[video.lessonNum],video) :
     deck === 'due' ? (filtered ? learnedCardItems(state,deck) : due()) :
     shuffle(filtered ? learnedCardItems(state,deck) : poolFor(deck))
   session = { mode, deck, video, queue: cards || short ? pool : pool.slice(0,10),
@@ -533,13 +548,13 @@ function start(mode, deck) {
 function practice() {
   const { mode, deck, video, queue, pos, hits } = session
   const cards = mode === 'cards'
-  const title = deck==='weak' ? 'חזרה על נקודות חלשות' : video ? 'תרגול היחידה' : cards ? 'כרטיסיות וחזרות' : 'מבחן כתיבה באותיות עבריות'
+  const title = deck==='daily' ? 'התרגול היומי שלי' : deck==='weak' ? 'חזרה על נקודות חלשות' : video ? 'תרגול היחידה' : cards ? 'כרטיסיות וחזרות' : 'מבחן כתיבה באותיות עבריות'
   const learnedCount = cards ? learnedItems(state).length : 0
   const cardScope = cards ? `<div class="card-scope" role="group" aria-label="אילו מילים לתרגל">
       <button type="button" data-action="card-filter/learned" aria-pressed="${learnedOnly}"><span aria-hidden="true">🌱</span> רק מה שכבר למדתי (${learnedCount})</button>
       <button type="button" data-action="card-filter/all" aria-pressed="${!learnedOnly}">כל המילים (${items.length})</button>
     </div>` : ''
-  const top = video ? back(unitUrl(video),video.unitLabel) :
+  const top = deck==='daily' ? back('home','לעמוד הבית') : video ? back(unitUrl(video),video.unitLabel) :
     `${cardScope}<div class="row filters${cards?' card-deck-filters':''}">${filter(mode,deck)}
       ${cards ? `<a class="card-chip" href="#cards/weak" ${deck==='weak'?'aria-current="true"':''}>מילים לחיזוק</a>` : ''}
       ${cards ? `<a class="card-chip" href="#${deck==='due'?'cards':'cards/due'}" ${deck==='due'?'aria-current="true"':''}>${icon('review',18)}${deck==='due'?'חזרה לכרטיסיות':`חזרות להיום (${due().length})`}</a>` : ''}</div>`
@@ -552,6 +567,8 @@ function practice() {
       `<section class="panel empty">${illustration(1)}<h2>בשיעור הזה עוד לא למדת מילים</h2>
         <p>אחרי שתצפה ביחידה מהשיעור הזה או תתרגל אותה, המילים שלה יופיעו כאן. אפשר גם לחזור על המילים שכבר למדת בשיעורים אחרים.</p>
         <div class="actions">${link('lesson/'+deck,'ליחידות השיעור')}${link('cards','לכל המילים שלמדתי','secondary')}${btn('card-show-all','הצג את כל המילים','secondary')}</div></section>`
+  } else if (!queue.length && deck==='daily') {
+    body = `<section class="panel empty"><h2>אין כרגע מילים לתרגול היומי</h2><p>מילים יופיעו כאן אחרי סימון צפייה ביחידה עם אוצר מילים או כשיגיע מועד החזרה.</p>${link('lessons','לשיעורים')}</section>`
   } else if (!queue.length && !cards) {
     body = `<section class="panel empty"><h2>אין כאן מילים לתרגול</h2>
       <p>${video ? 'ביחידה הזאת אין מילים חדשות. צופים בסרטון וממשיכים ליחידה הבאה.' : 'בשיעור הזה אין מילים לתרגול. זה שיעור היכרות, והמילים מתחילות בשיעורים הבאים.'}</p>
@@ -566,7 +583,7 @@ function practice() {
       ${cards?'':`<div class="score-ring ring" style="--p:${score}%"><b>${score}</b></div>`}
       <p>${cards ? `עברת על ${pos===1?'כרטיסייה אחת':pos+' כרטיסיות'}. ${tier.note}` : `תשובות נכונות: ${hits} מתוך ${pos}`}</p>
       ${cards?'':`<p class="tier-note">${tier.note}</p>`}
-      <div class="actions">${btn('restart',deck==='due'?'בדיקת חזרות נוספות':'תרגול נוסף')}
+      <div class="actions">${deck==='daily' && !dailyQueue(state).length ? link('lessons','להמשך הלמידה') : btn('restart',deck==='due'?'בדיקת חזרות נוספות':'תרגול נוסף')}
       ${video ? link(unitUrl(video),'חזרה ליחידה','secondary') : link('home','לעמוד הבית','secondary')}</div></section>`
   } else {
     body = `<div class="row counter"><b>${deck==='due'?'חזרות להיום':cards?'כרטיסייה':'שאלה'} ${pos+1} מתוך ${queue.length}</b>
@@ -721,7 +738,7 @@ function toggleWatched(v, el) {
 
 function render() {
   const [page,id] = location.hash.slice(1).split('/')
-  const deck = /^[0-8]$/.test(id) || (page==='cards' && ['due','weak'].includes(id)) ? id : 'all'
+  const deck = page==='quiz' && id==='daily' ? 'daily' : /^[0-8]$/.test(id) || (page==='cards' && ['due','weak'].includes(id)) ? id : 'all'
   const video = videos[Number(id)-1]
   route = page || 'home'
   stopSpeaking()
