@@ -23,23 +23,37 @@ export function checkAnswer(item, text) {
   return given && answers.some(answer => oneEdit(given, answer)) ? 'near' : 'wrong'
 }
 
+export function memoryLevel(r) {
+  if (!r) return 0
+  if (r.rating < 2) return 1
+  if (r.streak >= 5 && r.days >= 30) return 4
+  return r.streak >= 3 ? 3 : 2
+}
+
 // SM-2 style ease and consecutive successes. A lapse returns after ten minutes.
 export function schedule(previous, rating, now = Date.now()) {
   const { ease = 2.5, days = 0, streak = 0, attempts = 0 } = previous || {}
+  // Early extra practice cannot advance the review clock or inflate mastery.
+  if (rating >= 1 && previous?.rating >= 2 && previous.due > now) {
+    return { ...previous, attempts: attempts + 1, updatedAt: now }
+  }
+  const wins = previous?.rating >= 2 ? streak : 0
   const nextEase = Math.min(3, Math.max(1.3, ease + [-0.2, -0.15, 0, 0.15][rating]))
   let interval = 0, hours = 0
   // "Hard" on a card that is not yet established comes back in 12 hours, so it differs from "Good" (a day).
-  if (rating === 1) {
-    if (!streak || days < 1) hours = 12
-    else interval = Math.max(1, Math.round(days * 1.2))
+  if (rating === 1) hours = 12
+  if (rating >= 2) {
+    const easy = rating === 3
+    interval = !wins ? (easy ? 4 : 1) :
+      wins === 1 ? (easy ? 8 : 6) :
+      Math.min(180, Math.max(days + 1, Math.round(days * ease * (easy ? 1.3 : 1))))
+    if (wins === 2) interval = Math.min(15, interval)
   }
-  if (rating === 2) interval = !streak ? 1 : streak === 1 ? 6 : Math.round(days * ease)
-  if (rating === 3) interval = !streak ? 4 : Math.max(8, Math.round(days * ease * 1.3))
   const due = new Date(now)
   if (interval) due.setDate(due.getDate() + interval)
   else if (hours) due.setTime(now + hours * 3600000)
   else due.setTime(now + 600000)
-  return { ease: nextEase, days: interval, streak: rating ? streak + 1 : 0,
+  return { ease: nextEase, days: interval, streak: rating >= 2 ? wins + 1 : 0,
     attempts: attempts + 1, due: due.getTime(), rating, updatedAt: now,
     lapses: (previous?.lapses || 0) + Number(rating === 0) }
 }
@@ -70,7 +84,7 @@ export function drill(lesson, video) {
 export function weakItems(items, reviews) {
   const weak = items.filter(({id}) => {
     const r = reviews[id]
-    return r && (r.lapses > 0 || r.ease < 2.3 || r.rating <= 1)
+    return r && (r.rating <= 1 || (r.lapses > 0 && r.streak < 2))
   })
-  return (weak.length ? shuffle(weak) : items.filter(i => !reviews[i.id])).slice(0, 10)
+  return (weak.length ? weak.sort((a,b) => reviews[a.id].due - reviews[b.id].due) : items.filter(i => !reviews[i.id])).slice(0, 10)
 }
