@@ -445,6 +445,10 @@ function dailyQueue(progress, now = Date.now()) {
   return due.concat(fresh).slice(0,10)
 }
 
+function dailyLabel(count) {
+  return 'התרגול היומי שלי · ' + (count === 1 ? 'שאלה אחת' : count + ' שאלות')
+}
+
 function dashboard() {
   const count = dailyQueue(state).length
   const v = current(), done = videos.filter(watched).length, p = percent(done,videos.length)
@@ -453,14 +457,16 @@ function dashboard() {
   return `<section class="hero">
     <div class="welcome"><div class="eyebrow">מדרסה 2.0 · ערבית מדוברת למתחילים</div><h1>${state.displayName ? `אהלן, <bdi>${escape(state.displayName)}</bdi>!` : fresh ? "אהלן וסהלן!" : "טוב שחזרתם!"}<svg width="32" height="33" viewBox="0 0 32 33" aria-hidden="true"><path stroke="#eba43e" stroke-width="4.5" stroke-linecap="round" d="M24 12 21 3M15 19 4 11M13 28 4 29"/></svg></h1>
     <p>${name(lessons[v.lessonNum])} <i></i> יחידה ${unitNumber(v)} <span></span> ${escape(v.unitLabel.split(' - ').at(-1))}</p>
-    ${count ? link('quiz/daily', 'התרגול היומי שלי · ' + (count === 1 ? 'שאלה אחת' : count + ' שאלות')) : ''}
-    ${link(unitUrl(v),icon('play',18)+(fresh?'מתחילים ללמוד':'להמשך הלמידה'), count ? 'secondary' : 'primary')} <a class="goal-link" href="#profile">${icon('target',18)} ${minutes} מתוך ${state.dailyGoalMinutes} דקות היום</a></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <a id="daily" class="primary" href="#quiz/daily" ${count?'':'style="display:none"'}>${dailyLabel(count)}</a>
+      <a id="resume" href="#${unitUrl(v)}" class="${count?'secondary':'primary'}">${icon('play',18)}${fresh?'מתחילים ללמוד':'להמשך הלמידה'}</a>
+    </div><a class="goal-link" href="#profile">${icon('target',18)} ${minutes} מתוך ${state.dailyGoalMinutes} דקות היום</a></div>
     </section>
     <div class="stats">
       <a href="#lessons" class="panel stat"><div class="ring" style="--p:${p}%"><b>${p}%</b></div>
       <div><h3>התקדמות בקורס</h3><p>${done} מתוך ${videos.length} יחידות</p></div>${icon('left',18)}</a>
       <a href="#cards/due" class="panel stat"><div class="bubble amber">${icon('review',29)}</div>
-      <div><h3>חזרות להיום</h3><p id="due">${dueLabel()}</p></div>${icon('left',18)}</a>
+      <div><h3>כרטיסיות לחזרה</h3><p id="due">${dueLabel()}</p></div>${icon('left',18)}</a>
       <a href="#audio" class="panel stat"><div class="bubble mint">${icon('lessons',28)}</div>
       <div><h3>אוצר מילים</h3><p>${items.length} מילים וביטויים</p></div>${icon('left',18)}</a>
     </div><section id="map">${map()}</section>`
@@ -578,12 +584,16 @@ function practice() {
       `<section class="panel empty">${illustration(1)}<h2>אין חזרות להיום</h2><p>אחרי תרגול בכתיבה או בכרטיסיות, המילים יופיעו כאן במועד החזרה שלהן.</p>${link('cards','תרגול כרטיסיות')}</section>`
   } else if (pos === queue.length) {
     const score = percent(hits,pos)
-    const tier = cards ? { title:'סיימת את הסבב! 🎉', note:'מועדי החזרה עודכנו.', cheer:false } : scoreFeedback(score)
+    const tier = deck==='daily' ? {
+      title: hits===pos ? 'כל התשובות נכונות!' : 'סיימתם את התרגול!',
+      note: hits===pos ? 'מועדי החזרה נשמרו. כל הכבוד על ההתמדה!' : 'מילים שפספסתם יחזרו לתרגול כעשר דקות אחרי הטעות.',
+      cheer: hits===pos
+    } : cards ? { title:'סיימת את הסבב! 🎉', note:'מועדי החזרה עודכנו.', cheer:false } : scoreFeedback(score)
     body = `<section class="panel empty result ${tier.cheer?'celebrate':''}">${tier.cheer?confetti():''}${illustration(8)}<h2>${tier.title}</h2>
-      ${cards?'':`<div class="score-ring ring" style="--p:${score}%"><b>${score}</b></div>`}
+      ${cards || deck==='daily'?'':`<div class="score-ring ring" style="--p:${score}%"><b>${score}</b></div>`}
       <p>${cards ? `עברת על ${pos===1?'כרטיסייה אחת':pos+' כרטיסיות'}. ${tier.note}` : `תשובות נכונות: ${hits} מתוך ${pos}`}</p>
       ${cards?'':`<p class="tier-note">${tier.note}</p>`}
-      <div class="actions">${deck==='daily' && !dailyQueue(state).length ? link('lessons','להמשך הלמידה') : btn('restart',deck==='due'?'בדיקת חזרות נוספות':'תרגול נוסף')}
+      <div class="actions">${deck==='daily' ? (dailyQueue(state).length ? btn('restart','לעוד סבב קצר') : link('lessons','להמשך הלמידה')) : btn('restart',deck==='due'?'בדיקת חזרות נוספות':'תרגול נוסף')}
       ${video ? link(unitUrl(video),'חזרה ליחידה','secondary') : link('home','לעמוד הבית','secondary')}</div></section>`
   } else {
     body = `<div class="row counter"><b>${deck==='due'?'חזרות להיום':cards?'כרטיסייה':'שאלה'} ${pos+1} מתוך ${queue.length}</b>
@@ -895,6 +905,13 @@ window.addEventListener('online',network)
 window.addEventListener('offline',network)
 window.addEventListener('hashchange',render)
 function refreshDue() {
+  const daily = $('#daily')
+  if (daily) {
+    const count = dailyQueue(state).length
+    daily.style.display = count ? '' : 'none'
+    daily.textContent = dailyLabel(count)
+    $('#resume').className = count ? 'secondary' : 'primary'
+  }
   if ($('#due')) $('#due').textContent = dueLabel()
   if (route==='profile' && $('#summary').dataset.date!==dateKey()) {
     $('#summary').innerHTML = summary()
