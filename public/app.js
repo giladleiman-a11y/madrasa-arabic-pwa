@@ -4,7 +4,7 @@ import { normalize, checkAnswer, schedule, unitNumber, material, shuffle, drill,
 
 import { createSync, authMessage } from './supabase-sync.js'
 import { isSupabaseConfigured } from './supabase-config.js'
-import { loadState, markUnit, recordQuiz, dateKey, streaks, today } from './progress.js'
+import { loadState, markUnit, recordQuiz, dateKey, streaks, today, learnedItems, learnedCardItems } from './progress.js'
 
 const { lessons } = course
 const videos = lessons.flatMap(l => l.videos)
@@ -15,6 +15,14 @@ const key = 'madrasa_pwa_state_v1'
 let storageError = false, state
 try { state = loadState(JSON.parse(localStorage.getItem(key))) }
 catch { storageError = true; state = loadState() }
+
+const cardFilterKey = 'madrasa_card_filter_v1'
+let learnedOnly = false
+try { learnedOnly = localStorage.getItem(cardFilterKey) === 'learned' } catch { /* Keep the default. */ }
+function setLearnedOnly(value) {
+  learnedOnly = value
+  try { localStorage.setItem(cardFilterKey,value ? 'learned' : 'all') } catch { /* Keep this choice for the current visit. */ }
+}
 
 const $ = selector => document.querySelector(selector)
 const main = $('#main')
@@ -239,6 +247,10 @@ function accountRefresh(changed) {
       form.displayName.value = state.displayName
       form.goal.value = state.dailyGoalMinutes
     }
+  } else if (route==='cards' && learnedOnly && session && session.pos===0 && !session.flipped) {
+    const y = window.scrollY
+    render()
+    window.scrollTo(0,y)
   } else if (['home','lessons','lesson'].includes(route)) {
     const y = window.scrollY
     render()
@@ -330,7 +342,7 @@ function summary() {
     <section class="panel"><h2>הלמידה שלי במספרים</h2>
       <dl>${stats.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
       ${link('cards/weak',icon('review')+'חזרה על מילים שקשה לך','primary wide')}
-      <p>נתרגל עד עשר מילים שהיו קשות לך. אם אין כאלה, נתחיל במילים חדשות.</p></section>
+      <p>נתרגל עד עשר מילים שהיו קשות לך. אם אין כאלה, ${learnedOnly?'נחזור על מילים שכבר למדת':'נתחיל במילים חדשות'}.</p></section>
     <section class="panel"><h2>ההתקדמות שלך לפי שיעור</h2><p>יחידה נחשבת מושלמת אחרי צפייה בסרטון וסיום התרגול שלה.</p>
       ${lessons.map(l=>{
         const done = percent(l.videos.filter(v=>state.unitProgress[v.id]?.completed).length,l.videos.length)
@@ -507,8 +519,10 @@ function audioPage(deck) {
 function start(mode, deck) {
   const short = mode === 'drill', cards = mode === 'cards'
   const video = short && videos[Number(deck)-1]
+  const filtered = cards && learnedOnly
   const pool = short ? drill(lessons[video.lessonNum],video) :
-    deck === 'due' ? due() : shuffle(poolFor(deck))
+    deck === 'due' ? (filtered ? learnedCardItems(state,deck) : due()) :
+    shuffle(filtered ? learnedCardItems(state,deck) : poolFor(deck))
   session = { mode, deck, video, queue: cards || short ? pool : pool.slice(0,10),
     pos: 0, hits: 0, result: '', typed: '', flipped: false, choices: null }
 }
@@ -517,11 +531,25 @@ function practice() {
   const { mode, deck, video, queue, pos, hits } = session
   const cards = mode === 'cards'
   const title = deck==='weak' ? 'חזרה על נקודות חלשות' : video ? 'תרגול היחידה' : cards ? 'כרטיסיות וחזרות' : 'מבחן כתיבה באותיות עבריות'
+  const learnedCount = cards ? learnedItems(state).length : 0
+  const cardScope = cards ? `<div class="card-scope" role="group" aria-label="אילו מילים לתרגל">
+      <button type="button" data-action="card-filter/learned" aria-pressed="${learnedOnly}"><span aria-hidden="true">🌱</span> רק מה שכבר למדתי (${learnedCount})</button>
+      <button type="button" data-action="card-filter/all" aria-pressed="${!learnedOnly}">כל המילים (${items.length})</button>
+    </div>` : ''
   const top = video ? back(unitUrl(video),video.unitLabel) :
-    `<div class="row filters">${filter(mode,deck)}
-      ${cards ? link(deck==='due'?'cards':'cards/due',icon('review',19)+(deck==='due'?'לכל הכרטיסיות':`חזרות להיום (${due().length})`),'secondary') : ''}</div>`
+    `${cardScope}<div class="row filters${cards?' card-deck-filters':''}">${filter(mode,deck)}
+      ${cards ? `<a class="card-chip" href="#cards/weak" ${deck==='weak'?'aria-current="true"':''}>מילים לחיזוק</a>` : ''}
+      ${cards ? `<a class="card-chip" href="#${deck==='due'?'cards':'cards/due'}" ${deck==='due'?'aria-current="true"':''}>${icon('review',18)}${deck==='due'?'חזרה לכרטיסיות':`חזרות להיום (${due().length})`}</a>` : ''}</div>`
   let body
-  if (!queue.length) {
+  if (!queue.length && cards && learnedOnly && (learnedCount===0 || (lessons[deck] && !learnedCardItems(state,deck).length))) {
+    body = learnedCount===0 ?
+      `<section class="panel empty">${illustration(1)}<h2>המילים שלך יחכו לך כאן</h2>
+        <p>עוד לא סימנת יחידות שלמדת. אחרי שתצפה ביחידה או תתרגל אותה, המילים שלה יופיעו כאן אוטומטית.</p>
+        <div class="actions">${link('lessons','לשיעורים')}${btn('card-show-all','הצג את כל המילים','secondary')}</div></section>` :
+      `<section class="panel empty">${illustration(1)}<h2>בשיעור הזה עוד לא למדת מילים</h2>
+        <p>אחרי שתצפה ביחידה מהשיעור הזה או תתרגל אותה, המילים שלה יופיעו כאן. אפשר גם לחזור על המילים שכבר למדת בשיעורים אחרים.</p>
+        <div class="actions">${link('lesson/'+deck,'ליחידות השיעור')}${link('cards','לכל המילים שלמדתי','secondary')}${btn('card-show-all','הצג את כל המילים','secondary')}</div></section>`
+  } else if (!queue.length) {
     body = deck==='weak' ? `<section class="panel empty"><h2>כל הכרטיסיות מוכרות לך!</h2>${link('cards','לכל הכרטיסיות')}</section>` :
       `<section class="panel empty">${illustration(1)}<h2>אין חזרות להיום</h2><p>אחרי תרגול בכתיבה או בכרטיסיות, המילים יופיעו כאן במועד החזרה שלהן.</p>${link('cards','תרגול כרטיסיות')}</section>`
   } else if (pos === queue.length) {
@@ -758,6 +786,19 @@ document.addEventListener('click', event => {
       }
       break
     case 'next': advance(); break
+    case 'card-filter': {
+      const value = id==='learned'
+      if (learnedOnly===value) break
+      setLearnedOnly(value)
+      render()
+      $('[data-action="card-filter/'+id+'"]')?.focus({preventScroll:true})
+      break
+    }
+    case 'card-show-all':
+      setLearnedOnly(false)
+      if (location.hash!=='#cards') location.hash='cards'
+      else render()
+      break
     case 'restart': render(); break
     case 'flip': session.flipped = !session.flipped; drawPractice(); break
     case 'rate':

@@ -1,4 +1,5 @@
 import course from './data/curriculum.js'
+import { unitNumber, weakItems } from './study.js'
 
 const videos = course.lessons.flatMap(l => l.videos)
 const validUnit = new Set(videos.map(v => v.id))
@@ -38,6 +39,31 @@ export function loadState(saved) {
     }
   }
   return s
+}
+
+// Unit numbers restart in every lesson, so match each item within its own lesson.
+export function learnedItems(s) {
+  const watched = new Set(s.watched || [])
+  return course.lessons.flatMap(lesson => {
+    const learnedUnits = new Set(lesson.videos.filter(video => {
+      const u = s.unitProgress?.[video.id]
+      return watched.has(video.id) || u?.watched || (u?.quizAttempts || 0) > 0
+    }).map(unitNumber))
+    return lesson.items.filter(item => learnedUnits.has(item.unit) || Boolean(s.reviews?.[item.id]))
+  })
+}
+
+export function learnedCardItems(s, deck = 'all', now = Date.now()) {
+  const learned = learnedItems(s)
+  if (deck === 'weak') return weakItems(learned, s.reviews || {})
+  if (deck === 'due') {
+    return learned.filter(i => s.reviews?.[i.id]?.due <= now)
+      .sort((a,b) => s.reviews[a.id].due - s.reviews[b.id].due)
+  }
+  const lesson = course.lessons.find(l => String(l.lessonNum) === String(deck))
+  if (!lesson) return learned
+  const ids = new Set(learned.map(i => i.id))
+  return lesson.items.filter(i => ids.has(i.id))
 }
 
 export function dateKey(offset = 0, now = new Date()) {

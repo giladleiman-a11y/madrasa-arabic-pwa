@@ -462,3 +462,18 @@ dt,.breakdown div { font-size:.86rem; color:var(--muted) }
   #summary > .highlights { order:-2 }
   #summary > .badges { order:-1 }
 }
+
+.card-scope { display:grid; grid-template-columns:1.35fr 1fr; gap:6px; margin-top:18px; padding:5px; background:#f3ead6; border:1px solid var(--line); border-radius:22px }
+.card-scope button { min-height:48px; padding:8px 12px; border-radius:17px; color:var(--deep); font-weight:650; line-height:1.3; text-align:center; transition:background .18s,color .18s }
+.card-scope button:hover { background:var(--mint) }
+.card-scope button[aria-pressed=true] { background:var(--teal); color:#fff; box-shadow:0 2px 5px #17483c20 }
+.card-deck-filters { justify-content:flex-start; gap:8px; margin:12px 0 18px }
+.card-deck-filters .filter { flex:1 1 160px; min-width:0 }
+.card-deck-filters .filter select { width:100%; min-height:44px; border-radius:24px }
+.card-chip { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px; padding:7px 13px; border:1px solid #d1e3de; border-radius:24px; background:#fff; color:var(--deep); font-size:.92rem; font-weight:600; line-height:1.3 }
+.card-chip:hover,.card-chip[aria-current=true] { background:var(--mint); border-color:var(--teal) }
+@media (max-width:480px) {
+  .card-scope button { padding:8px 6px; font-size:.92rem }
+  .card-deck-filters .filter { flex-basis:100% }
+  .card-deck-filters .card-chip { flex:1 1 auto }
+}

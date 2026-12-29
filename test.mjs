@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import course from './public/data/curriculum.js'
-import {cloudRows, dateKey, loadState, mergeCloud, markUnit, recordQuiz, streaks, today} from './public/progress.js'
-import {schedule,weakItems} from './public/study.js'
+import {cloudRows, dateKey, loadState, mergeCloud, markUnit, recordQuiz, streaks, today, learnedItems, learnedCardItems} from './public/progress.js'
+import {schedule,weakItems,material} from './public/study.js'
 import {createSync} from './public/supabase-sync.js'
 
 const [a,b] = course.lessons[0].videos
@@ -109,4 +109,40 @@ test('a finished unit drill keeps its latest score locally without changing the 
   assert.equal(s.unitProgress[a.id].quizBestScore,80)
   assert.equal(loadState(JSON.parse(JSON.stringify(s))).unitProgress[a.id].quizLastScore,40)
   assert(!('quiz_last_score' in cloudRows(s,'u').unit_progress[0]))
+})
+
+test('learned-only flashcards include watched and drilled units within their lesson, plus reviewed items',()=>{
+  const s = loadState()
+  const ids = list => list.map(i=>i.id)
+  assert.deepEqual(learnedItems(s),[])
+  assert.deepEqual(learnedCardItems(s,'weak'),[])
+  recordQuiz(s,100,null)
+  assert.deepEqual(learnedItems(s),[])
+
+  const lesson1 = course.lessons[1], lesson2 = course.lessons[2]
+  const watchedUnit = lesson1.videos[0], drilledUnit = lesson2.videos[1]
+  markUnit(s,watchedUnit.id,true)
+  recordQuiz(s,0,drilledUnit)
+  const expected = [...material(lesson1,watchedUnit),...material(lesson2,drilledUnit)]
+  assert.deepEqual(ids(learnedItems(s)),ids(expected))
+
+  const reviewed = course.lessons[8].items[0]
+  s.reviews[reviewed.id] = schedule(undefined,0,100)
+  assert.deepEqual(ids(learnedItems(s)),ids([...expected,reviewed]))
+  assert.deepEqual(ids(learnedCardItems(s,'1')),ids(material(lesson1,watchedUnit)))
+  assert.deepEqual(learnedCardItems(s,'0'),[])
+  assert.deepEqual(ids(learnedCardItems(s,'weak')),[reviewed.id])
+  assert.deepEqual(ids(learnedCardItems(s,'due',s.reviews[reviewed.id].due)),[reviewed.id])
+  assert.deepEqual(ids(learnedItems(loadState(JSON.parse(JSON.stringify(s))))),ids(learnedItems(s)))
+
+  markUnit(s,watchedUnit.id,false)
+  assert.deepEqual(ids(learnedItems(s)),ids([...material(lesson2,drilledUnit),reviewed]))
+  delete s.reviews[reviewed.id]
+  const fallback = learnedCardItems(s,'weak')
+  assert(fallback.length>0)
+  assert(fallback.every(i=>material(lesson2,drilledUnit).includes(i)))
+
+  assert.deepEqual(ids(learnedItems(loadState({watched:[a.id]}))),ids(material(course.lessons[0],a)))
+  for (const lesson of course.lessons) for (const video of lesson.videos) markUnit(s,video.id,true)
+  assert.equal(learnedItems(s).length,course.totalItems)
 })
