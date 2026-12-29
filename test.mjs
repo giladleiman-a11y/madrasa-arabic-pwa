@@ -1,8 +1,10 @@
+import { statSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import course from './public/data/curriculum.js'
 import {cloudRows, dateKey, loadState, mergeCloud, markUnit, recordQuiz, streaks, today, learnedItems, learnedCardItems} from './public/progress.js'
-import {schedule,weakItems,material} from './public/study.js'
+import {schedule,weakItems,material, memoryLevel, listeningChoices } from './public/study.js'
+import conversations from './public/data/conversations.js'
 import {createSync} from './public/supabase-sync.js'
 
 const [a,b] = course.lessons[0].videos
@@ -155,7 +157,8 @@ test('curriculum is aligned to videos: valid structure, dynamic totals and full 
   assert.equal(new Set(all.map(i => i.id)).size, all.length)
   assert.equal(course.lessons[0].items.length, 0, 'the intro lesson teaches no vocabulary')
   const files = readdirSync(new URL('./public/audio/', import.meta.url)).filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4))
-  assert.deepEqual(files.sort(), all.map(i => i.id).sort())
+  const convClips = conversations.flatMap(c => c.turns.flatMap(t => [t.audio, t.replyAudio]))
+  assert.deepEqual(files.sort(), [...all.map(i => i.id), ...convClips].sort())
   for (const i of all) assert(existsSync(new URL('./public/audio/' + i.id + '.mp3', import.meta.url)), i.id)
   // Gilad watched Lesson 0 + Lesson 1 units 1-5: the learned-only deck must be exactly those units' words.
   const s = loadState()
@@ -165,4 +168,66 @@ test('curriculum is aligned to videos: valid structure, dynamic totals and full 
   const expected = lesson1.items.filter(i => i.unit <= 5)
   assert.deepEqual(learnedItems(s).map(i => i.id).sort(), expected.map(i => i.id).sort())
   assert(expected.length > 0 && expected.length < 64)
+})
+
+test('5-level mastery requires spaced successes and early Good practice does not inflate mastery',()=>{
+  const now = 1_700_000_000_000
+  assert.equal(memoryLevel(undefined), 0)
+  const hard = schedule(undefined, 1, now)
+  assert.equal(memoryLevel(hard), 1)
+  const first = schedule(undefined, 2, now)
+  assert.equal(memoryLevel(first), 2)
+  // Practicing early before due preserves due/streak/days
+  const early = schedule(first, 2, now + 60_000)
+  assert.equal(early.due, first.due)
+  assert.equal(early.streak, first.streak)
+  assert.equal(early.attempts, first.attempts + 1)
+  // Three spaced wins reach level 3 (בשליטה)
+  const second = schedule(first, 2, first.due)
+  const third = schedule(second, 2, second.due)
+  assert.equal(memoryLevel(third), 3)
+  // Five spaced wins with 30+ days interval reach level 4 (נטמע)
+  const fourth = schedule(third, 2, third.due)
+  const fifth = schedule(fourth, 2, fourth.due)
+  assert(fifth.streak >= 5 && fifth.days >= 30)
+  assert.equal(memoryLevel(fifth), 4)
+})
+
+test('weakItems retires recovered words after 2 consecutive wins',()=>{
+  const now = 1_700_000_000_000
+  const item = course.lessons[1].items[0]
+  const lapsed = schedule(undefined, 0, now)
+  assert.equal(weakItems([item], { [item.id]: lapsed }).length, 1)
+  const win1 = schedule(lapsed, 2, lapsed.due)
+  assert.equal(weakItems([item], { [item.id]: win1 }).length, 1)
+  const win2 = schedule(win1, 2, win1.due)
+  assert.equal(win2.streak, 2)
+  assert.equal(weakItems([item], { [item.id]: win2 }).length, 0)
+})
+
+test('listeningChoices returns 4 distinct Hebrew meanings and includes gender minimal pairs',()=>{
+  const allItems = course.lessons.flatMap(l => l.items)
+  const kifak = allItems.find(i => i.id === 'l1_i1')
+  const choices = listeningChoices(kifak, allItems, 4)
+  assert.equal(choices.length, 4)
+  assert(choices.some(c => c.id === 'l1_i1'))
+  assert(choices.some(c => c.id === 'l1_i2'), 'should include feminine minimal-pair partner')
+  assert.equal(new Set(choices.map(c => c.hebrew)).size, 4)
+})
+
+test('all 5 interactive conversations have valid turns and non-empty Levantine MP3 audio',()=>{
+  assert.equal(conversations.length, 5)
+  for (const conv of conversations) {
+    assert(conv.id && conv.title && conv.speaker && conv.turns.length >= 4, conv.id)
+    for (const turn of conv.turns) {
+      assert(turn.translit && turn.arabic && turn.hebrew, turn.audio)
+      assert.equal(turn.options.length, 3, turn.audio)
+      assert.equal(turn.options.filter(o => o.correct).length, 1, turn.audio)
+      for (const wrong of turn.options.filter(o => !o.correct)) assert(wrong.why, turn.audio)
+      for (const clip of [turn.audio, turn.replyAudio]) {
+        const size = statSync('public/audio/' + clip + '.mp3').size
+        assert(size > 5000, clip + ' mp3 too small')
+      }
+    }
+  }
 })
