@@ -27,12 +27,17 @@
   },
   {
     "id": "l1_i2",
-    "source": "synthetic",
+    "source": "madrasa-official",
     "translit": "כִּיפִכּ?",
     "hebrew": "מה שלומך? (לאישה)",
     "lesson": 1,
     "unit": 3,
-    "sha256": "5d1cc2d4d859d33bc2f824f00ecf9c39d000ccd652f9a1f20bdb8d800ac8ff7d"
+    "sha256": "8c870ca2a50c13ffa7b232420f44070c5a852710778b42c834a391ae1a5eee3b",
+    "sourceRepository": "courses.madrasafree.com course-v1:madrasa+course1+2018 (signed-in course exercises)",
+    "sourceUrl": "https://s3.eu-west-2.amazonaws.com/madrasa-voice/lesson1/Les1Rec3.mp3",
+    "match": "reviewed variant",
+    "note": "Course exercise recording labeled כִּיפֵכּ? (feminine \"how are you?\"); the answer options include the feminine מְנִיחַה. Same phrase as כִּיפִכּ?, spelled with tsere instead of hirik.",
+    "previousSource": "synthetic"
   },
   {
     "id": "l1_i3",
@@ -215,12 +220,17 @@
   },
   {
     "id": "l1_i7",
-    "source": "madrasa-youtube",
+    "source": "madrasa-official",
     "translit": "מִן וֵין אִנְתֶ?",
     "hebrew": "מאיפה אתה?",
     "lesson": 1,
     "unit": 4,
-    "sha256": "478ee146b5dcb88e8af0639529088b86aa675058783b59f488e612143054f462"
+    "sha256": "6ddf75458ec969a5e59b4288523fc3d31009cc7d58a18c0ff71e72c7bf346aea",
+    "sourceRepository": "courses.madrasafree.com course-v1:madrasa+course1+2018 (signed-in course exercises)",
+    "sourceUrl": "https://s3.eu-west-2.amazonaws.com/madrasa-voice/lesson1/Les1Rec11.mp3",
+    "match": "exact, first phrase of a two-phrase recording",
+    "note": "Recording says מִן וֵין אִנְתֵ?, מִין אִנְתִי?; only the first phrase (0.05-1.60s, masculine \"where are you from?\") was cut out.",
+    "previousSource": "madrasa-youtube"
   },
   {
     "id": "l1_i8",
@@ -391,12 +401,17 @@
   },
   {
     "id": "l1_i18",
-    "source": "synthetic",
+    "source": "madrasa-official",
     "translit": "צַאחֵבּ, צְחַאבּ",
     "hebrew": "חבר, חברים",
     "lesson": 1,
     "unit": 6,
-    "sha256": "b64b275cfca3a0f49ac8e6225fa0e665b05a5928c4ce91b5ec69eb8538bdb30d"
+    "sha256": "d19fa3597b873ed61a080884468fd4801b5898bee7673dec2ab662df159c2c22",
+    "sourceRepository": "courses.madrasafree.com course-v1:madrasa+course1+2018 (signed-in course exercises)",
+    "sourceUrl": "https://s3.eu-west-2.amazonaws.com/madrasa-voice/lesson1/Les1Rec19.mp3",
+    "match": "exact, first two words of a four-word recording",
+    "note": "Recording says צַאחֵבּ, צְחַאבּ, צַאחְבֵּה, צַאחְבַּאת; only the first two words (0.05-2.75s) were cut out.",
+    "previousSource": "synthetic"
   },
   {
     "id": "l0_i29",
@@ -516,12 +531,17 @@
   },
   {
     "id": "l1_i55",
-    "source": "synthetic",
+    "source": "madrasa-official",
     "translit": "אִלְבֵּית",
     "hebrew": "הבית",
     "lesson": 1,
     "unit": 8,
-    "sha256": "a6ab7cbe71518f7cfba9785ab9606aa16b3b601c55eb294d830161d457c92968"
+    "sha256": "37f6498991afb85b52cd6ca45bc5d9e6a8bbb640b67f61bf4af88048b321d0e5",
+    "sourceRepository": "courses.madrasafree.com course-v1:madrasa+course1+2018 (signed-in course exercises)",
+    "sourceUrl": "https://s3.eu-west-2.amazonaws.com/madrasa-voice/lesson1/Les1Rec40.mp3",
+    "match": "exact, second item of a three-item recording",
+    "note": "Recording says בֵּית, אִלְבֵּית, פִי (א)לְבֵּית; only the second item אִלְבֵּית (1.05-1.82s) was cut out.",
+    "previousSource": "synthetic"
   },
   {
     "id": "l1_i26",
@@ -534,21 +554,31 @@
   },
   {
     "id": "l1_i52",
-    "source": "synthetic",
+    "source": "madrasa-official",
     "translit": "אִסַּיַּארַה",
     "hebrew": "המכונית",
     "lesson": 1,
     "unit": 8,
-    "sha256": "2efeedb6b764361124aebc59f4081f69b640b611ed8215d6f88e15d5c2df1b4e"
+    "sha256": "1f33e865bf3cb4c5d5f9d2e641127d1c88695b1838bd53701ba22e66e3469e50",
+    "sourceRepository": "courses.madrasafree.com course-v1:madrasa+course1+2018 (signed-in course exercises)",
+    "sourceUrl": "https://s3.eu-west-2.amazonaws.com/madrasa-voice/lesson1/Les1Rec42.mp3",
+    "match": "exact, second item of a three-item recording",
+    "note": "Recording says סַיַّארַה, א(ל)סַיַّארַה, פִי (אל)סַיַّארַה; only the second item, the definite form (1.50-2.50s), was cut out.",
+    "previousSource": "synthetic"
   },
   {
     "id": "l1_i53",
-    "source": "synthetic",
+    "source": "madrasa-official",
     "translit": "אִדַּרְס",
     "hebrew": "השיעור",
     "lesson": 1,
     "unit": 8,
-    "sha256": "a154cfc218faa2af19c09755ab546c78fd34b90c02e90271bd8994728967ecce"
+    "sha256": "b6cfe7dfa6b8f2403a3042b99583978ca7ab10786c8b173cb36ed618e942f640",
+    "sourceRepository": "courses.madrasafree.com course-v1:madrasa+course1+2018 (signed-in course exercises)",
+    "sourceUrl": "https://s3.eu-west-2.amazonaws.com/madrasa-voice/lesson1/Les1Rec43.mp3",
+    "match": "exact, second item of a three-item recording",
+    "note": "Recording says דַרְס, אִ(ל)דַّרְס, פִי (אל)דַّרְס; only the second item, the definite form (1.33-2.25s), was cut out.",
+    "previousSource": "synthetic"
   },
   {
     "id": "l2_i1",
@@ -727,12 +757,17 @@
   },
   {
     "id": "l2_i4",
-    "source": "madrasa-youtube",
+    "source": "madrasa-official",
     "translit": "בִּדִּי שַׁאי מַע סֻכַּר",
     "hebrew": "אני רוצה תה עם סוכר",
     "lesson": 2,
     "unit": 4,
-    "sha256": "662b9c08f3348d2e27d58fc8289e8031b1d5e64cd056a5db9e932a16fbf4c0b3"
+    "sha256": "0cd5f6e2f09290c85abd679692004379fc4b656b8f6c272ed33058e5cf2b47b3",
+    "sourceRepository": "courses.madrasafree.com course-v1:madrasa+course1+2018 (signed-in course exercises)",
+    "sourceUrl": "https://s3.eu-west-2.amazonaws.com/madrasa-voice/lesson2/Les2Rec10.mp3",
+    "match": "exact",
+    "note": "Course listening exercise labeled בִּדִّי שַאי מַע סֻכַּّר.",
+    "previousSource": "madrasa-youtube"
   },
   {
     "id": "l2_i5",
@@ -1670,12 +1705,17 @@
   },
   {
     "id": "l7_i8",
-    "source": "synthetic",
+    "source": "madrasa-official",
     "translit": "אֻכְּתֹבּ!",
     "hebrew": "כתוב!",
     "lesson": 7,
     "unit": 6,
-    "sha256": "1757649f824dafe5d4abdedb448f44bbbf5cbdad31058570cdb675e50905f33e"
+    "sha256": "763071e3963a98dad5f2e1f3940b3e029652d8b9db505631123c3bce715e510e",
+    "sourceRepository": "courses.madrasafree.com course-v1:madrasa+course1+2018 (public alphabet tab)",
+    "sourceUrl": "https://s3.eu-west-2.amazonaws.com/madrasa-voice/lessonintro/Mavo-03.mp3",
+    "match": "exact",
+    "note": "Public alphabet table (טבלת האותיות) of the course, example אֻכְּתֹבּ (כתוב!).",
+    "previousSource": "synthetic"
   },
   {
     "id": "l7_i9",
