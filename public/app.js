@@ -500,7 +500,7 @@ function lesson(l) {
   return `${back('lessons','מפת הקורס')}
     <section class="panel lesson-head"><div class="row"><h1>${escape(l.title)}</h1>${illustration(l.lessonNum)}</div>
       <p>${escape(l.subtitle)}</p>
-      <div class="actions">${link('quiz/'+l.lessonNum,icon('pen')+'מבחן כתיבה')}${link('cards/'+l.lessonNum,icon('cards')+'כרטיסיות','secondary')}${link('audio/'+l.lessonNum,icon('audio')+'הגייה','secondary')}</div>
+      <div class="actions">${link('quiz/'+l.lessonNum,icon('headphones')+'תרגול השיעור')}${link('cards/'+l.lessonNum,icon('cards')+'כרטיסיות','secondary')}${link('audio/'+l.lessonNum,icon('audio')+'הגייה','secondary')}</div>
     </section>
     <div class="row section-title"><h2>יחידות השיעור</h2><span>${countDone(l)} מתוך ${l.videos.length} נצפו • ${mastery(l)}% שליטה</span></div>
     <p class="hint">לחצו על העיגול כדי לסמן שצפיתם בסרטון או לבטל את הסימון.</p>
@@ -610,7 +610,7 @@ function practiceHub() {
         <div class="hub-icon teal">${icon('target',26)}</div>
         <div class="hub-body">
           <div class="hub-top"><h2>התרגול היומי שלי</h2>${dailyCount ? `<span class="hub-badge">${dailyCount} שאלות</span>` : '<span class="hub-badge muted">אחרי יחידה ראשונה</span>'}</div>
-          <p>תרגול קצר וממוקד של מה שלמדת — משלב שליפה בעברית ושמיעה, ומחזיר מילים קשות בעוד 10 דקות.</p>
+          <p>תרגול קצר וממוקד של מה שלמדת — משלב שמיעה, זיהוי והתאמה, ומחזיר מילים קשות בעוד 10 דקות.</p>
         </div>${icon('left',18)}
       </a>
       <a href="#listen" class="panel hub-card">
@@ -627,11 +627,11 @@ function practiceHub() {
           <p>חזרה מרווחת על המילים שלמדת, עם סינון מהיר לפי שיעור או מילים לחיזוק.</p>
         </div>${icon('left',18)}
       </a>
-      <a href="#quiz" class="panel hub-card">
-        <div class="hub-icon sand">${icon('pen',26)}</div>
+      <a href="#talk" class="panel hub-card">
+        <div class="hub-icon sand">${icon('chat',26)}</div>
         <div class="hub-body">
-          <div class="hub-top"><h2>מבחן כתיבה</h2></div>
-          <p>תרגול כתיבה באותיות עבריות עם רמזים מדורגים והשוואת טעויות.</p>
+          <div class="hub-top"><h2>שיחות בערבית ירושלמית</h2><span class="hub-badge soft">${conversations.filter(c=>completedConvs.has(c.id)).length}/${conversations.length}</span></div>
+          <p>שיחות יומיומיות קצרות בהקלטות מדוברות — מקשיבים להודעה קולית ובוחרים תגובה טבעית.</p>
         </div>${icon('left',18)}
       </a>
     </div>
@@ -780,14 +780,14 @@ function start(mode, deck) {
   else if (deck === 'due') pool = filtered ? learnedCardItems(state, deck) : due()
   else pool = shuffle(filtered ? learnedCardItems(state, deck) : poolFor(deck))
   session = { mode, deck, video, queue: cards || short ? pool : pool.slice(0,10),
-    pos: 0, hits: 0, missed: [], result: '', typed: '', flipped: false, choices: null }
+    pos: 0, hits: 0, missed: [], result: '', picked: '', flipped: false, choices: null }
 }
 
 function practice() {
   const { mode, deck, video, queue, pos, hits } = session
   const cards = mode === 'cards', listen = mode === 'listen'
   const placing = deck.startsWith('place')
-  const title = placing ? 'בדיקת ידע קצרה' : deck==='daily' ? 'התרגול היומי שלי' : listen ? 'תרגול שמיעה' : deck==='weak' ? 'חזרה על נקודות חלשות' : video ? 'תרגול היחידה' : cards ? 'כרטיסיות וחזרות' : 'מבחן כתיבה באותיות עבריות'
+  const title = placing ? 'בדיקת ידע קצרה' : deck==='daily' ? 'התרגול היומי שלי' : listen ? 'תרגול שמיעה' : deck==='weak' ? 'חזרה על נקודות חלשות' : video ? 'תרגול היחידה' : cards ? 'כרטיסיות וחזרות' : deck==='all' ? 'תרגול שמיעה והתאמה' : 'תרגול השיעור'
   const learnedCount = (cards || listen) ? learnedItems(state).length : 0
   const cardScope = (cards || listen) ? `<div class="card-scope" role="group" aria-label="אילו מילים לתרגל">
       <button type="button" data-action="card-filter/learned" aria-pressed="${learnedOnly}"><span aria-hidden="true">🌱</span> רק מה שכבר למדתי (${learnedCount})</button>
@@ -821,7 +821,7 @@ function practice() {
       <div class="actions">${video ? link(unitUrl(video),'חזרה ליחידה') : link('lessons','לשיעורים')}</div></section>`
   } else if (!queue.length) {
     body = deck==='weak' ? `<section class="panel empty"><h2>כל הכרטיסיות מוכרות לך!</h2>${link('cards','לכל הכרטיסיות')}</section>` :
-      `<section class="panel empty">${illustration(1)}<h2>אין חזרות להיום</h2><p>אחרי תרגול בכתיבה או בכרטיסיות, המילים יופיעו כאן במועד החזרה שלהן.</p>${link('cards','תרגול כרטיסיות')}</section>`
+      `<section class="panel empty">${illustration(1)}<h2>אין חזרות להיום</h2><p>אחרי תרגול שמיעה או כרטיסיות, המילים יופיעו כאן במועד החזרה שלהן.</p>${link('cards','תרגול כרטיסיות')}</section>`
   } else if (placing && pos===queue.length) {
     const target = lessons[Number(deck.slice(5))].videos[0]
     body = `<section class="panel empty result"><h2>סיימת את בדיקת הידע!</h2><p>תשובות נכונות · ${hits} מתוך ${pos}</p>
@@ -844,17 +844,18 @@ function practice() {
       <div class="actions">${deck==='daily' ? (dailyQueue(state).length ? btn('restart','לעוד סבב קצר') : link('lessons','להמשך הלמידה')) : btn('restart',listen?'לעוד סבב שמיעה':deck==='due'?'בדיקת חזרות נוספות':'תרגול נוסף')}
       ${video ? link(unitUrl(video),'חזרה ליחידה','secondary') : link('home','לעמוד הבית','secondary')}</div></section>`
   } else {
-    const isListenStep = listen || (deck==='daily' && pos % 3 === 1)
+    const isListenStep = listen || (!cards && pos % 3 === 0)
+    const qKind = pos % 3 === 1 ? 'ar2he' : 'he2ar'
     body = `<div class="row counter"><b>${deck==='due'?'חזרות להיום':cards?'כרטיסייה':isListenStep?'האזנה':'שאלה'} ${pos+1} מתוך ${queue.length}</b>
       ${cards ? '' : `<span>${hits} נכונות</span>`}</div>
       <div class="bar"><i style="width:${percent(pos,queue.length)}%"></i></div>
-      ${cards ? flashcard(queue[pos]) : isListenStep ? listenQuestion(queue[pos]) : question(queue[pos])}`
+      ${cards ? flashcard(queue[pos]) : isListenStep ? listenQuestion(queue[pos]) : question(queue[pos], qKind)}`
   }
   return `<h1>${title}</h1>${top}${body}`
 }
 
 function listenQuestion(i) {
-  const { result, typed, pos, queue } = session
+  const { result, picked, pos, queue } = session
   if (!session.choices) session.choices = listeningChoices(i, items, 4)
   const message = { right:'זיהית מצוין!', wrong:'הפעם זו הייתה מילה אחרת' }
   return `<section class="panel question listen-q">
@@ -863,7 +864,7 @@ function listenQuestion(i) {
       <button type="button" data-action="say/${i.id}" class="listen-hero-btn" aria-label="השמעת המילה בערבית">${icon('speaker',30)}<span>השמע</span></button>
       ${speed()}
     </div>
-    ${result ? `<p class="choice-result">הבחירה שלך — ${escape(typed)}</p>` :
+    ${result ? `<p class="choice-result">הבחירה שלך — ${escape(picked)}</p>` :
       `<div class="choices">${session.choices.map(item =>
         btn('choose/'+item.id, escape(item.hebrew), 'secondary')).join('')}</div>`}
     ${result ? `<div class="feedback ${result}" role="status"><b>${message[result]}</b>
@@ -888,58 +889,34 @@ function confetti() {
     `<i style="--x:${(n*37)%100}%;--d:${(n%7)*0.12}s;--c:${colors[n%colors.length]};--r:${(n*53)%360}deg"></i>`).join('')}</div>`
 }
 
-function hintText(i, level) {
-  const words = i.translit.trim().split(/\s+/)
-  const masked = words.map(w => {
-    const letters = [...w]
-    return letters[0] + letters.slice(1).map(ch => /[֑-ׇ]/.test(ch) ? '' : '_').join('')
-  }).join(' ')
-  const count = words.map(w => [...w].filter(ch => /[א-ת]/.test(ch)).length)
-  const length = words.length > 1 ? `${words.length} מילים, ${count.join(' + ')} אותיות` : `${count[0]} אותיות`
-  const first = `<b>מתחילים באות ${escape([...words[0]][0])}</b> · ${length}<br><span class="hint-mask" dir="rtl">${escape(masked)}</span>`
-  if (level < 2) return first
-  return first + (i.note ? `<p class="note">💡 ${escape(i.note)}</p>` : `<p class="note">אפשר ללחוץ על הרמקול ולשמוע את המילה.</p>`)
-}
-
-function question(i) {
-  const { result, typed, pos, queue, video } = session
-  const message = { right:'נכון מאוד!', near:'כמעט! כך כותבים את התשובה', wrong:'התשובה הנכונה' }
-  let prompt = i.hebrew, instruction = 'איך אומרים בערבית מדוברת?'
-  const hint = session.hint || 0
-  let controls = `<form id="quiz"><input id="typed" type="text" lang="he" dir="rtl" placeholder="תשובה באותיות עבריות" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" required maxlength="150" aria-label="תשובה באותיות עבריות" ${result?'readonly':''} value="${escape(typed)}">
-    ${!result && hint ? `<p class="hint-box" role="status">💡 ${hintText(i,hint)}</p>` : ''}
-    ${!result ? '<button class="primary wide">בדיקת תשובה</button><div class="help-row">'+
-      (hint < 2 ? btn('hint',hint?'עוד רמז':'💡 רמז','text-link') : '') + btn('skip','הצגת התשובה','text-link') + '</div>' : ''}</form>`
-  let choice = false
-  if (video && (pos===1 || pos===4)) {
-    choice = true
-    const reverse = pos % 2 === 1
-    const field = reverse ? 'hebrew' : 'translit'
-    if (reverse) {
-      prompt = i.translit
-      instruction = 'מה המשמעות בעברית?'
-    }
-    if (!session.choices) {
-      const others = shuffle(material(lessons[video.lessonNum],video).filter(item =>
-        item.hebrew !== i.hebrew && item.translit !== i.translit))
-      session.choices = shuffle([i,...others.slice(0,3)])
-    }
-    controls = result ? `<p class="choice-result">התשובה שלך — ${escape(typed)}</p>` :
-      `<div class="choices">${session.choices.map(item =>
-        btn('choose/'+item.id,escape(item[field]),'secondary')).join('')}</div>`
+function question(i, kind = 'ar2he') {
+  const { result, picked, pos, queue, video } = session
+  const message = { right:'נכון מאוד!', wrong:'התשובה הנכונה' }
+  const reverse = kind === 'ar2he'
+  const field = reverse ? 'hebrew' : 'translit'
+  const prompt = reverse ? i.translit : i.hebrew
+  const instruction = reverse ? 'מה המשמעות בעברית?' : 'איך אומרים בערבית מדוברת?'
+  if (!session.choices) {
+    const local = video ? material(lessons[video.lessonNum], video) : []
+    const base = local.length >= 4 ? local : items
+    session.choices = listeningChoices(i, base, 4)
   }
-  const listen = choice ? `<div class="listen"><button type="button" data-action="say/${i.id}" class="listen-btn" aria-label="השמעת המילה בערבית">${icon('speaker',26)}<span>להשמיע</span></button>${speed()}</div>` : ''
+  const controls = result ? (picked ? `<p class="choice-result">הבחירה שלך — ${escape(picked)}</p>` : '') :
+    `<div class="choices">${session.choices.map(item =>
+      btn('choose/'+item.id, escape(item[field]), 'secondary')).join('')}</div>
+    <div class="help-row">${btn('skip','הצגת התשובה','text-link')}</div>`
+  const listen = reverse ? `<div class="listen"><button type="button" data-action="say/${i.id}" class="listen-btn" aria-label="השמעת המילה בערבית">${icon('speaker',26)}<span>להשמיע</span></button>${speed()}</div>` : ''
   const missed = result && result !== 'right'
   const compare = missed ? `<div class="compare">
-      ${typed ? `<p><span>כתבת:</span> <s>${escape(typed)}</s></p>` : ''}
-      <p><span>התשובה:</span> <strong>${escape(i.translit)}</strong></p>
+      ${picked ? `<p><span>הבחירה שלך:</span> <s>${escape(picked)}</s></p>` : ''}
+      <p><span>התשובה:</span> <strong>${escape(reverse ? i.hebrew : i.translit)}</strong></p>
       ${i.note ? `<p class="note">💡 ${escape(i.note)}</p>` : ''}
     </div>` : ''
   return `<section class="panel question">
     <p>${instruction}</p><h2>${escape(prompt)}</h2>${listen}${controls}
     ${result ? `<div class="feedback ${result}" role="status"><b>${message[result]}</b>
       ${missed ? compare : ''}
-      <div>${prompt===i.translit ? escape(i.hebrew) : ''}${missed ? (state.script ? `<span lang="ar">${i.arabic}</span>` : '') : answer(i)}${audio(i)}</div></div>${warning}
+      <div>${reverse ? escape(i.hebrew) : ''}${missed ? (state.script ? `<span lang="ar">${i.arabic}</span>` : '') : answer(i)}${audio(i)}</div></div>${warning}
       ${btn('next',(pos+1===queue.length?'לסיכום':'לשאלה הבאה')+icon('arrow',18),'primary wide')}` : ''}
   </section>`
 }
@@ -975,13 +952,11 @@ function record(rating) {
 
 function advance() {
   session.pos++
-  session.result = session.typed = ''
-  session.hint = 0
+  session.result = session.picked = ''
   session.choices = null
   session.flipped = false
   drawPractice()
-  if ($('#typed')) $('#typed').focus()
-  else main.focus({preventScroll:true})
+  main.focus({preventScroll:true})
 }
 
 function drawPractice() {
@@ -993,12 +968,11 @@ function drawPractice() {
 function submit(text, selected) {
   if (session.result) return
   const item = session.queue[session.pos]
-  session.typed = text
-  session.result = selected ? (selected===item.id ? 'right' : 'wrong') : checkAnswer(item,text)
+  session.picked = text
+  session.result = selected && selected===item.id ? 'right' : 'wrong'
   if (session.result==='right') session.hits++
   else session.missed.push(item)
-  const isListenStep = session.mode==='listen' || (session.deck==='daily' && session.pos % 3 === 1)
-  record(session.result==='right' ? (session.hint || (selected && !isListenStep) ? 1 : 2) : 0)
+  record(session.result==='right' ? 2 : 0)
   drawPractice()
   $('[data-action="next"]').focus()
 }
@@ -1125,14 +1099,6 @@ document.addEventListener('click', event => {
     case 'say': speak(id,el); break
     case 'choose': submit(el.textContent,id); break
     case 'skip': submit(''); break
-    case 'hint':
-      if (session && !session.result) {
-        session.hint = Math.min(2,(session.hint || 0)+1)
-        const value = $('#typed')?.value || ''
-        drawPractice()
-        if ($('#typed')) { $('#typed').value = value; $('#typed').focus() }
-      }
-      break
     case 'next': advance(); break
     case 'card-filter': {
       const value = id==='learned'
@@ -1221,7 +1187,6 @@ document.addEventListener('change', event => {
 
 document.addEventListener('input', event => {
   const field = event.target
-  if (field.id==='typed') field.setCustomValidity('')
   if (field.id!=='search') return
   const term = normalize(field.value)
   const pool = bankPool($('#deck').value, $('[data-action="scope/mine"]').getAttribute('aria-pressed')==='true')
@@ -1233,13 +1198,6 @@ document.addEventListener('submit', event => {
   event.preventDefault()
   if (event.target.id==='preferences') return preferences(event.target)
   if (event.target.id==='auth') return accountAction(event.submitter?.value || 'login')
-  if (event.target.id!=='quiz') return
-  if (session.result) return advance()
-  const field = $('#typed')
-  if (!/[א-ת]/.test(field.value) || /[^א-ת\p{M}\p{P}\s]/u.test(field.value)) {
-    field.setCustomValidity('יש לכתוב את התשובה באותיות עבריות')
-    field.reportValidity()
-  } else submit(field.value)
 })
 
 synth?.addEventListener('voiceschanged', () => { voiceError = false; voiceMenus(); alerts() })

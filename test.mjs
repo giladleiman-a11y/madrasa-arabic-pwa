@@ -231,3 +231,20 @@ test('all 5 interactive conversations have valid turns and non-empty Levantine M
     }
   }
 })
+
+test('typing is completely removed from UI and all 176 items produce 4 distinct spoken choices', async () => {
+  const { readFileSync } = await import('node:fs')
+  const appJs = readFileSync(new URL('./public/app.js', import.meta.url), 'utf8')
+  const indexHtml = readFileSync(new URL('./public/index.html', import.meta.url), 'utf8')
+  for (const forbidden of ['id="typed"', 'מבחן כתיבה', 'תשובה באותיות עבריות', 'כתיבה']) {
+    assert(!appJs.includes(forbidden), 'app.js must not contain ' + forbidden)
+    assert(!indexHtml.includes(forbidden), 'index.html must not contain ' + forbidden)
+  }
+  const allItems = course.lessons.flatMap(l => l.items)
+  for (const item of allItems) {
+    const ch = listeningChoices(item, allItems, 4)
+    assert.equal(ch.length, 4, item.id)
+    assert(ch.some(c => c.id === item.id), item.id)
+    assert.equal(new Set(ch.map(c => c.hebrew)).size, 4, item.id)
+  }
+})
