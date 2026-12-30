@@ -1,0 +1,1782 @@
+[
+  {
+    "id": "l1_i61",
+    "source": "madrasa-official",
+    "translit": "פֻרְצַה סַעִידֵה",
+    "hebrew": "נעים להכיר",
+    "lesson": 1,
+    "unit": 1,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 13,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(16).mp3",
+    "match": "exact",
+    "sha256": "fd1bbe218eb7c586a897ce485a4e547dacf1409baccce0fdcfb5eebe85eb2eb3"
+  },
+  {
+    "id": "l1_i1",
+    "source": "madrasa-official",
+    "translit": "כִּיפַכּ?",
+    "hebrew": "מה שלומך? (לגבר)",
+    "lesson": 1,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 4,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(9).mp3",
+    "match": "reviewed variant",
+    "sha256": "7172af19308dca8cd68a54f312a588d1810fb1619ba30ab0bb9d5fb4c62ed941"
+  },
+  {
+    "id": "l1_i2",
+    "source": "synthetic",
+    "translit": "כִּיפִכּ?",
+    "hebrew": "מה שלומך? (לאישה)",
+    "lesson": 1,
+    "unit": 3,
+    "sha256": "5d1cc2d4d859d33bc2f824f00ecf9c39d000ccd652f9a1f20bdb8d800ac8ff7d"
+  },
+  {
+    "id": "l1_i3",
+    "source": "madrasa-official",
+    "translit": "אַלְחַמְדֻ לִלַּה",
+    "hebrew": "תודה לאל",
+    "lesson": 1,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 2,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(3).mp3",
+    "match": "reviewed variant",
+    "sha256": "c1cf455a6f30dae11adc85a60d2f0a7c6873962bbdf11798fc3c36c689af0109"
+  },
+  {
+    "id": "l1_i4",
+    "source": "madrasa-official",
+    "translit": "מְנִיח",
+    "hebrew": "טוב (זכר)",
+    "lesson": 1,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 7,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(381).mp3",
+    "match": "reviewed variant",
+    "sha256": "bb37dc8ed2412d2ecdfc0657daede7b299afafc7b09a311df339d0cfe94265f3"
+  },
+  {
+    "id": "l1_i38",
+    "source": "madrasa-official",
+    "translit": "תַמַאם",
+    "hebrew": "הכול בסדר",
+    "lesson": 1,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 8,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(1).mp3",
+    "match": "reviewed variant",
+    "sha256": "bbe2a1abc59b05eb2aa26e907a81753a06ed169130f0ee730d4098a276f4d6d8"
+  },
+  {
+    "id": "l1_i36",
+    "source": "synthetic",
+    "translit": "אַנַא מְנִיחַה",
+    "hebrew": "אני בסדר (אישה)",
+    "lesson": 1,
+    "unit": 3,
+    "sha256": "abc16ccd1c43465170f766a78a02c09583790d6b1d44f630c1c7d072525d7a53"
+  },
+  {
+    "id": "l8_i8",
+    "source": "madrasa-official",
+    "translit": "כִּיף חַאלַכּ?",
+    "hebrew": "מה שלומך? (לגבר, בצורה המלאה)",
+    "lesson": 1,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 3,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(8).mp3",
+    "match": "reviewed variant",
+    "sha256": "a867e7a8ad691a2d93d6eabe825579639b5a92dca4b39391a2b84ecad72dbb0e"
+  },
+  {
+    "id": "l1_i62",
+    "source": "madrasa-official",
+    "translit": "אִסַּלַאם עַלֵיכֻּם",
+    "hebrew": "שלום",
+    "lesson": 1,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 10,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(11).mp3",
+    "match": "exact",
+    "sha256": "48098c9616f6b53376c6311f1f4a7063dc7c6b69fb1cd54104eae0c0fd98bc0e"
+  },
+  {
+    "id": "l1_i63",
+    "source": "madrasa-official",
+    "translit": "וּעַלֵיכֻּם אִסַּלַאם",
+    "hebrew": "שלום גם לך",
+    "lesson": 1,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 11,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(12).mp3",
+    "match": "exact",
+    "sha256": "a19485b2e5ce6601c8ff35f01d96aa7222ecb16bda1ec92c81e92254515cffe3"
+  },
+  {
+    "id": "l1_i64",
+    "source": "synthetic",
+    "translit": "עַאיְשִין אִלְחַמְדֻ לִלַּה",
+    "hebrew": "חיים, תודה לאל (תשובה למה נשמע)",
+    "lesson": 1,
+    "unit": 3,
+    "sha256": "01a978772558d4ce3fad057679a55984ecb02a1abc77cfe6debb9772205b1a3d"
+  },
+  {
+    "id": "l1_i65",
+    "source": "madrasa-official",
+    "translit": "אַלְלַה יְחַ׳לִּיכּ",
+    "hebrew": "תהיה בריא, תודה (לגבר)",
+    "lesson": 1,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 12,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(13).mp3",
+    "match": "reviewed variant",
+    "sha256": "341f20e783c61a868185529a7bb76b8444ec38178a71b0a17dca0c3aab6ca060"
+  },
+  {
+    "id": "l1_i66",
+    "source": "madrasa-official",
+    "translit": "אִנְשַׁאלְלַה",
+    "hebrew": "אם ירצה השם, הלוואי",
+    "lesson": 1,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 1,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(2).mp3",
+    "match": "exact",
+    "sha256": "723f7ab5f6f1846a11b196807052f09630791653a1c97ac45f1681a214d6ade9"
+  },
+  {
+    "id": "l1_i67",
+    "source": "madrasa-official",
+    "translit": "אַלְלַה מַעַאכּ",
+    "hebrew": "אלוהים איתך, להתראות (לגבר)",
+    "lesson": 1,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 15,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(10).mp3",
+    "match": "reviewed variant",
+    "sha256": "9e024a04f682775d5858aea0258fcc7fc465c8538859830b908c0582166a4117"
+  },
+  {
+    "id": "l1_i68",
+    "source": "madrasa-official",
+    "translit": "סַלַאמַאת",
+    "hebrew": "להתראות",
+    "lesson": 1,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 14,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(4).mp3",
+    "match": "exact",
+    "sha256": "bd77f0b68975ecdf1aa144c279f3a91aa27e969c7a3cc0d940308cba77277855"
+  },
+  {
+    "id": "l1_i5",
+    "source": "madrasa-official",
+    "translit": "שׁוּ אִסְמַכּ?",
+    "hebrew": "איך קוראים לך? (לגבר)",
+    "lesson": 1,
+    "unit": 4,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 29,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Med/VocabTableMed/les1/2.16.wav",
+    "match": "reviewed variant",
+    "sha256": "02d85964ff7e48dc6cdf30eb91a49f8b07c9b6569d43692b06ca88d43bd4deca"
+  },
+  {
+    "id": "l1_i41",
+    "source": "synthetic",
+    "translit": "שׁוּ אִסְמִכּ?",
+    "hebrew": "איך קוראים לך? (לאישה)",
+    "lesson": 1,
+    "unit": 4,
+    "sha256": "3763b4385032a6dfa7ebe45b67856ef9bd39f83aa97b0c186b4be6a2175c282e"
+  },
+  {
+    "id": "l1_i6",
+    "source": "synthetic",
+    "translit": "אַנַא אִסְמִי דַאנִי",
+    "hebrew": "קוראים לי דני",
+    "lesson": 1,
+    "unit": 4,
+    "sha256": "3300487f6a0481d17c1e9090bb45288de9f96f92c4efc125ef8b6399e029fba8"
+  },
+  {
+    "id": "l1_i7",
+    "source": "madrasa-youtube",
+    "translit": "מִן וֵין אִנְתֶ?",
+    "hebrew": "מאיפה אתה?",
+    "lesson": 1,
+    "unit": 4,
+    "sha256": "478ee146b5dcb88e8af0639529088b86aa675058783b59f488e612143054f462"
+  },
+  {
+    "id": "l1_i8",
+    "source": "synthetic",
+    "translit": "אַנַא מִן אִלְקֻדְס",
+    "hebrew": "אני מירושלים",
+    "lesson": 1,
+    "unit": 4,
+    "sha256": "8041f8a3bf30b837578924d48a9661d6636f7a959dc9f4ed1ba7ce5ad22e695c"
+  },
+  {
+    "id": "l1_i9",
+    "source": "madrasa-official",
+    "translit": "כַּמַאן",
+    "hebrew": "גם",
+    "lesson": 1,
+    "unit": 4,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 32,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(139).mp3",
+    "match": "exact",
+    "sha256": "deef9838b3d86d519b8f4b7f79299c3b1c181510e8dd714dac8a8344ad1a5042"
+  },
+  {
+    "id": "l1_i10",
+    "source": "madrasa-official",
+    "translit": "הוֹן",
+    "hebrew": "כאן",
+    "lesson": 1,
+    "unit": 4,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 34,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Med/VocabTableMed/les1/2.8.wav",
+    "match": "exact",
+    "sha256": "a12f8b4870a1f78c85c57ce08caf598f9781a94e87e5079bcb56b81be8f857d9"
+  },
+  {
+    "id": "l1_i11",
+    "source": "madrasa-official",
+    "translit": "הֻנַאכּ",
+    "hebrew": "שם (מקום)",
+    "lesson": 1,
+    "unit": 4,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 35,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(427).mp3",
+    "match": "reviewed variant",
+    "sha256": "1e5f31517b2f9c8a95dd27b81d64e03e6a1324f3f763fcead19f6e9dd64b94e7"
+  },
+  {
+    "id": "l1_i12",
+    "source": "madrasa-official",
+    "translit": "אִחְנַא",
+    "hebrew": "אנחנו",
+    "lesson": 1,
+    "unit": 4,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 22,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/raghd/raghd_18.wav",
+    "match": "exact",
+    "sha256": "1f3cd5ceb9d58c6d6e19be8da11d75b01dc1206da7d76c6143b26673ceab01e0"
+  },
+  {
+    "id": "l1_i28",
+    "source": "madrasa-official",
+    "translit": "אַנַא",
+    "hebrew": "אני",
+    "lesson": 1,
+    "unit": 4,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 17,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Med/VocabTableMed/les1/2.6.wav",
+    "match": "exact",
+    "sha256": "8cef3b963196f639eb4067f65be896c61e56cfe7824be05208b858cfa9cf2ed2"
+  },
+  {
+    "id": "l1_i29",
+    "source": "madrasa-official",
+    "translit": "אִנְתֶ",
+    "hebrew": "אתה",
+    "lesson": 1,
+    "unit": 4,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 18,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(117).mp3",
+    "match": "exact",
+    "sha256": "beef1df1adb54dd6d9f976f02dd78c5358f5ae617510e810cd0200b149930b63"
+  },
+  {
+    "id": "l1_i30",
+    "source": "madrasa-official",
+    "translit": "אִנְתִי",
+    "hebrew": "את",
+    "lesson": 1,
+    "unit": 4,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 19,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(116).mp3",
+    "match": "reviewed variant",
+    "sha256": "f4297543c8c5652a539a756e1d10842dc2280019bf281b6355ba13f2a3cef189"
+  },
+  {
+    "id": "l1_i13",
+    "source": "synthetic",
+    "translit": "אַנַא סַאכֵּן פִי אִלְקֻדְס",
+    "hebrew": "אני גר בירושלים",
+    "lesson": 1,
+    "unit": 5,
+    "sha256": "8cdef756a1b383919d6a0d76bed755830cc2c549c5af9742d75dbdb57871318b"
+  },
+  {
+    "id": "l1_i17",
+    "source": "synthetic",
+    "translit": "אַצְלִי מִן",
+    "hebrew": "במקור אני מ…",
+    "lesson": 1,
+    "unit": 5,
+    "sha256": "82fb61df15e281a578ad4f9bc7cc6f62f21d7b4149f6a33ac1cab9653b7f9391"
+  },
+  {
+    "id": "l1_i16",
+    "source": "madrasa-official",
+    "translit": "בַּסּ",
+    "hebrew": "אבל, רק",
+    "lesson": 1,
+    "unit": 5,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 40,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(138).mp3",
+    "match": "reviewed variant",
+    "sha256": "7357a85b0354f83a8dc3d2af9db258ad17ebaa90ab6afc36183bcd3ac02fd8b8"
+  },
+  {
+    "id": "l1_i42",
+    "source": "synthetic",
+    "translit": "וֵין סַאכְּנֶה?",
+    "hebrew": "איפה את גרה?",
+    "lesson": 1,
+    "unit": 5,
+    "sha256": "7fd08bb6ab6530340dbad39f4b21254007afed14bdc760c46f8918ff29380b6c"
+  },
+  {
+    "id": "l1_i14",
+    "source": "synthetic",
+    "translit": "אַנַא מִשׁ עַארֵף",
+    "hebrew": "אני לא יודע",
+    "lesson": 1,
+    "unit": 5,
+    "sha256": "432fc211fae678eb0ef726a4a13c15c8620d69ae6cda04f0683fd7450e5a9fd9"
+  },
+  {
+    "id": "l1_i15",
+    "source": "synthetic",
+    "translit": "אִחְנַא מִשׁ פַאהְמִין",
+    "hebrew": "אנחנו לא מבינים",
+    "lesson": 1,
+    "unit": 5,
+    "sha256": "ba875f7e1731d9054f3138ba81995fa85e4e2158b0b1336383f3e7f45fb69d7c"
+  },
+  {
+    "id": "l1_i43",
+    "source": "synthetic",
+    "translit": "אַנַא פַאהְמֶה",
+    "hebrew": "אני מבינה",
+    "lesson": 1,
+    "unit": 5,
+    "sha256": "23458297a8566da424fe78555f7b0b2a9588586e961a37b3f9deffbab3d28641"
+  },
+  {
+    "id": "l1_i18",
+    "source": "synthetic",
+    "translit": "צַאחֵבּ, צְחַאבּ",
+    "hebrew": "חבר, חברים",
+    "lesson": 1,
+    "unit": 6,
+    "sha256": "b64b275cfca3a0f49ac8e6225fa0e665b05a5928c4ce91b5ec69eb8538bdb30d"
+  },
+  {
+    "id": "l0_i29",
+    "source": "madrasa-official",
+    "translit": "כְּתִיר",
+    "hebrew": "הרבה",
+    "lesson": 1,
+    "unit": 6,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 56,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Med/VocabTableMed/les1/2.50.wav",
+    "match": "reviewed variant",
+    "sha256": "fedcfd86ab8c1d41b2fc620a9a314ccb12c55b1ff1a344c1a83d273041d72a27"
+  },
+  {
+    "id": "l1_i21",
+    "source": "synthetic",
+    "translit": "פִי כְּתִיר וְלַאד הוֹן",
+    "hebrew": "יש כאן הרבה ילדים",
+    "lesson": 1,
+    "unit": 6,
+    "sha256": "ec2af98d08a8fb6594eb433282ba45c7548e4e0d08f05987357aa078cb0abd96"
+  },
+  {
+    "id": "l1_i22",
+    "source": "synthetic",
+    "translit": "פִשּׁ בַּנַאת הֻנַאכּ",
+    "hebrew": "אין שם בנות",
+    "lesson": 1,
+    "unit": 6,
+    "sha256": "3faae4da4ebf2321696e20fd07cc855ba2435f7381cf9af5a6c0c3c9a0369e0b"
+  },
+  {
+    "id": "l1_i44",
+    "source": "madrasa-official",
+    "translit": "עִנְדִי",
+    "hebrew": "יש לי",
+    "lesson": 1,
+    "unit": 6,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 50,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(129).mp3",
+    "match": "reviewed variant",
+    "sha256": "d69b0aedbbaaab383f74cc6cd309e8f524a856c6b9285d9b180f8cecb7895b0f"
+  },
+  {
+    "id": "l1_i45",
+    "source": "synthetic",
+    "translit": "מַא עִנְדִי",
+    "hebrew": "אין לי",
+    "lesson": 1,
+    "unit": 6,
+    "sha256": "9e2c18ad5746f2a546a0e1fa85b1d3e725e57cb4da2a0933d5090f84aa07a403"
+  },
+  {
+    "id": "l1_i19",
+    "source": "synthetic",
+    "translit": "עִנְדִי צְחַאבּ",
+    "hebrew": "יש לי חברים",
+    "lesson": 1,
+    "unit": 6,
+    "sha256": "c2200456ad04bc8b7c72a2ba5ad19432dc2ffe42c2195126e94f54f68334f475"
+  },
+  {
+    "id": "l1_i20",
+    "source": "synthetic",
+    "translit": "מַא עִנְדִי צַאחְבַּאת",
+    "hebrew": "אין לי חברות",
+    "lesson": 1,
+    "unit": 6,
+    "sha256": "d5c8a044d62cf0d4a69eeb967bb6e52772c62275b9ee77a31bb60cdbf900cf78"
+  },
+  {
+    "id": "l1_i23",
+    "source": "synthetic",
+    "translit": "מַא עִנְדִי וַקְת",
+    "hebrew": "אין לי זמן",
+    "lesson": 1,
+    "unit": 6,
+    "sha256": "09315a4ac28906bbf3797f3d6ff616089ceb91f4f44bed78a4785ca4101a7a33"
+  },
+  {
+    "id": "l1_i47",
+    "source": "synthetic",
+    "translit": "בֵּית כְּבִּיר",
+    "hebrew": "בית גדול",
+    "lesson": 1,
+    "unit": 7,
+    "sha256": "ccb7b17f8b4cb998990e30a944f8760a4a360c9bbd22fdf6fd2e8de6077950fe"
+  },
+  {
+    "id": "l1_i49",
+    "source": "madrasa-youtube",
+    "translit": "בִּנְת זְגִֿירֶה",
+    "hebrew": "ילדה קטנה",
+    "lesson": 1,
+    "unit": 7,
+    "sha256": "222d112641767416ec1b376fa6d8035ce79aea34eaf3ae2952180507f4e850c5"
+  },
+  {
+    "id": "l1_i48",
+    "source": "synthetic",
+    "translit": "סַיַּארַה גְ׳דִידֶה",
+    "hebrew": "מכונית חדשה",
+    "lesson": 1,
+    "unit": 7,
+    "sha256": "03d17acaf45a7481207e4c1a5450bd53a9bb166c06a33dc4b0700ddb835bb940"
+  },
+  {
+    "id": "l1_i24",
+    "source": "synthetic",
+    "translit": "לֻגַֿה צַעְבֶּה",
+    "hebrew": "שפה קשה",
+    "lesson": 1,
+    "unit": 7,
+    "sha256": "4c481339266dc60b19e2b5f9c84cdc4c484543debed72c684615f9827a7fcf27"
+  },
+  {
+    "id": "l1_i55",
+    "source": "synthetic",
+    "translit": "אִלְבֵּית",
+    "hebrew": "הבית",
+    "lesson": 1,
+    "unit": 8,
+    "sha256": "a6ab7cbe71518f7cfba9785ab9606aa16b3b601c55eb294d830161d457c92968"
+  },
+  {
+    "id": "l1_i26",
+    "source": "synthetic",
+    "translit": "אִשַּׁמְס",
+    "hebrew": "השמש",
+    "lesson": 1,
+    "unit": 8,
+    "sha256": "a351189e5676402f06b6e25ed8100213fa50bfe219d72b4b1287c4eaeadae273"
+  },
+  {
+    "id": "l1_i52",
+    "source": "synthetic",
+    "translit": "אִסַּיַּארַה",
+    "hebrew": "המכונית",
+    "lesson": 1,
+    "unit": 8,
+    "sha256": "2efeedb6b764361124aebc59f4081f69b640b611ed8215d6f88e15d5c2df1b4e"
+  },
+  {
+    "id": "l1_i53",
+    "source": "synthetic",
+    "translit": "אִדַּרְס",
+    "hebrew": "השיעור",
+    "lesson": 1,
+    "unit": 8,
+    "sha256": "a154cfc218faa2af19c09755ab546c78fd34b90c02e90271bd8994728967ecce"
+  },
+  {
+    "id": "l2_i1",
+    "source": "madrasa-official",
+    "translit": "צַבַּאח אִלְחֵ׳יר",
+    "hebrew": "בוקר טוב",
+    "lesson": 2,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 78,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(21).mp3",
+    "match": "exact",
+    "sha256": "24e407fddf213ffea508975cc32c39c3798cbc1fd052afc2b59faebc7afc94ae"
+  },
+  {
+    "id": "l2_i2",
+    "source": "madrasa-official",
+    "translit": "צַבַּאח אִנּוּר",
+    "hebrew": "בוקר אור",
+    "lesson": 2,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 77,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(20).mp3",
+    "match": "exact",
+    "sha256": "38cf85c1ba19b5db635582adbb44b743ef676a88934fe9d87cb1ba970a670990"
+  },
+  {
+    "id": "l1_i37",
+    "source": "synthetic",
+    "translit": "שׁוּ אִלְאַחְ׳בַּאר?",
+    "hebrew": "מה חדש?",
+    "lesson": 2,
+    "unit": 3,
+    "sha256": "e38d331491e8faeed0a09a20ac8b03bda9205a364111dcdca861273613cc1090"
+  },
+  {
+    "id": "l2_i3",
+    "source": "madrasa-official",
+    "translit": "לַוְ סַמַחְת",
+    "hebrew": "סליחה, בבקשה (לגבר)",
+    "lesson": 2,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 79,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(22).mp3",
+    "match": "reviewed variant",
+    "sha256": "64ac42881074abcfc49f425ae8f3e9f0eb9b9deab9cdd5e58fc341bc6db6d8bb"
+  },
+  {
+    "id": "l2_i29",
+    "source": "madrasa-youtube",
+    "translit": "לַוְ סַמַחְתִי",
+    "hebrew": "סליחה, בבקשה (לאישה)",
+    "lesson": 2,
+    "unit": 3,
+    "sha256": "9a6688e44e11ae9a0f487fc357566a5f2e1a10a42f3894131cdc3790d63028a9"
+  },
+  {
+    "id": "l0_i5",
+    "source": "madrasa-official",
+    "translit": "שֻׁכְּרַן",
+    "hebrew": "תודה",
+    "lesson": 2,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 86,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nahgam+(29).mp3",
+    "match": "exact",
+    "sha256": "af02adcba98a97acb6468c27c4412b666e7fbccb399c7aefc6c7fd11d293bc22"
+  },
+  {
+    "id": "l8_i5",
+    "source": "madrasa-official",
+    "translit": "יִעְטִיכּ אִלְעַאפְיֶה!",
+    "hebrew": "כל הכבוד על העבודה! (לגבר)",
+    "lesson": 2,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 84,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nahgam+(28).mp3",
+    "match": "reviewed variant",
+    "sha256": "df42467d81f984869074fc17c19f5530bdb838a89d7ff5e269206ce7da1f21bb"
+  },
+  {
+    "id": "l8_i27",
+    "source": "madrasa-official",
+    "translit": "אַלְלַה יְעַאפִיכּ",
+    "hebrew": "תודה, גם לך",
+    "lesson": 2,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 85,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nahgam+(33).mp3",
+    "match": "reviewed variant",
+    "sha256": "a878f2715ffc9c4b31274df1dee2d106a4954ce6d788cee6562a1d5121e2bef6"
+  },
+  {
+    "id": "l8_i6",
+    "source": "madrasa-official",
+    "translit": "מַע אִסַּלַאמֶה",
+    "hebrew": "להתראות, לדרך צלחה",
+    "lesson": 2,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 81,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nahgam+(24).mp3",
+    "match": "reviewed variant",
+    "sha256": "2d362cceeafdeea32604f5a617289129a774a445542451963559f4b75ec80f53"
+  },
+  {
+    "id": "l2_i33",
+    "source": "madrasa-official",
+    "translit": "בִּדִּי",
+    "hebrew": "אני רוצה",
+    "lesson": 2,
+    "unit": 4,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 95,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(132).mp3",
+    "match": "exact",
+    "sha256": "9491dd21277d515c06f3cc984e68d1506c530b69138cb0fffa61918520de2916"
+  },
+  {
+    "id": "l2_i34",
+    "source": "synthetic",
+    "translit": "מַא בִּדִּי",
+    "hebrew": "אני לא רוצה",
+    "lesson": 2,
+    "unit": 4,
+    "sha256": "cf504adf15a79a64b9a69c8bde17853fcd2717deaa64a83286b30def424172d3"
+  },
+  {
+    "id": "l2_i6",
+    "source": "synthetic",
+    "translit": "שׁוּ בִּדִּכּ?",
+    "hebrew": "מה את רוצה?",
+    "lesson": 2,
+    "unit": 4,
+    "sha256": "1259a21d3f9ca772547bf97a3a32ea12a3151c97cdd3ca10949d23f5d28090e6"
+  },
+  {
+    "id": "l2_i26",
+    "source": "synthetic",
+    "translit": "שׁוּ בִּדַּכּ?",
+    "hebrew": "מה אתה רוצה?",
+    "lesson": 2,
+    "unit": 4,
+    "sha256": "114f7d6097bb7894eca0f2fbc7da888fcab8c7c08f13368d0eaa497da83d03d3"
+  },
+  {
+    "id": "l0_i21",
+    "source": "madrasa-official",
+    "translit": "שַׁאי",
+    "hebrew": "תה",
+    "lesson": 2,
+    "unit": 4,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 100,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(256).mp3",
+    "match": "exact",
+    "sha256": "f55c576853e8546f1e388a88bba72991a6b54af60e0c84be889a3d75799ae656"
+  },
+  {
+    "id": "l0_i24",
+    "source": "madrasa-official",
+    "translit": "חַלִיבּ",
+    "hebrew": "חלב",
+    "lesson": 2,
+    "unit": 4,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 102,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(259).mp3",
+    "match": "exact",
+    "sha256": "28f15b662d2889a1ac8f05a2c3ccecc1b2e293a126d3899aac3296b2e056c1a1"
+  },
+  {
+    "id": "l2_i4",
+    "source": "madrasa-youtube",
+    "translit": "בִּדִּי שַׁאי מַע סֻכַּר",
+    "hebrew": "אני רוצה תה עם סוכר",
+    "lesson": 2,
+    "unit": 4,
+    "sha256": "662b9c08f3348d2e27d58fc8289e8031b1d5e64cd056a5db9e932a16fbf4c0b3"
+  },
+  {
+    "id": "l2_i5",
+    "source": "synthetic",
+    "translit": "מַא בִּדִּי קַהְוֶה",
+    "hebrew": "אני לא רוצה קפה",
+    "lesson": 2,
+    "unit": 4,
+    "sha256": "1746155ff4d247b6f9e57951176c85ae2bd9903497c116db0cd36ec3f7b96e48"
+  },
+  {
+    "id": "l3_i36",
+    "source": "synthetic",
+    "translit": "לַא, שֻׁכְּרַן",
+    "hebrew": "לא, תודה",
+    "lesson": 2,
+    "unit": 4,
+    "sha256": "c9303693526e0b5027eb6ae5e05ece8667a2413b5ae78a906a262f9cf312fee7"
+  },
+  {
+    "id": "l2_i7",
+    "source": "madrasa-youtube",
+    "translit": "בֵּיתִי",
+    "hebrew": "הבית שלי",
+    "lesson": 2,
+    "unit": 5,
+    "sha256": "111034aa50d97d8af1bbe38d88241905ecdb4082ca34fabcbe8af3d6699a56a3"
+  },
+  {
+    "id": "l2_i8",
+    "source": "madrasa-youtube",
+    "translit": "גַ׳נְבַּכּ",
+    "hebrew": "לידך (לגבר)",
+    "lesson": 2,
+    "unit": 5,
+    "sha256": "7cbe9582dcd490d5c7c0b26d2a2f76acfed27fed32a4db472753ec0cfc97a13b"
+  },
+  {
+    "id": "l2_i9",
+    "source": "synthetic",
+    "translit": "וֵינַכּ?",
+    "hebrew": "איפה אתה?",
+    "lesson": 2,
+    "unit": 5,
+    "sha256": "ddf1989192be5609c70f6384139c82fd77edfd6c7b9e870ce1c4a715a3b0c56d"
+  },
+  {
+    "id": "l2_i37",
+    "source": "synthetic",
+    "translit": "וֵינִכּ?",
+    "hebrew": "איפה את?",
+    "lesson": 2,
+    "unit": 5,
+    "sha256": "315ef7cf2102ef35a1c3d813b00ec5785682b37bcd55291c8344b4a351b6cb4e"
+  },
+  {
+    "id": "l2_i10",
+    "source": "madrasa-youtube",
+    "translit": "הַאדַא וַלַד",
+    "hebrew": "זה ילד",
+    "lesson": 2,
+    "unit": 6,
+    "sha256": "9765693a8793cabac6bb9a78147c0fb9050554a28696829d9adace71f5d74254"
+  },
+  {
+    "id": "l2_i12",
+    "source": "synthetic",
+    "translit": "הַדוֹל נַאס",
+    "hebrew": "אלה אנשים",
+    "lesson": 2,
+    "unit": 6,
+    "sha256": "27b81fbe012de050ca591dd22548adbe11799949103ea6faa286634392c3f00e"
+  },
+  {
+    "id": "l2_i42",
+    "source": "synthetic",
+    "translit": "מִין הַאי?",
+    "hebrew": "מי זאת?",
+    "lesson": 2,
+    "unit": 6,
+    "sha256": "a18940e8bffd72c191994259cecf46e5205a0c62c92f971438cd867648934a75"
+  },
+  {
+    "id": "l8_i20",
+    "source": "synthetic",
+    "translit": "מִין הַדוֹל?",
+    "hebrew": "מי אלה?",
+    "lesson": 2,
+    "unit": 6,
+    "sha256": "e27f7e034d4585b61ae9a343370d0ce57c5ecfb8d605107826c374b4a007126f"
+  },
+  {
+    "id": "l2_i17",
+    "source": "madrasa-official",
+    "translit": "מַדְרַסֶה",
+    "hebrew": "בית ספר",
+    "lesson": 2,
+    "unit": 6,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 131,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(266).mp3",
+    "match": "exact",
+    "sha256": "584deeced7c17e10e2a07dae9b1e759e0dcc6078b189a2d6567e323ecd6b4784"
+  },
+  {
+    "id": "l2_i13",
+    "source": "synthetic",
+    "translit": "אַנַא רַאיֵח עַלַא אִלְמַטְעַם",
+    "hebrew": "אני הולך למסעדה",
+    "lesson": 2,
+    "unit": 7,
+    "sha256": "7a1a528b170a2dec07d51f364a2926c3cbbe134ebdbac3e1920476ab85921ee3"
+  },
+  {
+    "id": "l2_i44",
+    "source": "synthetic",
+    "translit": "וֵין רַאיְחַה?",
+    "hebrew": "לאן את הולכת?",
+    "lesson": 2,
+    "unit": 7,
+    "sha256": "54a51749937d58be0563b95b93a315bb11cbdf7c7d0d801f5acbe49d81ca9f05"
+  },
+  {
+    "id": "l2_i16",
+    "source": "synthetic",
+    "translit": "אֻמִּי וּאַבּוּי",
+    "hebrew": "אמא ואבא שלי",
+    "lesson": 2,
+    "unit": 7,
+    "sha256": "c0f8620f025afc12654646fc8113ee9ac86c379c211a75c2ea504549b0e62b6a"
+  },
+  {
+    "id": "l2_i38",
+    "source": "madrasa-youtube",
+    "translit": "בֵּיתְנַא",
+    "hebrew": "הבית שלנו",
+    "lesson": 2,
+    "unit": 7,
+    "sha256": "23eb07ac3ed6551e29157869ba12dcf090938742c25e95d375784e0a5ac4904a"
+  },
+  {
+    "id": "l1_i27",
+    "source": "madrasa-official",
+    "translit": "מַרְחַבַּא",
+    "hebrew": "היי, שלום",
+    "lesson": 3,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 150,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Med/VocabTableMed/les1/2.4.wav",
+    "match": "reviewed variant",
+    "sha256": "5df0b61a3a51d1adbe326842a2e6aa3d70af698209eccbb5fc903697b77ed7d7"
+  },
+  {
+    "id": "l3_i1",
+    "source": "madrasa-official",
+    "translit": "כֻּלּ אִלְאִחְתִרַאם",
+    "hebrew": "כל הכבוד!",
+    "lesson": 3,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 148,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nahgam+(46).mp3",
+    "match": "exact",
+    "sha256": "6328ba0d3b9fec5bf31071788208deb06fbfe00b0450b3068e66f7f44549f28e"
+  },
+  {
+    "id": "l3_i2",
+    "source": "synthetic",
+    "translit": "שֻׁכְּרַן כְּתִיר",
+    "hebrew": "תודה רבה",
+    "lesson": 3,
+    "unit": 3,
+    "sha256": "17906f0a339d03ea9485e1736b1fb357efc7d061daacbba6df5cea0625cf18cd"
+  },
+  {
+    "id": "l3_i26",
+    "source": "madrasa-official",
+    "translit": "תִסְלַם",
+    "hebrew": "תודה לך (לגבר)",
+    "lesson": 3,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 151,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nahgam+(50).mp3",
+    "match": "reviewed variant",
+    "sha256": "bc7083be6f0eeda72fad10c6674afd96aa38fd831ac38f70b4672f2e7eb34fca"
+  },
+  {
+    "id": "l0_i28",
+    "source": "madrasa-official",
+    "translit": "שְׁוַי",
+    "hebrew": "קצת",
+    "lesson": 3,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 216,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(383).mp3",
+    "match": "exact",
+    "sha256": "176ceccb9d795dda29b42ce0e080811000f9b9d0f1200d0468fafe7489f1edda"
+  },
+  {
+    "id": "l1_i31",
+    "source": "madrasa-official",
+    "translit": "תְשַׁרַּפְנַא",
+    "hebrew": "נעים להכיר",
+    "lesson": 3,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 146,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nahgam+(43).mp3",
+    "match": "exact",
+    "sha256": "0bd06f5d9b4517cfec2bd6d4dbeaebf436ca18603dc969c6afa4c1664c7b4060"
+  },
+  {
+    "id": "l3_i3",
+    "source": "synthetic",
+    "translit": "וַאחַד, תְנֵין, תַלַאתֶה",
+    "hebrew": "אחת, שתיים, שלוש",
+    "lesson": 3,
+    "unit": 4,
+    "sha256": "8c3c0d6f2db77fe7231d7a95cb599f127a013b5eb9291f62086edb7ec74a4697"
+  },
+  {
+    "id": "l3_i27",
+    "source": "synthetic",
+    "translit": "אַרְבַּעַה, חַ׳מְסֶה, סִתֶּה",
+    "hebrew": "ארבע, חמש, שש",
+    "lesson": 3,
+    "unit": 4,
+    "sha256": "696bcbceb7fa8f6b487d228a4a8e96d2fa8deca492e4b0d49b5bb779999099e8"
+  },
+  {
+    "id": "l3_i28",
+    "source": "synthetic",
+    "translit": "סַבְּעַה, תַמַאנְיֶה, תִסְעַה",
+    "hebrew": "שבע, שמונה, תשע",
+    "lesson": 3,
+    "unit": 4,
+    "sha256": "4ac7be7e03d77e2154224e47f19410dbb5c085c7c954eb48b44a120b55b8702d"
+  },
+  {
+    "id": "l3_i4",
+    "source": "synthetic",
+    "translit": "עַשַׁרַה, עִשְׁרִין, מִיֶּה",
+    "hebrew": "עשר, עשרים, מאה",
+    "lesson": 3,
+    "unit": 4,
+    "sha256": "71391449a27a92cb5f3889f2054116ba8e626e4bc186d260dba8faf89a744ac4"
+  },
+  {
+    "id": "l3_i29",
+    "source": "synthetic",
+    "translit": "תַלַאתִין, אַרְבַּעִין",
+    "hebrew": "שלושים, ארבעים",
+    "lesson": 3,
+    "unit": 4,
+    "sha256": "97694e2def6207afa491801c338010c9553b6f63f0948caa14102c3463c14387"
+  },
+  {
+    "id": "l3_i30",
+    "source": "synthetic",
+    "translit": "חַ׳מְסִין, סִתִּין",
+    "hebrew": "חמישים, שישים",
+    "lesson": 3,
+    "unit": 4,
+    "sha256": "51c73f1615d2789fdcdd239b68e6ea786ce0aebb084bdbe0a32b15e0d6876f50"
+  },
+  {
+    "id": "l3_i31",
+    "source": "synthetic",
+    "translit": "סַבְּעִין, תַמַאנִין, תִסְעִין",
+    "hebrew": "שבעים, שמונים, תשעים",
+    "lesson": 3,
+    "unit": 4,
+    "sha256": "0061a00c806c036bacbc7592cb82fe4c569efaa14a482c4c6f76f278cf3f20e6"
+  },
+  {
+    "id": "l3_i32",
+    "source": "synthetic",
+    "translit": "וַאחַד וַעִשְׁרִין",
+    "hebrew": "עשרים ואחת",
+    "lesson": 3,
+    "unit": 4,
+    "sha256": "73b4f676134820a274b148e5cd0d6cc11a0892e0f36b376a8cf659facd50603d"
+  },
+  {
+    "id": "l3_i6",
+    "source": "madrasa-official",
+    "translit": "קַדֵּישׁ עֻמְרַכּ?",
+    "hebrew": "בן כמה אתה?",
+    "lesson": 3,
+    "unit": 5,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 179,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Med/VocabTableMed/les1/2.25.wav",
+    "match": "exact",
+    "sha256": "cd64f15119001b63bb4371ba12d52b2a6c2e6228201647a913053da479a4a63b"
+  },
+  {
+    "id": "l3_i33",
+    "source": "synthetic",
+    "translit": "קַדֵּישׁ עֻמְרִכּ?",
+    "hebrew": "בת כמה את?",
+    "lesson": 3,
+    "unit": 5,
+    "sha256": "18fcaaefdfc40e57f29496a34f6f69289e18aac47bc9802f60ae08f747fa2e0f"
+  },
+  {
+    "id": "l3_i7",
+    "source": "synthetic",
+    "translit": "קַדֵּישׁ אִסַּאעַה?",
+    "hebrew": "מה השעה?",
+    "lesson": 3,
+    "unit": 5,
+    "sha256": "b2d2ecba27bcee1fe35d3927762a21edea8d276b4ecfc4930134c0d532d251c7"
+  },
+  {
+    "id": "l3_i8",
+    "source": "madrasa-youtube",
+    "translit": "אַכַּם וַלַד עִנְדַכּ?",
+    "hebrew": "כמה ילדים יש לך? (לגבר)",
+    "lesson": 3,
+    "unit": 5,
+    "sha256": "604764690a52958efb5a3caa9ad0f59c17aad3583a3b0af89a6f7197dfb5f612"
+  },
+  {
+    "id": "l3_i9",
+    "source": "synthetic",
+    "translit": "אִנְתֶ מִשׁ אִלְמֻדִיר",
+    "hebrew": "אתה לא המנהל",
+    "lesson": 3,
+    "unit": 6,
+    "sha256": "cd15813cbd4743ab816c0bda1c48408540e1580c3501d2d3513a6acd20f9ac8b"
+  },
+  {
+    "id": "l3_i37",
+    "source": "synthetic",
+    "translit": "הִיֵּ מִשׁ הוֹן",
+    "hebrew": "היא לא כאן",
+    "lesson": 3,
+    "unit": 6,
+    "sha256": "331e48db1e1484f81e9f0582f6d1bda005c45127e6b6d6e5b912d6959b4d038f"
+  },
+  {
+    "id": "l3_i11",
+    "source": "synthetic",
+    "translit": "אַנַא בַּחְכִּי עַרַבִּי",
+    "hebrew": "אני מדבר ערבית",
+    "lesson": 3,
+    "unit": 7,
+    "sha256": "bfdda0f5d291a036401f2ec7b0a09c2b17054ce83a398db3fb2381079c07c232"
+  },
+  {
+    "id": "l3_i40",
+    "source": "synthetic",
+    "translit": "אִנְתֶ בְּתִחְכִּי עִבְּרִי?",
+    "hebrew": "אתה מדבר עברית?",
+    "lesson": 3,
+    "unit": 7,
+    "sha256": "5f98fae29a563f234bb1fd38c89112ab0178139062aa857e76f2e923c56fdb56"
+  },
+  {
+    "id": "l3_i41",
+    "source": "synthetic",
+    "translit": "אַנַא בַּשְׁתַגֵֿל הוֹן",
+    "hebrew": "אני עובד כאן",
+    "lesson": 3,
+    "unit": 7,
+    "sha256": "6e18be9cf7396d50d9a15f2ab6fd489b792ffef986e6db5c3e9bc8298d4c3dc9"
+  },
+  {
+    "id": "l3_i42",
+    "source": "synthetic",
+    "translit": "וֵין בְּתִשְׁתַגְֿלִי?",
+    "hebrew": "איפה את עובדת?",
+    "lesson": 3,
+    "unit": 7,
+    "sha256": "93e78200064de2b7a19c2f62c46ece9d29e2fccbead6bad9c91f4750b2644b01"
+  },
+  {
+    "id": "l3_i10",
+    "source": "synthetic",
+    "translit": "אַנַא מַא בַּשְׁתַגֵֿל אִלְיוֹם",
+    "hebrew": "אני לא עובד היום",
+    "lesson": 3,
+    "unit": 7,
+    "sha256": "5c52b760ec016fb64c077b7f483f3777e471f4ba11f49ab713a51ad1c49f0b07"
+  },
+  {
+    "id": "l3_i44",
+    "source": "madrasa-official",
+    "translit": "שׁוּ יַעְנִי?",
+    "hebrew": "מה זה אומר?",
+    "lesson": 3,
+    "unit": 8,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 220,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(57).mp3",
+    "match": "reviewed variant",
+    "sha256": "dc6192c3dd600865d91a570780689468343a45a72cface30320c7aa7e928f922"
+  },
+  {
+    "id": "l4_i2",
+    "source": "synthetic",
+    "translit": "אַנַא בַּקוּל",
+    "hebrew": "אני אומר",
+    "lesson": 4,
+    "unit": 3,
+    "sha256": "95f375b32e2ec3e317cabb50e1bab73987c73ac7770b20905b07803b4cbb048f"
+  },
+  {
+    "id": "l4_i1",
+    "source": "synthetic",
+    "translit": "הֻוֵּ בִּיקוּל",
+    "hebrew": "הוא אומר",
+    "lesson": 4,
+    "unit": 3,
+    "sha256": "3e85a2b1055d7489dac1bcbd328a740285040dc89a00b6ad09c8b2798a7ed5e5"
+  },
+  {
+    "id": "l4_i18",
+    "source": "synthetic",
+    "translit": "הִיֵּ בְּתִקוּל",
+    "hebrew": "היא אומרת",
+    "lesson": 4,
+    "unit": 3,
+    "sha256": "cdcd08c73c98bc7403a2d01b9fdb6beb76184c88f38d9fea59cae097ff065164"
+  },
+  {
+    "id": "l4_i3",
+    "source": "synthetic",
+    "translit": "הֻוֵּ בִּיגִ׳יבּ",
+    "hebrew": "הוא מביא",
+    "lesson": 4,
+    "unit": 3,
+    "sha256": "ac163b0b908bc55931b3b6526fe56d5176c82c30f92c741846bdc4965c1b03cf"
+  },
+  {
+    "id": "l4_i23",
+    "source": "synthetic",
+    "translit": "הִיֵּ בְּתִגִ׳יבּ חֻ׳בְּז",
+    "hebrew": "היא מביאה לחם",
+    "lesson": 4,
+    "unit": 3,
+    "sha256": "fa837a08217509f1e6c42af32dbf354fcaa2c03001e73b801ca1c86f9310a478"
+  },
+  {
+    "id": "l4_i5",
+    "source": "synthetic",
+    "translit": "אַנַא בַּחְכִּי מַעַכּ בֻּכְּרַא",
+    "hebrew": "אני אדבר איתך מחר (לגבר)",
+    "lesson": 4,
+    "unit": 4,
+    "sha256": "70766f71202e66066faefba7bd3dda72d66c294b1d3d4c9d7ecfdee51b21a16a"
+  },
+  {
+    "id": "l4_i6",
+    "source": "synthetic",
+    "translit": "אַנַא בַּקוּם בַּכִּיר",
+    "hebrew": "אני קם מוקדם",
+    "lesson": 4,
+    "unit": 5,
+    "sha256": "495ac05a80eed276184847fddafb5f405b9ac98b2bd1c7e3993df9c7fef2349f"
+  },
+  {
+    "id": "l4_i9",
+    "source": "synthetic",
+    "translit": "הֻוֵּ בִּיפוּת",
+    "hebrew": "הוא נכנס",
+    "lesson": 4,
+    "unit": 5,
+    "sha256": "18f649c68c31156725dffe87e2720f128c71a31827ba387fbb3fc82d1a4270bf"
+  },
+  {
+    "id": "l4_i30",
+    "source": "synthetic",
+    "translit": "אִנְתִי בְּתִזוּרִי אֻמִּכּ",
+    "hebrew": "את מבקרת את אמא שלך",
+    "lesson": 4,
+    "unit": 5,
+    "sha256": "d34e9376afcc0b08110328d4a81589e63fea651790ed6c3e65b0e3d022a57d6c"
+  },
+  {
+    "id": "l4_i7",
+    "source": "synthetic",
+    "translit": "אַנַא בַּרוּח עַלַא אִלְבֵּית",
+    "hebrew": "אני הולך הביתה",
+    "lesson": 4,
+    "unit": 5,
+    "sha256": "ab3859e7d9ee8d6e8a45b785de20db536068089fc0a914c008980a385febeb53"
+  },
+  {
+    "id": "l4_i8",
+    "source": "synthetic",
+    "translit": "אִנְתֶ בְּתִשׁוּף אִלְפִילְם",
+    "hebrew": "אתה רואה את הסרט",
+    "lesson": 4,
+    "unit": 5,
+    "sha256": "13c0d22bd86fe731ecd6cf286b5dd78b83cc1369b3f2530e18c2e68ed10ec968"
+  },
+  {
+    "id": "l4_i12",
+    "source": "synthetic",
+    "translit": "אִנְתִי בְּתִפִיקִי",
+    "hebrew": "את מתעוררת",
+    "lesson": 4,
+    "unit": 6,
+    "sha256": "1f355ffc18820f4cb6f65ddb3a203586411d26c4f45b3de382760a87e57ec706"
+  },
+  {
+    "id": "l4_i10",
+    "source": "synthetic",
+    "translit": "אַנַא בַּבִּיע",
+    "hebrew": "אני מוכר (פועל)",
+    "lesson": 4,
+    "unit": 6,
+    "sha256": "952a06d5b384d437d44c703e13a28ec51f1b13a46478994e769449de4e0a16ce"
+  },
+  {
+    "id": "l4_i11",
+    "source": "madrasa-official",
+    "translit": "שׁוּ בִּיצִיר?",
+    "hebrew": "מה קורה?",
+    "lesson": 4,
+    "unit": 6,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 252,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(59).mp3",
+    "match": "exact",
+    "sha256": "14c55d001812f22db6403059b98dd63e89b3a79aa0ed16417ad0b3bb31b9c79a"
+  },
+  {
+    "id": "l5_i2",
+    "source": "synthetic",
+    "translit": "אַנַא בַּפְתַח אִלְבַּאבּ",
+    "hebrew": "אני פותח את הדלת",
+    "lesson": 5,
+    "unit": 2,
+    "sha256": "1477927d8c9fc6a75248231843182c0b60fbcd88bdfd79cd015ff80d2fe43367"
+  },
+  {
+    "id": "l5_i3",
+    "source": "synthetic",
+    "translit": "לַאזֵם אַדְפַע",
+    "hebrew": "אני צריך לשלם",
+    "lesson": 5,
+    "unit": 3,
+    "sha256": "43f0ad06b885322724801690bafeef12eb1cd1d01e2a0ff5458e7141b3b4a7cb"
+  },
+  {
+    "id": "l5_i23",
+    "source": "synthetic",
+    "translit": "לַאזֵם נִרוּח",
+    "hebrew": "אנחנו צריכים ללכת",
+    "lesson": 5,
+    "unit": 3,
+    "sha256": "2db1353630b19158b349e245827fbd2b086e02421a94edb285797f5d2a9b82cb"
+  },
+  {
+    "id": "l5_i22",
+    "source": "synthetic",
+    "translit": "מֻמְכֵּן אַפְתַח אִלְבַּאבּ?",
+    "hebrew": "אפשר לפתוח את הדלת?",
+    "lesson": 5,
+    "unit": 3,
+    "sha256": "6dff8c1937c0b5cdedefb9855e3649309bb69a26188230b3988f775bfb347c37"
+  },
+  {
+    "id": "l5_i5",
+    "source": "synthetic",
+    "translit": "בִּדִּי אַחְכִּי מַעַכּ",
+    "hebrew": "אני רוצה לדבר איתך (לגבר)",
+    "lesson": 5,
+    "unit": 4,
+    "sha256": "3ddd2aad19e2bcb9f75f25831c9bf2ac1dedb0903cd1f974893c6801547e191c"
+  },
+  {
+    "id": "l5_i21",
+    "source": "synthetic",
+    "translit": "בִּדַּכּ תִרְגַ׳ע?",
+    "hebrew": "אתה רוצה לחזור?",
+    "lesson": 5,
+    "unit": 4,
+    "sha256": "8ed74044dc87c2d238470639447e9c4577ba719a887ad9d4ccc36f5ad5b645af"
+  },
+  {
+    "id": "l5_i6",
+    "source": "synthetic",
+    "translit": "סַיַּארַאת חִלְוֶה",
+    "hebrew": "מכוניות יפות",
+    "lesson": 5,
+    "unit": 5,
+    "sha256": "37d281c60224999a0403d27167bc2d78b0a9289499cd0f0704943499a728594c"
+  },
+  {
+    "id": "l5_i28",
+    "source": "synthetic",
+    "translit": "וְלַאד זְגַֿאר",
+    "hebrew": "ילדים קטנים",
+    "lesson": 5,
+    "unit": 5,
+    "sha256": "2b07adc4b3b5ea1bd5d0d2d13ee393424c7c4346a26ce9bb093789d215317f9c"
+  },
+  {
+    "id": "l5_i34",
+    "source": "synthetic",
+    "translit": "אִסַּאעַה וַאחְדֶה",
+    "hebrew": "השעה אחת",
+    "lesson": 5,
+    "unit": 6,
+    "sha256": "c2091a7d72c3397df598b5c9983084bd8cf0a6a02d2f404fc70d40cd651a3a74"
+  },
+  {
+    "id": "l5_i35",
+    "source": "synthetic",
+    "translit": "אִסַּאעַה תִנְתֵין",
+    "hebrew": "השעה שתיים",
+    "lesson": 5,
+    "unit": 6,
+    "sha256": "1e54ea216ca7942916e6bc7e9906599e05cf4f9918303c9bc14beaec77a84b84"
+  },
+  {
+    "id": "l5_i9",
+    "source": "synthetic",
+    "translit": "אִסַּאעַה חַ׳מְסֶה וּנֻץ",
+    "hebrew": "השעה חמש וחצי",
+    "lesson": 5,
+    "unit": 6,
+    "sha256": "5293272dcb5087460e98b31b2593f77ebfda8c9118eea0dac7a8b029ac6e808d"
+  },
+  {
+    "id": "l5_i36",
+    "source": "synthetic",
+    "translit": "אִסַּאעַה תַלַאתֶה וּרֻבְּע",
+    "hebrew": "השעה שלוש ורבע",
+    "lesson": 5,
+    "unit": 6,
+    "sha256": "3a7828e10410b09e3908685fe46cfabff0e89b560afc2265b6aedba931dde37e"
+  },
+  {
+    "id": "l5_i37",
+    "source": "synthetic",
+    "translit": "אִסַּאעַה סִתֶּה אִלַּא רֻבְּע",
+    "hebrew": "השעה רבע לשש",
+    "lesson": 5,
+    "unit": 6,
+    "sha256": "72a39990b355fd96d58f5f8490b1e08676be91e92b2da79c0f6061cbc189eea0"
+  },
+  {
+    "id": "l5_i10",
+    "source": "synthetic",
+    "translit": "יוֹם אִלְאַחַד, אִתִּנֵין, אִתַּלַאתַא",
+    "hebrew": "יום ראשון, שני, שלישי",
+    "lesson": 5,
+    "unit": 6,
+    "sha256": "148146880d9a41945c8ac4002a7f72a05bc3c2cbdf9bb57574a08530f00d85a1"
+  },
+  {
+    "id": "l5_i11",
+    "source": "synthetic",
+    "translit": "יוֹם אִלְגֻ׳מְעַה וִסַּבְּת",
+    "hebrew": "יום שישי ושבת",
+    "lesson": 5,
+    "unit": 6,
+    "sha256": "9db06668e5110202e27d8adad7fc8a6bdd603ad7d3a1120367312dc90723aedd"
+  },
+  {
+    "id": "l5_i38",
+    "source": "madrasa-official",
+    "translit": "יוֹם אִלְאַרְבַּעַא",
+    "hebrew": "יום רביעי",
+    "lesson": 5,
+    "unit": 6,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 311,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(341).mp3",
+    "match": "reviewed variant",
+    "sha256": "2d6930e92db03b64ce6f183c4094287c74873dba554ae4ab517fe9355abaf74f"
+  },
+  {
+    "id": "l5_i39",
+    "source": "madrasa-official",
+    "translit": "יוֹם אִלְחַ׳מִיס",
+    "hebrew": "יום חמישי",
+    "lesson": 5,
+    "unit": 6,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 312,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(342).mp3",
+    "match": "exact",
+    "sha256": "f7dd99cbdf8ff7ba773d60ba7c795b787141d7fed57c4a7db4212b196ec4885c"
+  },
+  {
+    "id": "l5_i8",
+    "source": "synthetic",
+    "translit": "אַנַא בַּחְכִּי עַנַּכּ",
+    "hebrew": "אני מדבר עליך",
+    "lesson": 5,
+    "unit": 7,
+    "sha256": "c98546a66e996d2164049335f0e52b50f5870a23ebb040fd2c9aa815b6025dd3"
+  },
+  {
+    "id": "l5_i30",
+    "source": "synthetic",
+    "translit": "גַ׳נְבִּי",
+    "hebrew": "לידי",
+    "lesson": 5,
+    "unit": 7,
+    "sha256": "a330c9c9c0f34b5d915663a8d8ab7e732315ba326dfb2714706d504f09c94b20"
+  },
+  {
+    "id": "l5_i33",
+    "source": "synthetic",
+    "translit": "אִנְתִי בְּתִקְרַאִי גַ׳נְבִּי",
+    "hebrew": "את קוראת לידי",
+    "lesson": 5,
+    "unit": 7,
+    "sha256": "2a9fa280f550a6173918cb26e2426df43376491f7c605d8a03bb01b3db3f8399"
+  },
+  {
+    "id": "l6_i1",
+    "source": "synthetic",
+    "translit": "אַנַא בַּחִבִּכּ",
+    "hebrew": "אני אוהב אותך (לאישה)",
+    "lesson": 6,
+    "unit": 2,
+    "sha256": "d19bc0ed53f2ef6dcdbb1a6bfb63dcc2b12c4ff2b121a0990aeea0c52855113e"
+  },
+  {
+    "id": "l6_i2",
+    "source": "synthetic",
+    "translit": "אַנַא בַּשׁוּפוֹ",
+    "hebrew": "אני רואה אותו",
+    "lesson": 6,
+    "unit": 2,
+    "sha256": "4a38e6f72838bd375342156440c900af1d5587bd27297595717f2ded83195320"
+  },
+  {
+    "id": "l6_i15",
+    "source": "synthetic",
+    "translit": "בַּשׁוּפְהַא",
+    "hebrew": "אני רואה אותה",
+    "lesson": 6,
+    "unit": 2,
+    "sha256": "d178c05d30e7b5945ed4cb10a7d9073e60db57419ea3f2a9d11cc9c3ea974dbc"
+  },
+  {
+    "id": "l6_i3",
+    "source": "synthetic",
+    "translit": "אַנַא בַּכְּתֹבּ",
+    "hebrew": "אני כותב",
+    "lesson": 6,
+    "unit": 3,
+    "sha256": "900167f27220fa66c645d5c5833c25f5a7daf37548124bb6fda38c9ad2cacc3b"
+  },
+  {
+    "id": "l6_i19",
+    "source": "synthetic",
+    "translit": "בַּכְּתֹבּ בִּלְעַרַבִּי",
+    "hebrew": "אני כותב בערבית",
+    "lesson": 6,
+    "unit": 3,
+    "sha256": "e1297eaca6687c26a183c87ceb2bd0b4c5f9b79fe3583a6f67241d737440c537"
+  },
+  {
+    "id": "l6_i5",
+    "source": "synthetic",
+    "translit": "אַנַא בַּטְבֻּח׳",
+    "hebrew": "אני מבשל",
+    "lesson": 6,
+    "unit": 4,
+    "sha256": "03aaeb62a2a5b72973b3251aaa735dddfc9ecf35217be883b32170323768c6fc"
+  },
+  {
+    "id": "l6_i6",
+    "source": "synthetic",
+    "translit": "אַנַא בַּטְלֹבּ",
+    "hebrew": "אני מבקש",
+    "lesson": 6,
+    "unit": 4,
+    "sha256": "45cf0f570091c4daf39d07c39989c722e3aa5c521e4dbe65728aef16713bb880"
+  },
+  {
+    "id": "l6_i7",
+    "source": "synthetic",
+    "translit": "בֵּית אִלְמֻדִיר",
+    "hebrew": "בית המנהל",
+    "lesson": 6,
+    "unit": 5,
+    "sha256": "9448e8be1371b6d3d445ac4c5b7fe03a54c92d31ee58a477bee40b1521f715d3"
+  },
+  {
+    "id": "l6_i8",
+    "source": "synthetic",
+    "translit": "סַיַּארֵת אִלְמֻדִיר",
+    "hebrew": "מכונית המנהל",
+    "lesson": 6,
+    "unit": 5,
+    "sha256": "d8c43e1d3c441947d27605d8ada06f76873a6dc019c98a5425abd993468ebab9"
+  },
+  {
+    "id": "l6_i9",
+    "source": "synthetic",
+    "translit": "חְדַעְשׁ, תְנַעְשׁ",
+    "hebrew": "אחת עשרה, שתים עשרה",
+    "lesson": 6,
+    "unit": 6,
+    "sha256": "6386ef84ab8afa4462ea455756703eeae3a1f0fd6c0da71c2e76fc791f285ec0"
+  },
+  {
+    "id": "l6_i28",
+    "source": "synthetic",
+    "translit": "תַלַתַּעְשׁ, אַרְבַּעְתַעְשׁ",
+    "hebrew": "שלוש עשרה, ארבע עשרה",
+    "lesson": 6,
+    "unit": 6,
+    "sha256": "00bcec649c81b26319be73f1f2a87ab4af5cac7c68acee1988c18f1beedba171"
+  },
+  {
+    "id": "l6_i10",
+    "source": "madrasa-youtube",
+    "translit": "תַלַת וְלַאד",
+    "hebrew": "שלושה ילדים",
+    "lesson": 6,
+    "unit": 6,
+    "sha256": "02dc0101be46cf8969f2495c67eb28633d6d55bd7673214b4ce0b4974d637fee"
+  },
+  {
+    "id": "l6_i36",
+    "source": "madrasa-youtube",
+    "translit": "כִּתַאבֵּין",
+    "hebrew": "שני ספרים",
+    "lesson": 6,
+    "unit": 6,
+    "sha256": "6b98f1b8c97a9156b79083bbbecd102a01adeab5f31bd51421aceda9ca23b8e9"
+  },
+  {
+    "id": "l6_i11",
+    "source": "synthetic",
+    "translit": "אֻסְבּוּעֵין",
+    "hebrew": "שבועיים",
+    "lesson": 6,
+    "unit": 6,
+    "sha256": "c555480363cec4cef5bbd384eb08ec3da0fe7fcdecaeac1c1217d49c205ee46d"
+  },
+  {
+    "id": "l6_i13",
+    "source": "synthetic",
+    "translit": "אַנַא בַּעְמַל",
+    "hebrew": "אני עושה",
+    "lesson": 6,
+    "unit": 7,
+    "sha256": "0d9bddcce8b36a99ef741a7900001e5b3e144a864ee2cf416f0286ae7d66f204"
+  },
+  {
+    "id": "l6_i40",
+    "source": "synthetic",
+    "translit": "אִחְנַא בְּנִתְעַלַּם עַרַבִּי",
+    "hebrew": "אנחנו לומדים ערבית",
+    "lesson": 6,
+    "unit": 7,
+    "sha256": "85101f56bf0ad26c5171377704913f6cd90c799c964119a8325b8ae735b34eaf"
+  },
+  {
+    "id": "l7_i1",
+    "source": "madrasa-official",
+    "translit": "אַאסֵף",
+    "hebrew": "אני מצטער",
+    "lesson": 7,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 376,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(85).mp3",
+    "match": "reviewed variant",
+    "sha256": "fe67ecb0b64dda499f03056eaffa73b82f943d1e72e1c335bd2537e31a1b7913"
+  },
+  {
+    "id": "l7_i2",
+    "source": "madrasa-youtube",
+    "translit": "כֻּלּוֹ תַמַאם",
+    "hebrew": "הכול בסדר גמור",
+    "lesson": 7,
+    "unit": 3,
+    "sha256": "0eb0887d7ac0c27e5698a3fc1c4ffb8d2bfc487634562b7f9ac5890233c9eeca"
+  },
+  {
+    "id": "l7_i3",
+    "source": "madrasa-official",
+    "translit": "עַן גַ׳דּ?",
+    "hebrew": "ברצינות?",
+    "lesson": 7,
+    "unit": 3,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 371,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(83).mp3",
+    "match": "exact",
+    "sha256": "d29b252455bfc740c2adb128f5272f33be2db860bd38379dffa56bcb2dbad088"
+  },
+  {
+    "id": "l7_i21",
+    "source": "synthetic",
+    "translit": "עִנְדִי מַצַארִי",
+    "hebrew": "יש לי כסף",
+    "lesson": 7,
+    "unit": 4,
+    "sha256": "4df6a00c6b80ba42f8baa1ffde6c69c84f05a609f6bb3bbbef56e4219aea58fa"
+  },
+  {
+    "id": "l5_i29",
+    "source": "synthetic",
+    "translit": "מַעִי",
+    "hebrew": "איתי",
+    "lesson": 7,
+    "unit": 4,
+    "sha256": "6822d306d3dcaa3ed314083cd8b67b32f245c5bd86c0149004ea938726314ab9"
+  },
+  {
+    "id": "l7_i7",
+    "source": "synthetic",
+    "translit": "גִ׳בְּת מַי",
+    "hebrew": "הבאתי מים",
+    "lesson": 7,
+    "unit": 5,
+    "sha256": "55245fa4ddb1d313eda1628de2e4f8b091d470f69ff5f597d94bae4f672ff4c6"
+  },
+  {
+    "id": "l7_i6",
+    "source": "synthetic",
+    "translit": "שֻׁפְת אִלְפִילְם",
+    "hebrew": "ראיתי את הסרט",
+    "lesson": 7,
+    "unit": 5,
+    "sha256": "a518a761894d5a303c67e0f8b371cb116a1dd458019d414c75700de8a4ed4c10"
+  },
+  {
+    "id": "l7_i8",
+    "source": "synthetic",
+    "translit": "אֻכְּתֹבּ!",
+    "hebrew": "כתוב!",
+    "lesson": 7,
+    "unit": 6,
+    "sha256": "1757649f824dafe5d4abdedb448f44bbbf5cbdad31058570cdb675e50905f33e"
+  },
+  {
+    "id": "l7_i9",
+    "source": "synthetic",
+    "translit": "אִפְתַח אִלְבַּאבּ!",
+    "hebrew": "פתח את הדלת!",
+    "lesson": 7,
+    "unit": 6,
+    "sha256": "270543cdddf24074abcbe1b8f1f2a9d00784c32b4684e25926cfd291ed61b973"
+  },
+  {
+    "id": "l7_i31",
+    "source": "synthetic",
+    "translit": "גִ׳יבּ מַי",
+    "hebrew": "תביא מים",
+    "lesson": 7,
+    "unit": 6,
+    "sha256": "cfb28fc91376c13159aa4ee56a0c53d2d5db062eb36e23b38f8bb4c8ff04bf78"
+  },
+  {
+    "id": "l8_i1",
+    "source": "synthetic",
+    "translit": "שׁוּ, מִין, וֵין, אֵימְתַא, לֵישׁ",
+    "hebrew": "מה, מי, איפה, מתי, למה",
+    "lesson": 8,
+    "unit": 2,
+    "sha256": "f1b1e8ffae148e23d5fbbddbe65f0c9ae230ca297b520e9af4b84ac53f04bc22"
+  },
+  {
+    "id": "l8_i13",
+    "source": "synthetic",
+    "translit": "הֻוֵּ, הִיֵּ",
+    "hebrew": "הוא, היא",
+    "lesson": 8,
+    "unit": 2,
+    "sha256": "542c450860aceb9d36ea1d2e6325674e37323f0f6827245ad53f5a0dd35c20cc"
+  },
+  {
+    "id": "l8_i14",
+    "source": "synthetic",
+    "translit": "אִנְתוּ, הֻמֵּ",
+    "hebrew": "אתם, הם",
+    "lesson": 8,
+    "unit": 2,
+    "sha256": "9972c821d924fe7340f637bacddb4bdc9e632fed238697f2ae172c2aed892787"
+  },
+  {
+    "id": "l8_i15",
+    "source": "synthetic",
+    "translit": "מִין אִנְתֶ?",
+    "hebrew": "מי אתה?",
+    "lesson": 8,
+    "unit": 2,
+    "sha256": "49c39fee0fe3eb6310867528a7f08d554757333518fa5e2e9180f24f9f98b1de"
+  },
+  {
+    "id": "l8_i2",
+    "source": "synthetic",
+    "translit": "פִי, עַלַא, מִן, מַע, גַ׳נְבּ",
+    "hebrew": "ב־, על, מ־, עם, ליד",
+    "lesson": 8,
+    "unit": 3,
+    "sha256": "1ca30d79df6a25511953ba2ab539f39267016c2f88eaca2542e0d42c01314318"
+  },
+  {
+    "id": "l8_i4",
+    "source": "madrasa-official",
+    "translit": "בִּנַּגַ׳אח!",
+    "hebrew": "בהצלחה!",
+    "lesson": 8,
+    "unit": 5,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 418,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(94).mp3",
+    "match": "reviewed variant",
+    "sha256": "75570386273aac263695a986360ba095eaf2cfb2ee49b7e686a61922261842a4"
+  },
+  {
+    "id": "l0_i1",
+    "source": "madrasa-official",
+    "translit": "אַהְלַן",
+    "hebrew": "שלום, ברוכים הבאים",
+    "lesson": 8,
+    "unit": 5,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 419,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(95).mp3",
+    "match": "reviewed variant",
+    "sha256": "fdd421c857ff86f682b36aa2bcc4e8d585ccd0782940525ea7238ea5f7b660ea"
+  },
+  {
+    "id": "l0_i6",
+    "source": "madrasa-official",
+    "translit": "עַפְוַן",
+    "hebrew": "על לא דבר",
+    "lesson": 8,
+    "unit": 5,
+    "sourceRepository": "madrasafree/matching-game",
+    "sourceId": 416,
+    "sourceUrl": "https://madrasa-voice.s3.eu-west-2.amazonaws.com/Female/Nagham+(92).mp3",
+    "match": "reviewed variant",
+    "sha256": "e605796b66e5bdc726d8a87e4abec818ecd8bf5989b2716378d044226de31956"
+  }
+]
